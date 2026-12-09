@@ -1,0 +1,136 @@
+\documentclass[12pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{ctex}
+\usepackage{geometry}
+
+\geometry{a4paper, margin=1in}
+
+\title{Homework BMF 1-1}
+\author{孙瑞卿}
+
+\begin{document}
+\maketitle
+
+\section*{Prove the correctness of Horner's rule.}
+
+\textsc{Problem1}
+
+Show that
+\[
+    (a \oplus b) \otimes c = (a \otimes c) \oplus (b \otimes c)
+\]
+is equivalent to the statement that
+\[
+    (\otimes c) · \oplus / = \oplus / · (\otimes c) * 
+\]
+holds on all non-empty lists.
+
+\textsc{Proof}
+
+On one hand, if
+\[
+    (a \oplus b) \otimes c = (a \otimes c) \oplus (b \otimes c)
+\]
+holds, we can prove
+\[
+    (\otimes c) · \oplus / = \oplus / · (\otimes c) * 
+\]
+by induction on the length of the list. For a one-element list,
+\[\begin{aligned}
+    (\otimes c) · \oplus /\ [a] &= (\otimes c)\ a = a \otimes c,\\
+    \oplus / · (\otimes c) *\ [a] &= \oplus /\ [a \otimes c] = a \otimes c,\\
+    \Rightarrow (\otimes c) · \oplus /\ [a] &= \oplus / · (\otimes c) *\ [a]
+\end{aligned}\]
+
+Assume the equation holds for a list $x$ with $n$ elements, i.e.
+\[
+    (\otimes c) · \oplus /\ x = \oplus / · (\otimes c) *\ x
+\]
+For the list $x ++ [a]$ with $n+1$ elements, we have
+\[\begin{array}{l}
+    \quad (\otimes c) · \oplus /\ (x ++ [a]) \\
+    = \quad \{ \text{by the definition of } \oplus / \} \\
+    \quad (\otimes c)\ (\oplus /\ x \oplus a) \\
+    = \quad \{ \text{by the definition of section} \} \\
+    \quad (\oplus /\ x \oplus a) \otimes c \\
+    = \quad \{ \text{by the assumption} \} \\
+    \quad (\oplus /\ x \otimes c) \oplus (a \otimes c) \\
+    = \quad \{ \text{by the induction hypothesis} \} \\
+    \quad (\oplus / · (\otimes c) *\ x) \oplus (a \otimes c) \\
+    = \quad \{ \text{by associativity} \} \\
+    \quad \oplus /\ ((\otimes c) *\ x ++ [a \otimes c]) \\
+    = \quad \{ \text{by map over } ++ \} \\
+    \quad \oplus / · (\otimes c) *\ (x ++ [a])
+\end{array}\]
+So the equation holds on all non-empty lists.
+
+On the other hand, if
+\[
+    (\otimes c) · \oplus / = \oplus / · (\otimes c) *
+\]
+holds on all non-empty lists, we take the list $[a, b]$ and obtain
+\[\begin{aligned}
+    (\otimes c) · \oplus /\ [a, b] &= (\otimes c)\ (a \oplus b) = (a \oplus b) \otimes c,\\
+    \oplus / · (\otimes c) *\ [a, b] &= \oplus /\ [a \otimes c, b \otimes c] = (a \otimes c) \oplus (b \otimes c),\\
+    \Rightarrow (a \oplus b) \otimes c &= (a \otimes c) \oplus (b \otimes c)
+\end{aligned}\]
+Since $a$, $b$, $c$ are arbitrary, the distributivity law holds.
+
+Thus the two statements are equivalent.
+
+\subsection*{P2}
+Show that
+\[
+    f = \oplus / · \otimes / * · tails
+\]
+satisfies the equations
+\[\begin{aligned}
+    &f\ [ ]        &&= e \\
+    &f\ (x ++ [a]) &&= f\ x \odot a
+\end{aligned}\]
+Here $e = id_{\otimes}$ is the identity element of $\otimes$, and $a \odot b = (a \otimes b) \oplus e$.
+
+\newpage
+\textsc{Proof}
+
+Assume that $\otimes$ distributes backwards over $\oplus$. For the first equation,
+\[\begin{array}{l}
+    \quad f\ [ ] \\
+    = \quad \{ \text{by the definition of } f \} \\
+    \quad \oplus / · \otimes / * · tails\ [ ] \\
+    = \quad \{ \text{by the definition of tails} \} \\
+    \quad \oplus / · \otimes / *\ [[ ]] \\
+    = \quad \{ \text{by map of singleton} \} \\
+    \quad \oplus /\ [\otimes /\ [ ]] \\
+    = \quad \{ \text{by the definition of } \otimes / \text{ and } e \} \\
+    \quad \oplus /\ [e] \\
+    = \quad \{ \text{by the definition of } \oplus / \} \\
+    \quad e
+\end{array}\]
+For the second equation, note that $(\otimes /) *\ (tails\ x)$ is non-empty for every list $x$, since $tails\ x$ always contains $[ ]$.
+\[\begin{array}{l}
+    \quad f\ (x ++ [a]) \\
+    = \quad \{ \text{by the definition of } f \} \\
+    \quad \oplus / · \otimes / * · tails\ (x ++ [a]) \\
+    = \quad \{ \text{by the definition of tails} \} \\
+    \quad \oplus / · \otimes / *\ ((++[a]) *\ (tails\ x) ++ [[ ]]) \\
+    = \quad \{ \text{by map over } ++ \text{ and map of singleton} \} \\
+    \quad \oplus /\ ( (\otimes /) *\ ((++[a]) *\ (tails\ x)) ++ [e] ) \\
+    = \quad \{ \text{by map distributivity and reduce over } ++ \} \\
+    \quad \oplus /\ ( (\otimes a) *\ ((\otimes /) *\ (tails\ x)) ++ [e] ) \\
+    = \quad \{ \text{by reduce over } ++ \} \\
+    \quad \oplus /\ ( (\otimes a) *\ ((\otimes /) *\ (tails\ x)) ) \oplus e \\
+    = \quad \{ \text{by Problem 1} \} \\
+    \quad (\otimes a)\ ( \oplus /\ ( (\otimes /) *\ (tails\ x) ) ) \oplus e \\
+    = \quad \{ \text{by the definition of section} \} \\
+    \quad ( \oplus /\ ( (\otimes /) *\ (tails\ x) ) \otimes a ) \oplus e \\
+    = \quad \{ \text{by the definition of } f \} \\
+    \quad (f\ x \otimes a) \oplus e \\
+    = \quad \{ \text{by the definition of } \odot \} \\
+    \quad f\ x \odot a
+\end{array}\]
+Thus $f$ satisfies both equations.
+
+\end{document}
