@@ -1,13 +1,14 @@
 # Fdb version 4
-["xdvipdfmx"] 1796782539.61395 "Horner'sRule.xdv" "Horner'sRule.pdf" "Horner'sRule" 1796782540.19722 0
-  "Horner'sRule.xdv" 1796782539 18548 eafdf21cbefbdfc05b404f00b050e8ee "xelatex"
+["xdvipdfmx"] 1797383627.96951 "Horner'sRule.xdv" "Horner'sRule.pdf" "Horner'sRule" 1797383629.54547 0
+  "Horner'sRule.xdv" 1797383627 18560 8b248cc50a0cc430fa5762585146ef01 "xelatex"
   (generated)
   "Horner'sRule.pdf"
   (rewritten before read)
-["xelatex"] 1796782538.46274 "Horner'sRule.tex" "Horner'sRule.xdv" "Horner'sRule" 1796782540.19152 0
-  "Horner'sRule.aux" 1796782539 32 ab05033ccbb38b00a31b200ccedf8001 "xelatex"
+["xelatex"] 1797383625.50976 "d:/Code/Test/haskell_projects/Homework/Lesson22/Horner'sRule.tex" "Horner'sRule.xdv" "Horner'sRule" 1797383629.53579 0
+  "Horner'sRule.aux" 1797383627 32 ab05033ccbb38b00a31b200ccedf8001 "xelatex"
   "Horner'sRule.tex" 1796782533 4924 3bcb8fd389623196605dcd1d210d3430 ""
   "c:/Windows/Fonts/msyh.ttc" 1757917050 19704352 1e10e74402e59d54499af795caf0b135 ""
+  "d:/Code/Test/haskell_projects/Homework/Lesson22/Horner'sRule.tex" 1796782533 4924 3bcb8fd389623196605dcd1d210d3430 ""
   "d:/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1783404878 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "d:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1783391736 1004 54797486969f23fa377b128694d548df ""
   "d:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1783391736 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""

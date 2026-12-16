@@ -1,0 +1,56 @@
+\documentclass[12pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{ctex}
+\usepackage{geometry}
+
+\geometry{a4paper, margin=1in}
+
+\title{Homework BMF 1-3}
+\author{孙瑞卿}
+
+\begin{document}
+\maketitle
+
+\section*{Prove the segment decomposition theorem.}
+
+\textsc{Problem}
+
+Suppose $S$ and $T$ are defined by
+\[
+    S = \oplus/ \cdot f* \cdot \mathrm{segs}, \qquad
+    T = \oplus/ \cdot f* \cdot \mathrm{tails}.
+\]
+If $T$ can be expressed in the form $T = h \cdot \odot\!\to\!/\, e$, then we have
+\[
+    S = \oplus/ \cdot h* \cdot \odot\!\to\!//\, e.
+\]
+
+\textsc{Proof}
+
+Using the definition of $\mathrm{segs}$, the promotion laws, and the accumulation lemma, we calculate:
+\[\begin{array}{l}
+    \quad S \\
+    = \quad \{ \text{by the definition of } \mathrm{segs} \} \\
+    \quad \oplus/ \cdot f* \cdot (++/ \cdot \mathrm{tails}* \cdot \mathrm{inits}) \\
+    = \quad \{ \text{by map promotion: } f* \cdot ++/ = ++/ \cdot (f*)* \} \\
+    \quad \oplus/ \cdot ++/ \cdot (f*)* \cdot \mathrm{tails}* \cdot \mathrm{inits} \\
+    = \quad \{ \text{by reduce promotion: } \oplus/ \cdot ++/ = \oplus/ \cdot (\oplus/)* \} \\
+    \quad \oplus/ \cdot (\oplus/)* \cdot (f*)* \cdot \mathrm{tails}* \cdot \mathrm{inits} \\
+    = \quad \{ \text{by map composition: } (\oplus/)* \cdot (f*)* = (\oplus/ \cdot f*)* \} \\
+    \quad \oplus/ \cdot (\oplus/ \cdot f*)* \cdot \mathrm{tails}* \cdot \mathrm{inits} \\
+    = \quad \{ \text{by map composition: } (\oplus/ \cdot f*)* \cdot \mathrm{tails}* = (\oplus/ \cdot f* \cdot \mathrm{tails})* \} \\
+    \quad \oplus/ \cdot (\oplus/ \cdot f* \cdot \mathrm{tails})* \cdot \mathrm{inits} \\
+    = \quad \{ \text{by the definition of } T \} \\
+    \quad \oplus/ \cdot T* \cdot \mathrm{inits} \\
+    = \quad \{ \text{by } T = h \cdot \odot\!\to\!/\, e \} \\
+    \quad \oplus/ \cdot (h \cdot \odot\!\to\!/\, e)* \cdot \mathrm{inits} \\
+    = \quad \{ \text{by map composition: } (g \cdot h)* = g* \cdot h* \} \\
+    \quad \oplus/ \cdot h* \cdot (\odot\!\to\!/\, e)* \cdot \mathrm{inits} \\
+    = \quad \{ \text{by the accumulation lemma: } (\odot\!\to\!/\, e)* \cdot \mathrm{inits} = \odot\!\to\!//\, e \} \\
+    \quad \oplus/ \cdot h* \cdot \odot\!\to\!//\, e
+\end{array}\]
+Thus the segment decomposition theorem holds.
+
+\end{document}
