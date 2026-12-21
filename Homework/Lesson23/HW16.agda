@@ -287,3 +287,6 @@ module MSS (
   --   open import Data.Product using (_×_; ∃-syntax)
   --   mss-is-max : ∀ {xs ys} → ys ⊆ xs → sum ys ≤ mss xs
   --   mss-exists : ∀ {xs} → ∃[ ys ] ys ⊆ xs × sum ys ≡ mss xs
+
+ss : (x : Nat) → y : Nat
+ss x = ?
