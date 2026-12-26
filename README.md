@@ -6,9 +6,9 @@ Haskell 与 Agda 的课程学习仓库，包含课程讲义、课后作业、练
 
 | 目录 | 内容 |
 | --- | --- |
-| [FPslides/](FPslides/) | 课程讲义。`2025/` 为往年资料，`2026/` 为当前资料；`2026/work/` 是生成讲义的 Python 脚本，`2026/output/` 是生成的 PDF，`2026/tmp/` 是中间产物。 |
+| [FPslides/](FPslides/) | 课程讲义。`2025/slides/` 为往年资料，`2026/slides/_agda/` 为 2026 年 Agda/BMF 相关原始 PDF（ch16–Ch28，含补齐的 Ch25），`2026/slides/_haskell/` 为 Haskell 课件源文件；`2026/handout/` 是整合翻译后的 Ch16–Ch28 中文合订讲义（Markdown、PDF、LaTeX）及其生成脚本。 |
 | [Homework/](Homework/) | 按 Lesson 编号的课后作业。`HWn.hs` 是正式作业，`NN-M.hs` 是课堂或课后练习。 |
-| [ProblemsByGPT/](ProblemsByGPT/) | 额外的 GPT 出题练习，文件名使用月日（如 `1023.hs`）。 |
+| [gpt-problems/](gpt-problems/) | 额外的 GPT 出题练习，文件名使用月日（如 `1023.hs`）。 |
 | [TestPrograms/](TestPrograms/) | 课堂演示和实验代码，例如 `Countdown.hs`、`MonadicParser/` 以及 Functor/Applicative/Monad 相关示例。 |
 | [stackwork/](stackwork/) | 可独立构建的 Stack 项目：`guess`、`qsort`、`random-num`。 |
 | [examples/](examples/) | 最小示范文件：`main.hs` 和 `Hello.agda`，不属于作业或练习。 |
@@ -66,7 +66,29 @@ uv run --python 3.12 --with reportlab python FPslides/2026/work/build_haskell_re
 uv run --python 3.12 --with reportlab python FPslides/2026/work/build_haskell_one_page.py
 ```
 
-输出在 [FPslides/2026/output/pdf/](FPslides/2026/output/pdf/)；脚本内部按自身位置解析路径，因此从仓库根目录运行即可。
+输出在 `FPslides/2026/output/pdf/`（部分旧生成脚本已不在当前工作区，上述命令仅供参考历史版本）。
+
+### Agda / BMF 中文合订讲义（Ch16–Ch28）
+
+[FPslides/2026/handout/](FPslides/2026/handout/) 收录了 2026 年 Ch16–Ch28 共 13 份课件的整合讲义：
+
+- [Agda_Handout_2026_Ch16-Ch28_zh.pdf](FPslides/2026/handout/Agda_Handout_2026_Ch16-Ch28_zh.pdf)：A4 排版合订 PDF（带目录与书签）。
+- [Agda_Handout_2026_Ch16-Ch28_zh.md](FPslides/2026/handout/Agda_Handout_2026_Ch16-Ch28_zh.md)：Markdown 源文件，引用的图片位于同目录 `assets/`（移动 `.md` 时需一并移动）。
+- `Agda_Handout_2026_Ch16-Ch28_zh.tex`：XeLaTeX 源文件，使用相对路径引用 `assets/`。
+
+英文标题与讲解译为中文；数学公式与推导写成 LaTeX 数学文本（`aligned` 对齐），Agda/Haskell 代码逐字符恢复为可选中、可复制的 Unicode 代码文本（Markdown 中为 ` ```agda ` 代码块）；仅网页截图、封面、Logo 与极少量复杂矢量图保留原图。同一帧的逐步显示动画已合并，替换型推导步骤按序保留，连续同标题 PPT 页合并去重。
+
+如需从原始 PDF 重新生成（依赖 `pymupdf`、`pypdf`、`Pillow`、DeepSeek API 与 XeLaTeX 的 `ctex`、`unicode-math`、`tcolorbox` 宏包）：
+
+```bash
+python FPslides/2026/handout/work/extract.py
+python FPslides/2026/handout/work/translate.py   # 已有 raw_translations.json 缓存；新句子需要环境变量 DEEPSEEK_API_KEY
+python FPslides/2026/handout/work/build_handout.py
+cd FPslides/2026/handout
+xelatex -interaction=nonstopmode -output-directory=work Agda_Handout_2026_Ch16-Ch28_zh.tex
+xelatex -interaction=nonstopmode -output-directory=work Agda_Handout_2026_Ch16-Ch28_zh.tex
+cp work/Agda_Handout_2026_Ch16-Ch28_zh.pdf .
+```
 
 ## 环境版本
 
@@ -77,7 +99,8 @@ uv run --python 3.12 --with reportlab python FPslides/2026/work/build_haskell_on
 | Stackage 快照 | lts-24.59 |
 | Agda | 2.8.0.2 |
 | agda-stdlib | 2.4 |
-| Python（讲义脚本） | 3.12 + reportlab |
+| Python（讲义脚本） | 3.12 + reportlab（历史脚本）；当前合订讲义脚本使用 3.14 + pymupdf / pypdf / Pillow |
+| XeLaTeX（合订讲义） | TeX Live 2026（`ctex`、`unicode-math`、`tcolorbox`、`fvextra`） |
 
 ## 约定
 

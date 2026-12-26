@@ -1,0 +1,14 @@
+请做一次简短的**只读确认审核**（只用 Read/Grep/Glob，不修改任何文件）。
+
+材料：
+- 最新讲义 Markdown：D:/Code/Test/haskell_projects/FPslides/2026/handout/Agda_Handout_2026_Ch16-Ch28_zh.md
+- 最新 PDF 分页提取文字（页首 ===== 合订PDF物理页 N =====）：D:/Code/Test/haskell_projects/FPslides/2026/handout/work/review_pack/pdf_pages_text.txt
+- 原课件文字对照：D:/Code/Test/haskell_projects/FPslides/2026/handout/work/review_pack/original_slides_text.txt
+- 第二轮复审报告（含第 12、13 项及轻微项和第 1–10 条遗留问题清单）：D:/Code/Test/haskell_projects/FPslides/2026/handout/work/claude_review_round2.md
+
+约定不变：`\mathrel{\to\mkern...}` 是刻意的穿杆箭头宏；代码标识符/文献标题英文正常；PDF 文本层自带怪字与原片笔误区分。
+
+任务：
+1. 按第二轮报告第三部分列出的 1–10 条（以及首轮第 13 条 `x ≡ y`、文法 `t::=` 问题），逐条在最新 Markdown 和 PDF 文本里核实当前状态（已修复/仍存在），搜索关键词定位，不要沿用旧页码。
+2. 顺带快速检查修改是否引入新的明显内容丢失（重点看 `equal test`、`作业 BMF 2-1`、文法、Ch17 作业、Ch25 练习句附近）。
+3. 输出不超过 1200 字的简短报告：最新总体评分（1–10）、一张“第2轮遗留项1–10确认状态表”、仍需注意的真实问题（若有请给原文/讲义摘录与页码，没有严重问题请明确说可定稿）。直接输出 Markdown。

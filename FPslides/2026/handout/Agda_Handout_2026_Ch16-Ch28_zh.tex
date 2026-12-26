@@ -1,0 +1,4991 @@
+\documentclass[11pt,a4paper,oneside,openany]{ctexbook}
+\usepackage[margin=2.2cm,headsep=0.6cm]{geometry}
+\usepackage{graphicx,xcolor,amsmath,amssymb,unicode-math}
+\setmathfont{Latin Modern Math}
+\setmonofont[Path=D:/Dev/texlive/2026/texmf-dist/fonts/truetype/public/dejavu/, BoldFont=DejaVuSansMono-Bold.ttf]{DejaVuSansMono.ttf}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fvextra}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage[unicode=true,colorlinks=true,linkcolor=black,urlcolor=UrlBlue,bookmarksnumbered=true]{hyperref}
+
+\definecolor{SlideRed}{RGB}{130,38,38}
+\definecolor{SlideBg}{RGB}{251,242,242}
+\definecolor{CardRed}{RGB}{133,38,38}
+\definecolor{CardRedBg}{RGB}{248,240,240}
+\definecolor{CardGreen}{RGB}{0,97,0}
+\definecolor{CardGreenBg}{RGB}{236,246,236}
+\definecolor{CardBlue}{RGB}{35,75,130}
+\definecolor{CardBlueBg}{RGB}{238,244,252}
+\definecolor{UrlBlue}{RGB}{20,70,150}
+\definecolor{CodeBg}{RGB}{247,247,247}
+\definecolor{MetaBg}{RGB}{246,246,248}
+
+\hypersetup{urlcolor=UrlBlue, pdftitle={函数式编程与 Agda 讲义（2026 Ch16–Ch28 合订中文本）}, pdfauthor={胡振江、张伟}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.15}
+\allowdisplaybreaks[4]
+\newcommand{\mbL}{\makebox[0.602em][c]{$\mathbb{L}$}}
+\newcommand{\mbB}{\makebox[0.602em][c]{$\mathbb{B}$}}
+\newcommand{\mbV}{\makebox[0.602em][c]{$\mathbb{V}$}}
+\newcommand{\mel}{\makebox[0.602em][c]{$\ell$}}
+\newcommand{\msq}{\makebox[0.602em][c]{$\square$}}
+\newcommand{\msqu}{\makebox[0.602em][c]{$\sqcup$}}
+\newcommand{\msqc}{\makebox[0.602em][c]{$\sqcap$}}
+\newcommand{\cat}{\ensuremath{\mathbin{+\mkern-4mu+}}}
+\newcommand{\lred}{\mathrel{\to\mkern-21mu/}}
+\newcommand{\rred}{\mathrel{\leftarrow\mkern-17mu/}}
+\newcommand{\lacc}{\mathrel{\to\mkern-21mu/\mkern-3mu/}}
+\newcommand{\racc}{\mathrel{\leftarrow\mkern-16mu/\mkern-3mu/}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\ctexset{
+  chapter = {
+    format = {\heiti\Huge\color{SlideRed}},
+    name = {第,章},
+    number = \arabic{chapter},
+    afterskip = 18pt,
+  },
+  section = {
+    format = {\heiti\Large\color{SlideRed}},
+  },
+  subsection = {
+    format = {\heiti\large},
+  }
+}
+
+\newcommand{\slidehead}[1]{\Needspace{9\baselineskip}\begin{tcolorbox}[enhanced, colback=SlideBg, colframe=SlideBg, boxrule=0pt, borderline west={3pt}{0pt}{SlideRed}, left=8pt, right=8pt, top=4pt, bottom=4pt, before skip=8pt, after skip=4pt]\bfseries\large\color{SlideRed}#1\end{tcolorbox}\par\nopagebreak}
+
+\tcbset{
+  slidecardred/.style={enhanced, breakable, colback=CardRedBg, colframe=CardRed, boxrule=0.6pt, arc=2pt, colbacktitle=CardRed, coltitle=white, fonttitle=\bfseries, left=8pt, right=8pt, top=5pt, bottom=5pt, toptitle=3pt, bottomtitle=3pt, before skip=8pt, after skip=8pt},
+  slidecardgreen/.style={enhanced, breakable, colback=CardGreenBg, colframe=CardGreen, boxrule=0.6pt, arc=2pt, colbacktitle=CardGreen, coltitle=white, fonttitle=\bfseries, left=8pt, right=8pt, top=5pt, bottom=5pt, toptitle=3pt, bottomtitle=3pt, before skip=8pt, after skip=8pt},
+  slidecardblue/.style={enhanced, breakable, colback=CardBlueBg, colframe=CardBlue, boxrule=0.6pt, arc=2pt, colbacktitle=CardBlue, coltitle=white, fonttitle=\bfseries, left=8pt, right=8pt, top=5pt, bottom=5pt, toptitle=3pt, bottomtitle=3pt, before skip=8pt, after skip=8pt},
+  codebox/.style={enhanced, breakable, colback=CodeBg, colframe=gray!35, boxrule=0.4pt, arc=2pt, left=6pt, right=6pt, top=2pt, bottom=2pt, before skip=6pt, after skip=6pt},
+  metabox/.style={enhanced, colback=MetaBg, colframe=gray!25, boxrule=0.4pt, arc=2pt, left=8pt, right=8pt, top=5pt, bottom=5pt},
+}
+
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries\color{SlideRed} 函数式编程与 Agda 讲义\par}
+\vspace{0.8cm}
+{\LARGE 2026 年课程 Ch16–Ch28 合订中文本\par}
+\vspace{2.2cm}
+{\Large 原作者：胡振江、张伟\par}
+\vspace{0.3cm}
+{\large 北京大学计算机学院\par}
+\vspace{2cm}
+\begin{minipage}{0.88\textwidth}\small
+本讲义依据课程官网 2026 年发布的 Ch16–Ch28 幻灯片整理翻译。英文讲解译为中文；数学公式转写为 LaTeX 数学文本，Agda/Haskell 代码恢复为 Unicode 代码文本，仅截图与复杂图示保留原图；逐步显示动画与重复大纲已合并。
+\end{minipage}
+\vfill
+{\large 整理日期：2026 年 12 月 25 日\par}
+\end{titlepage}
+\tableofcontents
+\clearpage
+\mainmatter
+\setcounter{chapter}{15}
+\chapter{计算式编程导论}
+\begin{tcolorbox}[metabox]
+原课件文件：\texttt{\detokenize{ch16_intro.pdf}}\\ 原课件总页数：64 页\\ 授课日期：2026年11月11日\\ 原作者：胡振江、张伟（北京大学计算机学院）
+\end{tcolorbox}
+\section{规约与实现}
+\slidehead{大纲}
+
+1 规约与实现\par
+
+
+2 问题求解\par
+
+
+3 程序演算\par
+
+
+\slidehead{规约与实现}
+
+规约描述算法要完成什么任务，表达程序员的意图，应尽可能清晰。\par
+
+
+实现描述任务如何完成，表达一个算法（一次执行），应在可用的时间和空间内高效完成。\par
+
+
+二者的联系在于：应证明实现满足规约。\par
+
+
+\slidehead{如何编写规约？}
+
+用谓词：描述算法输入与输出之间的预期关系。\par
+
+
+用函数：描述算法从输入到输出的直接函数映射，该映射可执行，但可能效率极低。\par
+
+
+\slidehead{用谓词规约算法（1/3）}
+
+规约：描述算法输入与输出之间的预期关系。\par
+
+
+\begin{tcolorbox}[slidecardgreen, title={例：increase}]
+
+该规约\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{increase} :: \mathit{Int} \to \mathit{Int} \\ &\mathit{increase}\ x > \mathit{square}\ x\end{align*}
+
+
+表明 increase 的结果应严格大于其输入的平方，其中 square $x = x * x.$\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{用谓词规约算法（2/3）}
+
+在这种情况下，先给出一个实现，然后证明它满足规约。\par
+
+
+\begin{tcolorbox}[slidecardgreen, title={例：increase（续）}]
+
+一个实现是\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{increase}\ x = \mathit{square}\ x + 1\]
+
+
+可通过如下简单演算证明。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{increase}\ x \\ &=\quad \{\, \text{increase 的定义} \,\} \\ &\mathit{square}\ x + 1 \\ &>\quad \{\, \text{算术性质} \,\} \\ &\mathit{square}\ x\end{align*}
+
+
+\end{tcolorbox}
+
+
+\slidehead{用谓词规约算法（3/3）}
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+给出 increase 的另一个实现，并证明你的实现满足其规约。\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{用函数规约算法（1/3）}
+
+规约：描述算法从输入到输出的直接函数映射，该映射可执行，但可能效率极低。\par
+
+
+\begin{tcolorbox}[slidecardgreen, title={例：quad}]
+
+计算一个数的四次方的规约可以直截了当地描述为\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{quad}\ x = x * x * x * x\]
+
+
+该规约效率不高，因为乘法被使用了三次。\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{用函数规约算法（2/3）}
+
+有了函数式规约，我们无需发明实现，只需通过演算改进规约。\par
+
+
+\begin{tcolorbox}[slidecardgreen, title={例：quad（续）}]
+
+我们通过以下演算推导（开发）出一个只需两次乘法的有效算法。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\quad \mathit{quad}\ x \\ &= \{\, \text{规约} \,\} \\ &\quad x * x * x * x \\ &= \{\, \text{since}\, *\, \text{is associative} \,\} \\ &\quad (x * x) * (x * x) \\ &= \{\, \text{square 的定义} \,\} \\ &\quad \mathit{square}\ x * \mathit{square}\ x \\ &= \{\, \text{square 的定义} \,\} \\ &\quad \mathit{square}\ (\mathit{square}\ x)\end{align*}
+
+
+\end{tcolorbox}
+
+
+\slidehead{用函数规约算法（3/3）}
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+扩展有效 quad 推导中的思路，为计算由下式定义的 exp 开发一个有效算法\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{exp}\ (x,\ n) = x^{n}.\]
+
+
+\end{tcolorbox}
+
+
+\slidehead{函数式规约的优点}
+
+函数式规约是可执行的。\par
+
+
+函数式规约能够直接通过函数或函数的复合来表达预期的映射，表达能力强。\par
+
+
+当所使用的函数结构良好且具有良好的代数性质时，函数式规约适合用于推理。\par
+
+
+在本课程中，我们考虑函数式规约。\par
+
+
+\section{问题求解}
+\slidehead{鹤龟算}
+
+\begin{tcolorbox}[slidecardred, title={鹤龟问题}]
+
+笼子里混养着一些鹤（tsuru）和龟（kame）。已知共有 6 个头和 20 条腿。求鹤和龟的数量。\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{幼儿园式方法}
+
+简单枚举\par
+
+
+\slidehead{小学}
+
+推理：如果 6 只动物全是鹤，则应有 6 $\times$ 2 = 12 条腿。\par
+
+
+然而实际上有 20 条腿，多出的 20 $-$ 12 = 8 条腿必定属于某些龟。\par
+
+
+由于一只龟可多出 2 条腿，故有 8 $/$2 = 4 只龟。\par
+
+
+因此必有 6 $-$ 4 = 2 只鹤。\par
+
+
+\slidehead{中学}
+
+代数（方程理论）\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}x + y &= 6 \\ 2\ x + 4\ y &= 20\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathrm{which}\ \mathrm{gives} & \\ x &= 2 \\ y &= 4\end{align*}
+
+
+
+同一个问题可能因我们手中所持的工具不同而具有不同的难度。\par
+
+
+如果使用方程理论，许多算术问题都能轻松解决。\par
+
+
+解决编程问题的工具是什么？我们是否拥有一种用于构造正确且高效程序的“方程理论”？\par
+
+
+\Needspace{4\baselineskip}
+\[\Downarrow\]
+
+
+计算式编程\par
+
+
+\slidehead{一个编程问题}
+
+你能为求解以下问题开发一个正确的线性时间程序吗？\par
+
+
+\begin{tcolorbox}[slidecardred, title={最大段和问题}]
+
+给定一个数字列表，求所有连续子列表之和的最大值。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}[- 1,\ 3,\ 3, - 4, - 1,\ 4,\ 2, - 1] &= \Rightarrow\ 7 \\ [- 1,\ 3,\ 1, - 4, - 1,\ 4,\ 2, - 1] &= \Rightarrow\ 6 \\ [- 1,\ 3,\ 1, - 4, - 1,\ 1,\ 2, - 1] &= \Rightarrow\ 4\end{align*}
+
+
+\end{tcolorbox}
+
+
+\slidehead{一个简单解法}
+
+1 枚举所有段（segs）；\par
+
+
+2 计算每个段的和（sums）；\par
+
+
+3 计算所有和中的最大值（max）。\par
+
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+\end{tcolorbox}
+
+
+长度为 n 的列表有多少个段？\par
+
+
+\begin{tcolorbox}[slidecardred]
+
+\end{tcolorbox}
+
+
+这个简单解法的时间复杂度是多少？\par
+
+
+\slidehead{确实存在一个巧妙的解法！}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+mss=0; s=0;
+for(i=0;i<n;i++){
+s += x[i];
+if(s<0) s=0;
+if(mss<s) mss= s;
+}
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&x\ [i]\ 3\ 1 - 4 - 1\ 1\ 2 - 1 \\ &s\ 0\ 3\ 4\ 0\ 0\ 1\ 3\ 2 \\ &\mathit{mss}\ 0\ 3\ 4\ 4\ 4\ 4\ 4\ 4\end{align*}
+
+
+
+简单解法与巧妙解法之间存在巨大差距！\par
+
+
+我们能否从简单解法演算出巧妙解法？\par
+
+
+为此需要哪些规则和定理？\par
+
+
+如何应用这些规则和定理来完成演算？\par
+
+
+我们能否复用这一推导过程来求解类似问题，比如最大递增段和问题？\par
+
+
+\section{程序演算}
+\slidehead{变换式编程}
+
+首先编写清晰且正确的程序，然后使用程序变换技术逐步将其变换为更高效的等价程序。\par
+
+
+规约：清晰且正确的程序\par
+
+
+\Needspace{4\baselineskip}
+\[\Downarrow\]
+
+
+折叠/展开程序变换\par
+
+
+高效程序\par
+
+
+\slidehead{程序演算}
+
+程序演算是一种基于构造式算法学的程序变换，构造式算法学是一个用于建立操作程序的定律/规则/理论的框架。\par
+
+
+规约：清晰且正确的程序\par
+
+
+\Needspace{4\baselineskip}
+\[\Downarrow\]
+
+
+无折叠程序变换\par
+
+
+高效程序\par
+
+
+\slidehead{程序演算方面的工作}
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathrm{Algorithm}\ \mathrm{Derivation} \\ &\mathrm{Fold}/\mathrm{Unfold}-\mathrm{based}\ \mathrm{Transformational}\ \mathrm{Programming}\end{align*}
+
+
+（Darlington\&Burstall:77）\par
+
+
+Bird–Meertens 形式化（BMF）（Bird:87） 程序设计代数（Bird\&de Moor:96） 我们在计算式程序变换方面的工作 融合（ICFP’96） 元组化（ICFP’97） 累积（NGC’99） 求逆/双向化（MPC’04, PEPM’07, ICFP’07, MPC’10, ICFP’10） 动态规划（ICFP’00, ICFP’03, ICFP’08） 并行化（POPL’98, ESOP’02, PLDI’07, POPL’09, ESOP’12）\par
+
+
+\slidehead{本课程将讲授什么？}
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathrm{Algorithm}\ \mathrm{Derivation} \\ &\mathrm{Fold}/\mathrm{Unfold}-\mathrm{based}\ \mathrm{Transformational}\ \mathrm{Programming}\end{align*}
+
+
+（Darlington\&Burstall:77）\par
+
+
+Bird–Meertens 形式化（BMF）（Bird:87） 程序设计代数（Bird\&de Moor:96） 我们在计算式程序变换方面的工作 融合（ICFP’96） 元组化（ICFP’97） 累积（NGC’99） 求逆/双向化（MPC’04, PEPM’07, ICFP’07, MPC’10, ICFP’10） 动态规划（ICFP’00, ICFP’03, ICFP’08） 并行化（POPL’98, ESOP’02, PLDI’07, POPL’09, ESOP’12）\par
+
+
+$\Uparrow$ 函数式编程（算法语言的基本概念、程序规约与推理）\par
+
+
+\slidehead{计划}
+
+1 演算工具：Agda（约 3 讲）\par
+
+
+在 Agda 中学习函数式编程 在 Agda 中学习程序推理 2 程序演算：BMF（约 4 讲）\par
+
+
+学习从问题规约出发计算程序的基本编程理论 学习计算程序的基本技术 3 计算式编程的应用（约 1 讲）\par
+
+
+学习如何求解一大类优化问题 学习如何自动并行化顺序程序\par
+
+
+\slidehead{参考文献}
+
+Aaron Stump, Verified Functional Programming in Agda. ACM Book, 2016.\par
+
+
+Ulf Norell, Dependently Typed Programming in Agda. Advanced Functional Programming 2008: 230-266.\par
+
+
+Richard Bird, Lecture Notes on Constructive Functional Programming, Technical Monograph PRG-69, Oxford University, 1988.\par
+
+
+Richard Bird and Oege de Moor, The Algebra of Programming, Prentice-Hall, 1996.\par
+
+
+Roland Backhouse, Program Construction: Calculating Implementation from Specification, Wiley, 2003.\par
+
+
+\slidehead{作业}
+
+16-1 按照幻灯片中的三个步骤，编写一个 Haskell 程序求解最大段和问题。\par
+
+
+16-2 使用幻灯片中的巧妙算法，编写一个 Haskell 程序求解最大段和问题。\par
+
+
+\setcounter{chapter}{16}
+\chapter{Agda 基础}
+\begin{tcolorbox}[metabox]
+原课件文件：\texttt{\detokenize{ch17_agda_basics.pdf}}\\ 原课件总页数：19 页\\ 授课日期：2026年11月11日\\ 原作者：胡振江、张伟（北京大学计算机学院）
+\end{tcolorbox}
+\section{什么是 Agda？}
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item • 一种依赖类型编程语言
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item – 用 Haskell 实现
+\end{itemize}
+\item • 一个证明助手：命题即类型
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item – 类型：命题
+\item – 项（函数式程序）：证明
+\end{itemize}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\begin{center}\includegraphics[width=280.8pt]{assets/ch17_fig_0000.png}\end{center}
+
+
+\section{安装}
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item • 安装 Agda 有几种方式：
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item – 使用 Hackage 上发布的源码包
+\item – 使用为你的平台准备的二进制包
+\item – 使用 Git 仓库中的开发版本
+\end{itemize}
+\item • 更多信息请参见 \url{https://agda.readthedocs.io/en/latest/getting-started/installation.html}
+\end{itemize}
+
+\section{教材}
+
+\Needspace{4\baselineskip}
+\begin{center}\includegraphics[width=204.1pt]{assets/ch17_fig_0001.png}\end{center}
+
+
+\url{https://dl.acm.org/doi/book/10.1145/2841316}\par
+
+
+Agda 源码：\url{http://svn.divms.uiowa.edu/repos/clc/projects/agda/ial-releases/1.2}\par
+
+
+\section{参考文献}
+
+\Needspace{6\baselineskip}
+\begin{center}\includegraphics[width=290.0pt]{assets/ch17_fig_0002.png}\end{center}
+
+
+\url{https://plfa.github.io/}\par
+
+
+17.1 布尔值的函数式编程\par
+
+
+\section{声明布尔值的数据类型}
+
+bool.agda\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+module bool where
+-------------------------------
+-- datatypes
+-------------------------------
+data @mbB  : Set where
+   tt : @mbB 
+   ff : @mbB 
+\end{Verbatim}
+\end{tcolorbox}
+
+
+基本命令\par
+
+
+加载：C-c C-l 类型检查：C-c C-d 计算：C-c C-n\par
+
+
+\section{定义布尔运算}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+-- not
+~_ : @mbB  → @mbB 
+~ tt = ff
+~ ff = tt
+-- and
+_&&_ : @mbB  → @mbB  → @mbB 
+tt && b = b
+ff && b = ff
+-- or
+_||_ : @mbB  → @mbB  → @mbB 
+tt || b = tt
+ff || b = b
+\end{Verbatim}
+\end{tcolorbox}
+
+
+注：类型不可省略。\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+if_then_else_ : ∀ {@mel } {A : Set @mel }
+                 → @mbB  → A → A → A
+if tt then y else z = y
+if ff then y else z = z
+_xor_ : @mbB  → @mbB  → @mbB 
+tt xor ff = tt
+ff xor tt = tt
+tt xor tt = ff
+ff xor ff = ff
+_nor_ : @mbB  → @mbB  → @mbB 
+x nor y = ~ (x || y)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+17.2 构造性证明\par
+
+
+\section{Curry–Howard 同构}
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item • 公式（性质）即类型
+\end{itemize}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+~ ~ tt ≡ tt
+\end{Verbatim}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item • 证明即程序
+\end{itemize}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+~~tt : ~ ~ tt ≡ tt
+~~tt = refl
+~~ff : ~ ~ ff ≡ ff
+~~ff = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+定义相等。\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+data _≡_ {@mel } {A : Set @mel } (x : A) : A → Set @mel  where
+   refl : x ≡ x
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{使用模式匹配证明定理}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+~~-elim : ∀ (b : @mbB ) → ~ ~ b ≡ b
+~~-elim tt = ~~tt
+~~-elim ff = ~~ff
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+&&-idem : ∀ (b : @mbB ) → b && b ≡ b
+&&-idem tt = refl
+&&-idem ff = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{隐式参数}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+&&-idem : ∀ (b : @mbB ) → b && b ≡ b
+&&-idem tt = refl
+&&-idem ff = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+自动推导 $\mathbb{B}$\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+&&-idem : ∀ (b) → b && b ≡ b
+&&-idem tt = refl
+&&-idem ff = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+隐式参数 b\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+&&-idem : ∀ {b} → b && b ≡ b
+&&-idem{tt} = refl
+&&-idem{ff} = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+&&-idem-tt : tt && tt ≡ tt
+&&-idem-tt = &&-idem
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+=
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+&&-idem-tt : tt && tt ≡ tt
+&&-idem-tt = &&-idem{tt}
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{带假设的定理}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+||≡ff₂ : ∀ {b1 b2} → b1 || b2 ≡ ff → b2 ≡ ff
+||≡ff₂ {tt} ()
+||≡ff₂ {ff}{tt} ()
+||≡ff₂ {ff}{ff} p = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+荒谬模式（）：所考虑的情形不可能发生。\par
+
+
+课堂练习：证明下列命题。\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+||≡ff₁ : ∀ {b1 b2} → b1 || b2 ≡ ff → ff ≡ b1
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{对等式证明进行模式匹配}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+||-cong₁ : ∀ {b1 b1' b2} →
+           b1 ≡ b1' → b1 || b2 ≡ b1' || b2
+||-cong₁ refl = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\textit{注：参数位置匹配 \texttt{refl} 即引入等式；结果位置写 \texttt{refl} 即由定义性相等得证。}\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+=
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+||-cong₁ : ∀ {b1 b1' b2} →
+           b1 ≡ b1' → b1 || b2 ≡ b1' || b2
+||-cong₁{b1}{.b1’}{b2} refl = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+点模式\par
+
+
+\section{rewrite 指令}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+||-cong₂ : ∀ {b1 b2 b2’} →
+           b2 ≡ b2' → b1 || b2 ≡ b1 || b2'
+||-cong₂ p rewrite p = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+rewrite p：允许使用由 p 证明的更复杂的等式\par
+
+
+\section{其他示例}
+
+多态定理\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+ite-same : ∀{@mel }{A : Set @mel } →
+           ∀(b : @mbB ) (x : A) →
+           (if b then x else x) ≡ x
+ite-same tt x = refl
+ite-same ff x = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+@mbB -contra : ff ≡ tt → ∀{@mel } {P : Set @mel } → P
+@mbB -contra ()
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{作业}
+
+17.1. 定义一个数据类型 day，它类似于 B 数据类型，但为星期中的每一天各有一个构造子。\par
+
+
+17.2. 使用上一题中的 day 数据类型，定义一个类型为 day $\to$ day 的函数 nextday，给定一周中的某一天，它将返回一周中的下一天。\par
+
+
+17.3. 给出下列公式的证明：\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+ite-arg : ∀{@mel  @mel '}{A : Set @mel }{B : Set @mel '}→
+          (f : A → B)(b : @mbB )(x y : A) →
+   (f (if b then x else y)) ≡ (if b then f x else f y)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\setcounter{chapter}{17}
+\chapter{Agda 中的自然数}
+\begin{tcolorbox}[metabox]
+原课件文件：\texttt{\detokenize{ch18_agda_nat.pdf}}\\ 原课件总页数：23 页\\ 授课日期：2026年11月18日\\ 原作者：胡振江、张伟（北京大学计算机学院）
+\end{tcolorbox}
+\section{皮亚诺自然数}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+data ℕ : Set where
+   zero : ℕ
+   suc : ℕ → ℕ
+0 = zero
+1= suc zero
+2 = suc (suc zero)
+3= suc (suc (suc zero))
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+...
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{自然数上的一些运算}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+_+_ : ℕ → ℕ → ℕ
+zero + n = n
+suc m + n = suc (m + n)
+_*_ : ℕ → ℕ → ℕ
+zero * n = zero
+suc m * n = n + (m * n)
+pred : ℕ → ℕ
+pred 0 = 0
+pred (suc n) = n
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{关于加法的两个简单定理}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+0+ : ∀ (x : ℕ) → 0 + x ≡ x
+0+ x = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
++0 : ∀ (x : ℕ) → x + 0 ≡ x
++0 zero = refl
++0 (suc x) rewrite +0 x = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{结合律与使用 hole}
+
+加法的结合律\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
++assoc : ∀ (x y z : ℕ) → x + (y + z) ≡ (x + y) + z
++assoc zero y z = refl
++assoc (suc x) y z rewrite +assoc x y z = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+如何通过“hole”来交互式地开发以上的证明？\par
+
+
+步骤1: 通过？引入hole\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
++assoc zero y z = ？
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+Ctrl+cCtrl+l
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
++assoc zero y z = {! 0!}
+\end{Verbatim}
+\end{tcolorbox}
+
+
+步骤2: Ctrl+cCtrl+, 观察正规化后的goal和 context\par
+
+
+Goal：y+z $\equiv$ y+z\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+--------------------------------------------
+\end{Verbatim}
+\end{tcolorbox}
+
+
+z: N y: N\par
+
+
+步骤3：输入解决方法，Ctrl+c Ctrl+r 进行检查（有时可自动推导出解决方法）\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
++assoc zero y z = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+练习：证明 +assoc 的第二种情形。\par
+
+
+\section{加法的交换律与辅助引理}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\footnotesize, breaklines=true, breakanywhere=true]
++comm : ∀(x y : N) →x + y ≡y + x
++comm zero y = ?
++comm (suc x) y = ?
+\end{Verbatim}
+\end{tcolorbox}
+
+
+加载文件（Ctrl+c Ctrl+l）\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\footnotesize, breaklines=true, breakanywhere=true]
++comm : ∀(x y : N) →x + y ≡y + x
++comm zero y = { }0
++comm (suc x) y = { }1
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+---------------------------------------------------------
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\footnotesize, breaklines=true, breakanywhere=true]
+?0 : zero + y ≡y + zero
+?1 : suc x + y ≡y + suc x
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\footnotesize, breaklines=true, breakanywhere=true]
++comm : ∀(x y : N) →x + y ≡y + x
++comm zero y = { }0
+\end{Verbatim}
+\end{tcolorbox}
+
+
+观察 hole（Ctrl+c Ctrl+,）\par
+
+
+Goal：y $\equiv$ y+0\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+--------------------------------------------------
+\end{Verbatim}
+\end{tcolorbox}
+
+
+y: N\par
+
+
+因此，\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\footnotesize, breaklines=true, breakanywhere=true]
++comm : ∀(x y : N) →x + y ≡y + x
++comm zero y rewrite +0 y = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\footnotesize, breaklines=true, breakanywhere=true]
++comm : ∀(x y : N) →x + y ≡y + x
++comm zero y rewrite +0 y = refl
++comm (suc x) y = { }0
+\end{Verbatim}
+\end{tcolorbox}
+
+
+目标：suc (x + y) $\equiv$ y + suc x\par
+
+
+y: N x: N\par
+
+
+我们可以利用归纳假设 x + y $\equiv$ y + x 来重写上面的goal\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\footnotesize, breaklines=true, breakanywhere=true]
++comm : ∀(x y : N) →x + y ≡y + x
++comm zero y rewrite +0 y = refl
++comm (suc x) y rewrite +comm x y = { }0
+\end{Verbatim}
+\end{tcolorbox}
+
+
+目标：suc (y + x) $\equiv$ y + suc x\par
+
+
+证明辅助引理： suc (y + x) $\equiv$ y + suc x？\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\footnotesize, breaklines=true, breakanywhere=true]
++suc : ∀(x y : N) →x + (suc y) ≡suc (x + y)
++suc zero y = refl
++suc (suc x) y rewrite +suc x y = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+使用辅助引理\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\footnotesize, breaklines=true, breakanywhere=true]
++comm : ∀(x y : N) →x + y ≡y + x
++comm zero y rewrite +0 y = refl
++comm (suc x) y rewrite +suc y x | +comm x y = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{乘法的分配律与归纳变量的选择}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\footnotesize, breaklines=true, breakanywhere=true]
+*distribr : ∀(x y z : N) →(x + y) * z ≡x * z + y * z
+*distribr x y z = {  }0
+\end{Verbatim}
+\end{tcolorbox}
+
+
+选择递归变量 Ctrl+cCtrl+l\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\footnotesize, breaklines=true, breakanywhere=true]
+*distribr : ∀(x y z : N) →(x + y) * z ≡x * z + y * z
+*distribr zero y z = {  }0
+*distribr (suc x) y z = {  }1
+\end{Verbatim}
+\end{tcolorbox}
+
+
+选择递归变量 Ctrl+cCtrl+, y * z $\equiv$ y * z\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+Ctrl+cCtrl+r
+*distribr zero y z = refl
+*distribr (suc x) y z = {  }1
+*distribr (suc x) y z = {  }0
+\end{Verbatim}
+\end{tcolorbox}
+
+
+观察goal和context Ctrl+cCtrl+, z + (x + y) * z $\equiv$ z + x * z + y * z 即：z + ((x + y) * z) $\equiv$ (z + x * z) + y * z\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\footnotesize, breaklines=true, breakanywhere=true]
+*distribr : ∀(x y z : N) →(x + y) * z ≡x * z + y * z
+*distribr zero y z = refl
+*distribr (suc x) y z rewrite *distribr x y z = +assoc z (x * z)  (y * z)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{算术比较}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+_<_ : ℕ → ℕ → @mbB 
+0 < 0 = ff
+0 < (suc y) = tt
+(suc x) < (suc y) = x < y
+(suc x) < 0 = ff
+_=ℕ_ : ℕ → ℕ → @mbB 
+0 =ℕ 0 = tt
+suc x =ℕ suc y = x =ℕ y
+_=ℕ_ = ff
+_≤_ : ℕ → ℕ → @mbB 
+x ≤ y = (x < y) || x =ℕ y
+_>_ : ℕ → ℕ → @mbB 
+a > b = b < a
+_≥_ : ℕ → ℕ → @mbB 
+a ≥ b = b ≤ a
+\end{Verbatim}
+\end{tcolorbox}
+
+
+自然数不可能小于0\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+<-0 : ∀ (x : ℕ) → x < 0 ≡ ff
+<-0 0 = refl
+<-0 (suc y) = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+传递性\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+<-trans : ∀ {x y z : ℕ} → x < y ≡ tt → y < z ≡ tt → x < z ≡ tt
+<-trans {x} {0} p1 p2 rewrite <-0 x = @mbB -contra p1
+<-trans {0} {suc y} {0} p1 ()
+<-trans {0} {suc y} {suc z} p1 p2 = refl
+<-trans {suc x} {suc y} {0} p1 ()
+<-trans {suc x} {suc y} {suc z} p1 p2 = <-trans {x} {y} {z} p1 p2
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+@mbB -contra : ff ≡ tt → ∀{@mel } {P : Set @mel } → P
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{带点变量}
+
+<-trans: $\forall$ \{x y z: N\} $\to$\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+x<y≡ tt→y< z≡tt→ x<z≡ tt
+<-trans p q = {  }0
+\end{Verbatim}
+\end{tcolorbox}
+
+
+观察goal和context Ctrl+cCtrl+, Goal: .x < .z $\equiv$ tt\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+-------------------------------------------------
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\footnotesize, breaklines=true, breakanywhere=true]
+p : .x < .y ≡tt
+q : .y < .z ≡tt
+.z : N
+.y : N
+.x : N
+\end{Verbatim}
+\end{tcolorbox}
+
+
+<-trans\{x\}\{y\}\{z\} p q = \{ \}0\par
+
+
+观察goal和context Ctrl+cCtrl+, Goal: x < z $\equiv$ tt\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\footnotesize, breaklines=true, breakanywhere=true]
+p : x < y ≡tt
+q : y < z ≡tt
+z : N
+y : N
+x : N
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{相等性测试}
+
+类型为 A $\to$ A $\to$ B 的函数 f 称为相等测试，当且仅当 f x y 返回 tt 时 x $\equiv$ y 可证。\par
+
+
+如何证明 $\_\,=\,\mathbb{N}\,\_$是一个相等测试。\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+_=ℕ_ : ℕ → ℕ → @mbB 
+0 =ℕ 0 = tt
+suc x =ℕ suc y = x =ℕ y
+_=ℕ_ = ff
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+=ℕ-to-≡ : ∀ {x y : ℕ} → x =ℕ y ≡ tt → x ≡ y
+=ℕ-to-≡ {0} {0} u = refl
+=ℕ-to-≡ {suc x} {0} ()
+=ℕ-to-≡ {0} {suc y} ()
+=ℕ-to-≡ {suc x} {suc y} u rewrite =ℕ-to-≡ {x} {y} u = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+=ℕ-from-≡ : ∀ {x y : ℕ} → x ≡ y → x =ℕ y ≡ tt
+=ℕ-from-≡ {x} refl = =ℕ-refl x
+=ℕ-refl : ∀ (x : ℕ) → (x =ℕ x) ≡ tt
+=ℕ-refl 0 = refl
+=ℕ-refl (suc x) = =ℕ-refl x
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{互递归定义}
+
+相互递归的函数定义\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+is-even : ℕ → @mbB 
+is-odd : ℕ → @mbB 
+is-even zero = tt
+is-even (suc x) = is-odd x
+is-odd zero = ff
+is-odd (suc x) = is-even x
+\end{Verbatim}
+\end{tcolorbox}
+
+
+相互递归的证明\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+even~odd : ∀ (x : ℕ) → is-even x ≡ ~ is-odd x
+odd~even : ∀ (x : ℕ) → is-odd x ≡ ~ is-even x
+even~odd zero = refl
+even~odd (suc x) = odd~even x
+odd~even zero = refl
+odd~even (suc x) = even~odd x
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{作业}
+
+18.1. 证明 \_*\_ 满足交换性和结合律。\par
+
+
+$\forall$ \{x y: N\} $\to$ x * y $\equiv$ y * x\par
+
+
+$\forall$ \{x y z: N\} $\to$ x * (y * z) $\equiv$ (x * y) * z\par
+
+
+18.2. 证明下面的性质。\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+∀ (n : ℕ) → n < n ≡ ff
+∀ {x y : ℕ} → x < y ≡ tt → y < x ≡ ff
+∀ (n m : ℕ) → n < m ≡ tt || n =ℕ m || m < n ≡ tt
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\setcounter{chapter}{18}
+\chapter{Agda 中的列表}
+\begin{tcolorbox}[metabox]
+原课件文件：\texttt{\detokenize{ch19_agda_list.pdf}}\\ 原课件总页数：8 页\\ 授课日期：2026年11月18日\\ 原作者：胡振江、张伟（北京大学计算机学院）
+\end{tcolorbox}
+\section{列表数据类型与类型参数}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+data @mbL  {@mel } (A : Set @mel ) : Set @mel  where
+   [] : @mbL  A
+   _::_ : (x : A) (xs : @mbL  A) → @mbL  A
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+[]
+1::2 ::3::[]
+tt::tt::ff::ff::[]
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{列表上的基本操作}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+[_] : ∀ {@mel } {A : Set @mel } → A → @mbL  A
+[ x ] = x :: []
+is-empty : ∀{@mel }{A : Set @mel } → @mbL  A → @mbB 
+is-empty [] = tt
+is-empty (_ :: _) = ff
+head : ∀{@mel }{A : Set @mel } → (l : @mbL  A) → is-empty l ≡ ff → A
+head [] ()
+head (x :: xs) _ = x
+head2 : ∀{@mel }{A : Set @mel } → (l : @mbL  A) → maybe A
+head2 [] = nothing
+head2 (a :: _) = just a
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+length : ∀{@mel }{A : Set @mel } → @mbL  A → ℕ
+length [] = 0
+length (x :: xs) = suc (length xs)
+_++_ : ∀ {@mel } {A : Set @mel } → @mbL  A → @mbL  A → @mbL  A
+[] ++ ys = ys
+(x :: xs) ++ ys = x :: (xs ++ ys)
+map : ∀ {@mel  @mel '} {A : Set @mel } {B : Set @mel '}→ (A → B) → @mbL  A → @mbL  B
+map f [] = []
+map f (x :: xs) = f x :: map f xs
+filter : ∀{@mel }{A : Set @mel } → (A → @mbB ) → @mbL  A → @mbL  A
+filter p [] = []
+filter p (x :: xs) = let r = filter p xs in
+                     if p x then x :: r else r
+foldr : ∀{@mel  @mel '}{A : Set @mel }{B : Set @mel '}→ (A → B → B) → B → @mbL  A → B
+foldr f b [] = b
+foldr f b (a :: as) = f a (foldr f b as)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{关于列表操作的推理}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+length-++ : ∀{@mel }{A : Set @mel }(l1 l2 : @mbL  A) →
+             length (l1 ++ l2) ≡ (length l1) + (length l2)
+length-++ [] l2 = refl
+length-++ (h :: t) l2 rewrite length-++ t l2 = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+map-append : ∀ {@mel  @mel '} {A : Set @mel } {B : Set @mel '}→
+             (f : A → B) (l1 l2 : @mbL  A) →
+             map f (l1 ++ l2) ≡ (map f l1) ++ (map f l2)
+map-append f [] l2 = refl
+map-append f (x :: xs) l2 rewrite map-append f xs l2 = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{过滤后列表的长度，以及 with 构造}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+length-filter : ∀{@mel }{A : Set @mel }(p : A → @mbB )(l : @mbL  A) →
+                 length (filter p l) ≤ length l ≡ tt
+length-filter p [] = refl
+length-filter p (x :: l) with p x
+…| tt = length-filter p l
+…| ff = ≤-trans{length (filter p l)}
+          (length-filter p l)
+          (≤-suc (length l))
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+postulate
+   ≤-trans : ∀ {x y z : ℕ} →
+             x ≤ y ≡ tt → y ≤ z ≡ tt → x ≤ z ≡ tt
+   ≤-suc : (x : ℕ) → x ≤ suc x ≡ tt
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{filter 是幂等的}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+filter-idem : ∀{@mel }{A : Set @mel }(p : A → @mbB )(l : @mbL  A) →
+              (filter p (filter p l)) ≡ (filter p l)
+filter-idem p [] = refl
+filter-idem p (x :: l) with keep (p x)
+filter-idem p (x :: l) | tt , p’
+       rewrite p' | p' | filter-idem p l = refl
+filter-idem p (x :: l) | ff , p’
+       rewrite p' = filter-idem p l
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+keep: ∀{@mel }{A:Set @mel }→(x:A)→Σ A (λy→ x≡ y)
+keep x =(x,refl)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{作业}
+
+19.1. 定义一个多态函数 takeWhile，它接受类型 A 上的谓词（即类型为 A $\to$ B 的函数）和一个 A 的列表，并返回该列表中满足谓词的最长前缀。\par
+
+
+19.2. 定义一个函数 repeat，它接受一个数 n 和一个元素 a，并构造一个长度为 n、所有元素均为 a 的列表。19.3. 证明：若值 a 满足谓词 p，则 takeWhile p (repeat n a) 等于 repeat n a，其中 takeWhile 是你在上一题中定义的函数。\par
+
+
+\setcounter{chapter}{19}
+\chapter{内部验证}
+\begin{tcolorbox}[metabox]
+原课件文件：\texttt{\detokenize{ch20_internal.pdf}}\\ 原课件总页数：18 页\\ 授课日期：2026年11月25日\\ 原作者：胡振江、张伟（北京大学计算机学院）
+\end{tcolorbox}
+\section{外部证明与内部证明}
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item • 外部验证：证明独立于程序之外。
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item – 代数性质通常在外部证明
+\end{itemize}
+\item • 内部验证：编写具有更强语义表达能力的类型的函数。
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item – 可用于数据类型的基本不变量
+\item – 更易于应用于复杂程序
+\item – 更难阅读
+\end{itemize}
+\end{itemize}
+
+\section{向量数据类型}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+data @mbV  {@mel } (A : Set @mel ) : ℕ → Set @mel  where
+   [] : @mbV  A 0
+   _::_ : {n : ℕ} → A → @mbV  A n → @mbV   A (suc n)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+test-vector : @mbV  @mbB  4
+test-vector = ff :: tt :: ff :: ff :: []
+test-vector2 : @mbL  (@mbV  @mbB  2)
+test-vector2 = (ff :: tt :: []) ::
+               (tt :: ff :: []) ::
+               (tt :: ff :: []) :: []
+test-vector3 : @mbV  (@mbV  @mbB  3) 2
+test-vector3 = (tt :: tt :: tt :: []) ::
+               (ff :: ff :: ff :: []) :: []
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{向量上的函数}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+_++@mbV _ : ∀ {@mel } {A : Set @mel }{n m : ℕ} →
+        @mbV   A n → @mbV  A m → @mbV  A (n + m)
+[] ++@mbV  ys = ys
+(x :: xs) ++@mbV  ys = x :: xs ++@mbV  ys
+head@mbV  : ∀ {@mel } {A : Set @mel }{n : ℕ} → @mbV  A (suc n) → A
+head@mbV  (x :: _) = x
+tail@mbV  : ∀ {@mel } {A : Set @mel }{n : ℕ} → @mbV  A n → @mbV  A (pred n)
+tail@mbV  [] = []
+tail@mbV  (_ :: xs) = xs
+map@mbV  : ∀ {@mel  @mel '} {A : Set @mel } {B : Set @mel '}{n : ℕ} →
+       (A → B) → @mbV   A n → @mbV  B n
+map@mbV  f [] = []
+map@mbV  f (x :: xs) = f x :: map@mbV  f xs
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+concat@mbV  : ∀{@mel }{A : Set @mel }{n m : ℕ} →
+          @mbV  (@mbV  A n) m → @mbV  A (m * n)
+concat@mbV  [] = []
+concat@mbV  (x :: xs) = x ++@mbV  (concat@mbV  xs)
+nth@mbV  : ∀ {@mel } {A : Set @mel }{m : ℕ} →
+       (n : ℕ) → n < m ≡ tt → @mbV  A m → A
+nth@mbV  0 _ (x :: _) = x
+nth@mbV  (suc n) p (_ :: xs) = nth@mbV  n p xs
+nth@mbV  (suc n) () []
+nth@mbV  0 () []
+repeat@mbV  : ∀ {@mel } {A : Set @mel } → (a : A)(n : ℕ) → @mbV  A n
+repeat@mbV  a 0 = []
+repeat@mbV  a (suc n) = a :: (repeat@mbV  a n)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{二叉搜索树}
+
+\Needspace{6\baselineskip}
+\begin{center}\includegraphics[width=294.5pt]{assets/ch20_fig_0000.png}\end{center}
+
+
+\section{关系}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+module relations {@mel  @mel ' : level}{A : Set @mel }
+                 (_≥A_ : A → A → Set @mel ') where
+reflexive : Set (@mel  @msqu  @mel ')
+reflexive = ∀ {a : A} → a ≥A a
+transitive : Set (@mel  @msqu  @mel ')
+transitive = ∀ {a b c : A} → a ≥A b → b ≥A c → a ≥A c
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{布尔关系}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+module bool-relations {@mel  : level}{A : Set @mel } (_≤A_ : A → A → @mbB ) where
+open import relations (λ a a' → a' ≤A a ≡ tt) public using
+    (reflexive ; transitive)
+total : Set @mel 
+total = ∀ {a b : A} → a ≤A b ≡ ff → b ≤A a ≡ tt
+total-reflexive : total → reflexive
+total-reflexive tot {a} with keep (a ≤A a)
+total-reflexive tot {a} | tt , p = p
+total-reflexive tot {a} | ff , p = tot p
+_iso@mbB _ : A → A → @mbB 
+d iso@mbB  d' = d ≤A d' && d' ≤A d
+iso@mbB -intro : ∀{x y : A} → x ≤A y ≡ tt → y ≤A x ≡ tt → x iso@mbB  y ≡ tt
+iso@mbB -intro p1 p2 rewrite p1 | p2 = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{二叉搜索树}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+open import bool-relations using (transitive ; total)
+module bst (A : Set)
+           (_≤A_ : A → A → @mbB )
+           (≤A-trans : transitive _≤A_)
+           (≤A-total : total _≤A_) where
+data bst : A → A → Set where
+  bst-leaf : ∀ {l u : A} → l ≤A u ≡ tt → bst l u
+  bst-node : ∀ {l l' u' u : A}(d : A) →
+             bst l' d → bst d u' →
+             l ≤A l' ≡ tt → u' ≤A u ≡ tt →
+             bst l u
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{在二叉搜索树中查找元素}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+bst-search : ∀{l u : A}(d : A) →
+               bst l u → maybe (Σ A (λ d' → d iso@mbB  d' ≡ tt))
+bst-search d (bst-leaf _) = nothing
+bst-search d (bst-node d' L R _ _) with keep (d ≤A d')
+bst-search d (bst-node d' L R _ _) | tt , p1 with keep (d' ≤A d)
+bst-search d (bst-node d' L R _ _)
+    | tt , p1 | tt , p2 = just (d' , iso@mbB -intro p1 p2)
+bst-search d (bst-node d' L R _ _)
+    | tt , p1 | ff , p2 = bst-search d L
+bst-search d (bst-node d' L R _ _)
+    | ff , p1 = bst-search d R
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{Sigma 类型}
+
+$\Sigma$ 类型是通常的笛卡尔积类型 A $\times$ B 的推广，通常称为依赖和类型。\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+data Σ {@mel  @mel '} (A : Set @mel ) (B : A → Set @mel '): Set (@mel  @msqu  @mel ') where
+    _,_ : (a : A) → (b : B a) → Σ A B
+_×_ : ∀ {@mel  @mel '} (A : Set @mel ) (B : Set @mel ') → Set (@mel @msqu   @mel ')
+A × B = Σ A (λ x → B)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{Sigma 类型：非零自然数}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+ℕ⁺ : Set
+ℕ⁺ = Σ ℕ (λ n → iszero n ≡ ff)
+suc⁺ : ℕ⁺ → ℕ⁺
+suc⁺ (x , p) = (suc x , refl)
+_+⁺_ : ℕ⁺ → ℕ⁺ → ℕ⁺
+(x , p) +⁺ (y , q) = x + y , iszerosum2 x y p
+_*⁺_ : ℕ⁺ → ℕ⁺ → ℕ⁺
+(x , p) *⁺ (y , q) = (x * y , iszeromult x y p q)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{向 BST 中插入元素}
+
+规约：bst-insert: $\forall$\{lu: A\}(d: A) $\to$ bst l u $\to$ bst (min d l) (max d u)\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+min : A → A → A
+min = λ x y → if x ≤A y then x else y
+max : A → A → A
+max = λ x y → if x ≤A y then y else x
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{关于 min/max 的一些性质}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+min-≤1 : ∀{x y : A} → min x y ≤A x ≡ tt
+min-≤2 : ∀{x y : A} → min x y ≤A y ≡ tt
+max-≤1 : ∀{x y : A} → x ≤A max x y ≡ tt
+max-≤2 : ∀{x y : A} → y ≤A max x y ≡ tt
+min2-mono : ∀{x y y' : A} → y ≤A y' ≡ tt →
+            min x y ≤A min x y' ≡ tt
+max2-mono : ∀{x y y' : A} → y ≤A y' ≡ tt →
+            max x y ≤A max x y' ≡ tt
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{两个用于改变边界的辅助函数}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+bst-dec-lb : ∀ {l l' u' : A} → bst l' u' →
+             l ≤A l' ≡ tt → bst l u'
+bst-dec-lb (bst-leaf p) q = bst-leaf (≤A-trans q p)
+bst-dec-lb (bst-node d L R p1 p2) q =
+    bst-node d L R (≤A-trans q p1) p2
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{最终实现}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+bst-insert : ∀{l u : A}
+               (d : A) → bst l u → bst (min d l) (max d u)
+bst-insert d (bst-leaf p) =
+    bst-node d (bst-leaf ≤A-refl) (bst-leaf ≤A-refl)
+             min-≤1 max-≤1
+bst-insert d (bst-node d' L R p1 p2) with keep (d ≤A d')
+bst-insert d (bst-node d' L R p1 p2) | tt , p with bst-insert d L
+bst-insert d (bst-node d' L R p1 p2) | tt , p | L' rewrite p =
+    bst-node d’ L’ (bst-inc-ub R (≤A-trans max-≤2 p2))
+             (min2-mono p1) ≤A-refl
+bst-insert d (bst-node d' L R p1 p2) | ff , p with bst-insert d R
+bst-insert d (bst-node d' L R p1 p2) | ff , p | R' rewrite p =
+    bst-node d' (bst-dec-lb L p1) R’
+              min-≤2 (max2-mono p2)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{作业}
+
+20.1. 以嵌套方式使用向量类型 V，填写下面的洞，定义一个自然数矩阵的类型，其中该类型列出矩阵的维数：\_by\_matrix: N $\to$ N $\to$ Set n by m matrix =?\par
+
+
+20.2. 使用你在上一题中提出的定义，定义以下矩阵上的基本操作。当然，你应当先确定这些操作的类型，然后为它们编写代码（可能使用辅助函数）。(a) zero-matrix，它接收所需的维度，并生成一个具有这些维度的矩阵，其中矩阵中的每个值都是零。（问题还没结束，下页继续）\par
+
+
+(b) matrix-elt，它接收一个 n 乘 m 的矩阵以及处于这些边界内的行索引和列索引，并返回存储在该位置的元素。(c) diagonal-matrix，它接收一个元素 d 和一个维度 n，并返回一个 n 乘 n 的矩阵，该矩阵除对角线上的 d 之外处处为零。用它定义一个函数 identity-matrix，返回对角线为 1 的对角矩阵。(d) transpose，它通过交换行和列，将一个 n 乘 m 的矩阵变为一个 m 乘 n 的矩阵。(e) \_.\_，两个向量的点积。\par
+
+
+\setcounter{chapter}{20}
+\chapter{等式理论}
+\begin{tcolorbox}[metabox]
+原课件文件：\texttt{\detokenize{ch21_equality.pdf}}\\ 原课件总页数：10 页\\ 授课日期：2026年11月25日\\ 原作者：胡振江、张伟（北京大学计算机学院）
+\end{tcolorbox}
+\section{等式理论}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+infix 4 _≡_
+data _≡_ {A : Set} (x : A) : A → Set where
+   refl : x ≡ x
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+sym : ∀ {A : Set} {x y : A}
+   → x ≡ y
+     -----
+   → y ≡ x
+sym refl = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+trans : ∀ {A : Set} {x y z : A}
+   → x ≡ y
+   → y ≡ z
+    ------
+   → x ≡ z
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+cong : ∀ {A B : Set} (f : A → B) {x y : A}
+   → x ≡ y
+     ---------
+   → f x ≡ f y
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+cong-app : ∀ {A B : Set} {f g : A → B}
+   → f ≡ g
+     ---------------------
+   → ∀ (x : A) → f x ≡ g x
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+subst : ∀ {A : Set} {x y : A} (P : A → Set)
+   → x ≡ y
+     ---------
+   → P x → P y
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{等式推理}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+infix 1 begin_
+Infixr 2 _≡⟨⟩_ _≡⟨_⟩_
+infix 3 _@msq 
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+begin_ : ∀ {x y : A}
+   → x ≡ y
+     -----
+   → x ≡ y
+begin x≡y = x≡y
+\end{Verbatim}
+\end{tcolorbox}
+
+
+推理开始\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+_≡⟨⟩_ : ∀ (x : A) {y : A}
+   → x ≡ y
+     -----
+   → x ≡ y
+x ≡⟨⟩ x≡y = x≡y
+\end{Verbatim}
+\end{tcolorbox}
+
+
+从x新开始 经过等式变换\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+_≡⟨_⟩_ : ∀ (x : A) {y z : A}
+   → x ≡ y
+   → y ≡ z
+     -----
+   → x ≡ z
+x ≡⟨ x≡y ⟩ y≡z = trans x≡y y≡z
+\end{Verbatim}
+\end{tcolorbox}
+
+
+从x开始经过 等式传递变换\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+_@msq  : ∀ (x : A)
+     -----
+   → x ≡ x
+x @msq  = refl
+\end{Verbatim}
+\end{tcolorbox}
+
+
+证明结束\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+trans′ : ∀ {A : Set} {x y z : A}
+   → x ≡ y
+   → y ≡ z
+     -----
+   → x ≡ z
+trans′ {A} {x} {y} {z} x≡y y≡z =
+  begin
+    x
+  ≡⟨ x≡y ⟩
+    y
+  ≡⟨ y≡z ⟩
+    z
+  @msq 
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{自然数上的证明例}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+data ℕ : Set where
+   zero : ℕ
+   suc : ℕ → ℕ
+_+_ : ℕ → ℕ → ℕ
+zero + n = n
+(suc m) + n = suc (m + n)
+postulate
+   +-identity : ∀ (m : ℕ) → m + zero ≡ m
+   +-suc : ∀ (m n : ℕ) → m + suc n ≡ suc (m + n)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+如何通过等式变换证明加法的交换性？\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
++-comm : ∀ (m n : ℕ) → m + n ≡ n + m
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
++-comm m zero =
+ begin
+   m + zero
+ ≡⟨ +-identity m ⟩
+   m
+ ≡⟨⟩
+   zero + m
+ @msq 
++-comm m (suc n) =
+ begin
+   m + suc n
+ ≡⟨ +-suc m n ⟩
+   suc (m + n)
+ ≡⟨ cong suc (+-comm m n) ⟩
+   suc (n + m)
+ ≡⟨⟩
+  suc n + m
+ @msq 
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{作业}
+
+21-1. 利用等式推理证明下面两个性质：\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
++-identity : ∀ (m : ℕ) → m + zero ≡ m
++-suc : ∀ (m n : ℕ) → m + suc n ≡ suc (m + n)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\setcounter{chapter}{21}
+\chapter{Bird–Meertens 形式化（BMF）}
+\begin{tcolorbox}[metabox]
+原课件文件：\texttt{\detokenize{Ch22.pdf}}\\ 原课件总页数：63 页\\ 授课日期：2026年12月2日\\ 原作者：胡振江、张伟（北京大学计算机学院）
+\end{tcolorbox}
+\section{贯穿示例：最大段和问题}
+\slidehead{大纲}
+
+1 贯穿示例：最大段和问题\par
+
+
+2 Bird–Meertens 形式化\par
+
+
+\slidehead{贯穿示例：最大段和问题}
+
+我们将通过演示如何开发一个正确的线性时间程序，来解释 BMF 的基本概念。\par
+
+
+\begin{tcolorbox}[slidecardred, title={最大段和问题}]
+
+给定一个数字列表，求所有连续子列表之和的最大值。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}[- 1,\ 3,\ 3, - 4, - 1,\ 4,\ 2, - 1] &= \Rightarrow\ 7 \\ [- 1,\ 3,\ 1, - 4, - 1,\ 4,\ 2, - 1] &= \Rightarrow\ 6 \\ [- 1,\ 3,\ 1, - 4, - 1,\ 1,\ 2, - 1] &= \Rightarrow\ 4\end{align*}
+
+
+\end{tcolorbox}
+
+
+\section{Bird–Meertens 形式化}
+\slidehead{引言}
+
+BMF 是一套供人们从规约推导程序的函数演算：包括用于定义函数的一系列概念与记号，以及用于操作函数的一组代数定律。\par
+
+
+
+\begin{tcolorbox}[slidecardred, title={问题}]
+
+考虑如下简单恒等式：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&(a_{1} \times a_{2} \times a_{3}) + (a_{2} \times a_{3}) + a_{3} + 1 \\ &= ((1 \times a_{1} + 1) \times a_{2} + 1) \times a_{3} + 1\end{align*}
+
+
+该等式以显而易见的方式推广到 n 个变量 a1 $,$ a2 $,...,$ a $n,$，我们将其称为 Horner 法则。\par
+
+
+每一边各使用了多少个 $\times$？\par
+
+
+我们能否把 $\times$ 推广为 $\otimes,$，把 + 推广为 $\oplus$？$\otimes$ 与 $\oplus$ 的本质约束是什么？你是否有合适的记号来简洁地表达 Horner 法则？\par
+
+
+\end{tcolorbox}
+
+
+\subsection{回顾：函数与列表}
+\slidehead{回顾：函数}
+
+源类型为 $\alpha$、目标类型为 $\beta$ 的函数 f 记作 $f\ :\ \alpha \to \beta$。我们说 f 接受 $\alpha$ 中的参数并返回 $\beta.$ 中的结果。函数应用不加括号书写；因此 f a 表示 f (a)。函数应用的结合力强于任何其他运算，所以 f a $\otimes b$ 表示 (f a $) \otimes b.$。函数是柯里化的，且应用向左结合，因此 f a b 表示 (f a) b（有时写作 fa b）。\par
+
+
+
+函数复合用居中的点 $(\cdot ).$ 表示。我们有 $(f \cdot g)\ x$ = f (g x)\par
+
+
+两个函数 f 与 g 等价当且仅当\par
+
+
+\Needspace{4\baselineskip}
+\[\forall\ x.\ f\ x = g\ x\]
+
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+说明下列等式表明函数复合满足结合律。$(f \cdot) \cdot (g \cdot$) = (($f \cdot g) \cdot)$\par
+
+
+\end{tcolorbox}
+
+
+
+二元运算符记作 $\oplus, \otimes, \odot,$ 等。二元运算符可以分节。这意味着 $(\oplus ),$ (a $\oplus)$ 和 $(\oplus$ a) 都表示函数。其定义为：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}(\oplus)\ a\ b &= a \oplus b \\ (a \oplus)\ b &= a \oplus b \\ (\oplus b)\ a &= a \oplus b\end{align*}
+
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+若 $\oplus$ 的类型为 $\oplus :\ \alpha \times \beta \to \gamma,$，那么对于所有 $\alpha$ 中的 a 和 $\beta$ 中的 b，$(\oplus ),$ (a $\oplus)$ 与 $(\oplus b)$ 的类型分别是什么？\par
+
+
+\end{tcolorbox}
+
+
+
+$\oplus :\ \alpha \times \alpha \to \alpha,$ 的单位元（若存在）记作 id $\oplus.$。因此，\par
+
+
+\Needspace{4\baselineskip}
+\[a \oplus \mathit{id}_{\oplus} = \mathit{id}_{\oplus} \oplus a = a\]
+
+
+常值函数 $K\ :\ \alpha \to \beta \to \alpha$ 由等式 K a b = a 定义。函数复合的单位元是什么？\par
+
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+\end{tcolorbox}
+
+
+\slidehead{回顾：列表}
+
+列表是同一类型值的有限序列。我们用记号 $[\alpha]$ 描述元素类型为 $\alpha.$ 的列表类型。例：[1 $,$ 2 $,$ 1]: [Int] [[1]$,$ [1 $,$ 2]$,$ [1 $,$ 2 $,$ 1]]: [[Int]] [ ]: [$\alpha]$\par
+
+
+\slidehead{列表构造子}
+
+\relax{} [ ]: [$\alpha]$ 构造一个空列表。\par
+
+
+$[.$]:$\alpha \to [\alpha]$ 将 $\alpha$ 的元素映射为单元素列表。\par
+
+
+\Needspace{4\baselineskip}
+\[[.]\ a = [a]\]
+
+
+列表上的基本运算符是连接（++）。\par
+
+
+\Needspace{4\baselineskip}
+\[[1] \cat [2] \cat [1] = [1,\ 2,\ 1]\]
+
+
+连接满足结合律：\par
+
+
+\Needspace{4\baselineskip}
+\[x \cat (y \cat  z) = (x \cat  y) \cat  z\]
+
+
+\slidehead{列表的代数视角}
+
+$([\alpha], \cat ,$ [ ]) 是一个幺半群。\par
+
+
+$([\alpha], \cat ,$ [ ]) 是由 $\alpha$ 在赋值 $[.$] 下生成的自由幺半群：$\alpha \to [\alpha\ ].$ $([\alpha]^{+},$ ++ ) 是一个半群。\par
+
+
+\slidehead{列表函数：同态}
+
+以下列形式定义的函数 h 称为同态：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}h\ [] &= \mathit{id}_{\oplus} \\ h\ [a] &= f\ a \\ h\ (x \cat  y) &= h\ x \oplus h\ y\end{align*}
+
+
+它定义了从幺半群 $([\alpha], \cat ,$ [ ]) 到幺半群 $(\beta, \oplus :\ \beta \to \beta \to \beta,$ id $_{\oplus}\ :\ \beta).$ 的映射\par
+
+
+性质：h 由 f 和 $\oplus.$ 唯一确定\par
+
+
+
+\begin{tcolorbox}[slidecardred, title={例：返回列表长度的函数。}]
+
+\Needspace{4\baselineskip}
+\begin{align*}\#\ [] &= 0 \\ \#\ [a] &= 1 \\ \#\ (x \cat  y) &= \#\ x + \#\ y\end{align*}
+
+
+注意 (Int $, +,$ 0) 是一个幺半群。\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{包与集合}
+
+包（bag）是忽略元素顺序的列表。包通过添加 ++ 满足交换律（以及结合律）的规则来构造：\par
+
+
+\Needspace{4\baselineskip}
+\[x \cat  y = y \cat  x\]
+
+
+集合是忽略元素重复的包。集合通过添加 ++ 满足幂等律（以及交换律和结合律）的规则来构造：\par
+
+
+\Needspace{4\baselineskip}
+\[x \cat  x = x\]
+
+
+\subsection{结构化递归计算模式}
+\slidehead{Map}
+
+运算符 $*$（读作 map）左侧接受一个函数，右侧接受一个列表。非形式地，我们有\par
+
+
+$f * [$ a1 $,$ a2 $,...,$ a $n$] = [f a1 $,\ f$ a2 $,...,\ f$ an] 形式地，$(f *)$（有时也简写为 $f *)$）是一个同态：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}f * [] &= [] \\ f * [a] &= [f\ a] \\ f * (x \cat  y) &= (f * x) \cat (f * y)\end{align*}
+
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+证明以下 map 分配律。\par
+
+
+\Needspace{4\baselineskip}
+\[(f \cdot g) * = (f *) \cdot (g *)\]
+
+
+\end{tcolorbox}
+
+
+\slidehead{Reduce}
+
+运算符 $/$（读作 reduce）左侧接受一个结合二元运算符，右侧接受一个列表。非形式地，我们有\par
+
+
+$\oplus/ [$ a1 $,$ a2 $,...,$ a $n$] = a1 $\oplus$ a2 $\oplus\cdot \cdot \cdot \oplus$ a $n$ 形式地，$\oplus/$ 是一个同态：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\oplus/ [] &= \mathit{id}_{\oplus}\quad \{\, \text{if id}\, \oplus\, \text{exists} \,\} \\ \oplus/ [a] &= a \\ \oplus/ (x \cat  y) &= (\oplus/ x) \oplus (\oplus/ y)\end{align*}
+
+
+\slidehead{例：}
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{max}\ :\ [\mathit{Int}] \to \mathit{Int} \\ &\mathit{max} = \uparrow/ \\ &\text{where}\ a\ \uparrow\ b = \text{if}\ a \le b\ \text{then}\ b\ \text{else}\ a\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{head}\ :\ [\alpha]^{+} \to \alpha \\ &\mathit{head} = ⋖/ \\ &\text{where}\ a\ ⋖\ b = a\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{last}\ :\ [\alpha]^{+} \to \alpha \\ &\mathit{last} = ⋗/ \\ &\text{where}\ a\ ⋗\ b = b\end{align*}
+
+
+\slidehead{提升}
+
+$f *$ 和 $\oplus/$ 可以表示为函数之间的恒等式。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathrm{Empty}\ \mathrm{Rules} & \\ f\ *\cdot\ K\ [] &= K\ [] \\ \oplus/ \cdot K\ [] &= K\ \mathit{id}_{\oplus}\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathrm{One}-\mathrm{Point}\ \mathrm{Rules} & \\ f\ *\cdot\ [\cdot] &= [\cdot] \cdot f \\ \oplus/ \cdot [\cdot] &= \mathit{id}\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathrm{Join}\ \mathrm{Rules} & \\ f\ *\cdot \cat/ &= \cat/ \cdot (f *) * \\ \oplus/ \cdot \cat/ &= \oplus/.\ (\oplus/) *\end{align*}
+
+
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+任何同态 h 都可以按以下形式定义：\par
+
+
+\Needspace{4\baselineskip}
+\[h = \oplus/ \cdot f *\]
+
+
+其中 $\oplus$ 和 f 为某些函数。\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{一个演算的例子}
+
+两个特定同态的复合是一个同态。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\quad \oplus/ \cdot f\ *\cdot \cat/ \cdot g * \\ &= \{\, \text{map promotion} \,\} \\ &\quad \oplus/ \cdot \cat/ \cdot f\ **\cdot\ g * \\ &= \{\, \text{reduce promotion} \,\} \\ &\quad \oplus/ \cdot (\oplus/)\ *\cdot\ f\ **\cdot\ g * \\ &= \{\, \text{map distribution} \,\} \\ &\quad \oplus/ \cdot (\oplus/ \cdot f\ *\cdot\ g) *\end{align*}
+
+
+\slidehead{有向归约}
+
+我们引入另外两种计算模式 $\mathrel{\to\mkern-21mu/}$（读作从左到右 reduce）和 $\mathrel{\leftarrow\mkern-17mu/}$（从右到左 reduce），它们与 $/.$ 密切相关。非形式地，我们有\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\oplus\mathrel{\to\mkern-21mu/}_{e}\ [a_{1},\ a_{2},...,\ a_{n}] &= ((e \oplus a_{1}) \oplus\cdot \cdot \cdot) \oplus a_{n} \\ \oplus\mathrel{\leftarrow\mkern-17mu/}_{e}\ [a_{1},\ a_{2},...,\ a_{n}] &= a_{1} \oplus (a_{2} \oplus\cdot \cdot \cdot \oplus (a_{n} \oplus e))\end{align*}
+
+
+形式地，我们可以用两个方程在列表上定义 $\oplus\mathrel{\to\mkern-21mu/}_{e}$。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\oplus\mathrel{\to\mkern-21mu/}_{e}\ [] &= e \\ \oplus\mathrel{\to\mkern-21mu/}_{e}\ (x \cat [a]) &= (\oplus\mathrel{\to\mkern-21mu/}_{e}\ x) \oplus a\end{align*}
+
+
+练习：给出 $\oplus\mathrel{\leftarrow\mkern-17mu/}_{e}.$ 的形式定义\par
+
+
+\slidehead{无种子有向归约}
+
+\Needspace{4\baselineskip}
+\begin{align*}\oplus\mathrel{\to\mkern-21mu/} [a_{1},\ a_{2},...,\ a_{n}] &= ((a_{1} \oplus a_{2}) \oplus\cdot \cdot \cdot) \oplus a_{n} \\ \oplus\mathrel{\leftarrow\mkern-17mu/} [a_{1},\ a_{2},...,\ a_{n}] &= a_{1} \oplus (a_{2} \oplus\cdot \cdot \cdot \oplus (a_{n - 1} \oplus a_{n}\ ))\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathrm{Properties}\ : & \\ (\oplus\mathrel{\to\mkern-21mu/}) \cdot ([a] \cat ) &= \oplus\mathrel{\to\mkern-21mu/}_{a} \\ (\oplus\mathrel{\leftarrow\mkern-17mu/}) \cdot (\cat \ [a]) &= \oplus\mathrel{\leftarrow\mkern-17mu/}_{a}\end{align*}
+
+
+\slidehead{左归约的一个使用示例}
+
+考虑 Horner 法则的右侧：(((1 $\times$ a1 + 1)$\times$ a2 + 1)$\times \cdot \cdot \cdot$ + 1)$\times$ a $n$ + 1 该表达式可以用左 reduce 来书写：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\odot\mathrel{\to\mkern-21mu/}_{1}\ [a_{1},\ a_{2},...,\ a_{n}] \\ &\text{where}\ a \odot b = (a \times b) + 1\end{align*}
+
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+给出 $\ominus$ 的定义，使得下述结论成立。\par
+
+
+$\ominus\mathrel{\to\mkern-21mu/} [$ a1 $,$ a2 $,...,$ a $n$] = (((a1 $\times$ a2+a2 $) \times$ a3+a3 $) \times\cdot \cdot \cdot +$ a $n -$1 $) \times$ a $n +$ a $n$\par
+
+
+\end{tcolorbox}
+
+
+
+\begin{tcolorbox}[slidecardred, title={特别作业题}]
+
+假设 $f = \oplus\mathrel{\to\mkern-21mu/}_{e} = \otimes\mathrel{\leftarrow\mkern-17mu/}_{e}.$ 1 证明 f 是同态，即存在一个结合运算符 $\odot$ 使得\par
+
+
+\Needspace{4\baselineskip}
+\[f\ (x \cat  y) = f\ x \odot f\ y.\]
+
+
+2 用 Haskell 实现一个算法，从 $\oplus$ 和 $\otimes.$ 推导出 $\odot$\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{累积}
+
+列表上的每一种有向归约形式都对应一种称为累积的计算形式。这些形式用运算符 $\mathrel{\to\mkern-21mu/\mkern-3mu/}$（读作左累积）和 $\mathrel{\leftarrow\mkern-16mu/\mkern-3mu/}$（读作右累积）表示，其非形式定义如下\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\oplus\mathrel{\to\mkern-21mu/\mkern-3mu/}_{e}\ [a_{1},\ a_{2},...,\ a_{n}] &= [e,\ e \oplus a_{1},...,\ ((e \oplus a_{1}) \oplus) \cdot \cdot \cdot \oplus a_{n}] \\ \oplus\mathrel{\leftarrow\mkern-16mu/\mkern-3mu/}_{e}\ [a_{1},\ a_{2},...,\ a_{n}] &= [a_{1} \oplus (a_{2} \oplus\cdot \cdot \cdot \oplus (a_{n} \oplus e)),...,\ a_{n} \oplus e,\ e]\end{align*}
+
+
+
+形式上，我们可以用两个方程在列表上定义 $\oplus\mathrel{\to\mkern-21mu/\mkern-3mu/}_{e}$：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\oplus\mathrel{\to\mkern-21mu/\mkern-3mu/}_{e}\ [] &= [e] \\ \oplus\mathrel{\to\mkern-21mu/\mkern-3mu/}_{e}\ ([a] \cat  x) &= [e] \cat (\oplus\mathrel{\to\mkern-21mu/\mkern-3mu/}_{e \oplus a}\ x),\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathrm{or} & \\ \oplus\mathrel{\to\mkern-21mu/\mkern-3mu/}_{e}\ [] &= [e] \\ \oplus\mathrel{\to\mkern-21mu/\mkern-3mu/}_{e}\ (x \cat [a]) &= (\oplus\mathrel{\to\mkern-21mu/\mkern-3mu/}_{e}\ x) \cat [b \oplus a] \\ \text{where}\ b &= \mathit{last}\ (\oplus\mathrel{\to\mkern-21mu/\mkern-3mu/}_{e}\ x).\end{align*}
+
+
+\slidehead{累积的效率}
+
+$\oplus\mathrel{\to\mkern-21mu/\mkern-3mu/}_{e}\ [$ a1 $,$ a2 $,...,$ a $_{n}\ ]:$ 可以用 $n -$ 1 次 $\oplus.$ 的计算求值\par
+
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+考虑计算前 n + 1 个阶乘数：[0!$,$ 1!$,...,\ n$!]。下面两个程序各需要多少次 $\times$ 的计算？1 $\times\mathrel{\to\mkern-21mu/\mkern-3mu/}$ 1[1 $,$ 2 $,...,\ n]$\par
+
+
+\Needspace{4\baselineskip}
+\[^{2}\ \mathit{fact} * [0,\ 1,\ 2, \cdot \cdot \cdot,\ n]\ \text{where}\ \mathit{fact}\ n = \mathit{product}\ [1\ ..\ n\ ].\]
+
+
+\end{tcolorbox}
+
+
+\slidehead{归约与累积之间的关系}
+
+\Needspace{4\baselineskip}
+\[\oplus\mathrel{\to\mkern-21mu/}_{e} = \mathit{last} \cdot \oplus\mathrel{\to\mkern-21mu/\mkern-3mu/}_{e}\]
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\oplus\mathrel{\to\mkern-21mu/\mkern-3mu/}_{e} = \otimes\mathrel{\to\mkern-21mu/}_{[ e ]} \\ &\text{where}\ x \otimes a = x \cat [\mathit{last}\ x \oplus a]\end{align*}
+
+
+\slidehead{段}
+
+若存在 u 和 v 使得下式成立，则称列表 y 是 x 的一个段\par
+
+
+\Needspace{4\baselineskip}
+\[x = u \cat  y \cat  v.\]
+
+
+若 u = []，则称 y 为初始段。若 v = []，则称 y 为末尾段。\par
+
+
+例：\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{segs}\ [1,\ 2,\ 3] = [[],\ [1],\ [1,\ 2],\ [2],\ [1,\ 2,\ 3],\ [2,\ 3],\ [3]]\]
+
+
+练习：列表 [a1 $,$ a2 $,...,$ a $n$] 有多少个段？\par
+
+
+\slidehead{inits}
+
+函数 inits 返回一个列表的所有初始段构成的列表，按列表长度递增的顺序排列。\par
+
+
+inits [a1 $,$ a2 $,...,$ a $n$] = [[ ]$,\ [$ a1 $],\ [$ a1 $,$ a2 $],...,\ [$ a1 $,$ a2 $,...,$ a $_{n}\ ]]$\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{inits} = (\cat  \mathrel{\to\mkern-21mu/\mkern-3mu/}_{[]}) \cdot [\cdot] *\]
+
+
+\slidehead{tails}
+
+函数 tails 返回一个列表的所有末尾段构成的列表，按列表长度递减的顺序排列。\par
+
+
+tails [a1 $,$ a2 $,...,$ a $n$] = [[a1 $,$ a2 $,...,$ a $_{n}],\ [$ a2 $,...,$ a $_{n}],...,\ [$ a $_{n}],$ [ ]]\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{tails} = (\cat  \mathrel{\leftarrow\mkern-16mu/\mkern-3mu/}_{[]}) \cdot [\cdot] *\]
+
+
+\slidehead{segs}
+
+\Needspace{4\baselineskip}
+\[\mathit{segs} = \cat/ \cdot \mathit{tails}\ *\cdot\ \mathit{inits}\]
+
+
+练习：给出 segs [1 $,$ 2] 的结果。\par
+
+
+\slidehead{累积引理}
+
+\Needspace{4\baselineskip}
+\begin{align*}&(\oplus\mathrel{\to\mkern-21mu/\mkern-3mu/}_{e}) = (\oplus\mathrel{\to\mkern-21mu/}_{e})\ *\cdot\ \mathit{inits} \\ &(\oplus\mathrel{\to\mkern-21mu/\mkern-3mu/}) = (\oplus\mathrel{\to\mkern-21mu/})\ *\cdot\ \mathit{inits}^{+}\end{align*}
+
+
+累积引理在推导关于段的高效算法时经常使用。在长度为 n 的列表上，求值左端需要 O(n) 次涉及 $\oplus,$ 的计算，而右端需要 O(n²) 次计算。\par
+
+
+\subsection{Horner 法则}
+\slidehead{问题重述}
+
+考虑如下简单恒等式：(a1 $\times$ a2 $\times$ a3) + (a2 $\times$ a3) + a3 + 1 = ((1 $\times$ a1 + 1)$\times$ a2 + 1)$\times$ a3 + 1 该方程以显而易见的方式推广到 n 个变量 a1 $,$ a2 $,...,$ a2，我们将其称为 Horner 法则。\par
+
+
+我们能否把 $\times$ 推广为 $\otimes,$，把 + 推广为 $\oplus$？$\otimes$ 与 $\oplus$ 的本质约束是什么？你是否有合适的记号来简洁地表达 Horner 法则？\par
+
+
+\slidehead{Horner 法则}
+
+下述方程\par
+
+
+\Needspace{4\baselineskip}
+\[\oplus/ \cdot \otimes/ *\cdot\ \mathit{tails} = \odot\mathrel{\to\mkern-21mu/}_{e}\]
+
+
+其中\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&e = \mathit{id}_{\otimes} \\ &a \odot b = (a \otimes b) \oplus e\end{align*}
+
+
+成立，前提是 $\otimes$ 对 $\oplus :$ 满足（反向）分配律\par
+
+
+(a $\oplus b) \otimes c$ = (a $\otimes c) \oplus (b \otimes c)$ 对所有 a、b 和 c 成立。\par
+
+
+
+\begin{tcolorbox}[slidecardred, title={作业 BMF 1-1}]
+
+证明 Horner 法则的正确性。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathrm{Show}\ \mathrm{that} \\ &(a \oplus b) \otimes c = (a \otimes c) \oplus (b \otimes c)\end{align*}
+
+
+等价于\par
+
+
+\Needspace{4\baselineskip}
+\[(\otimes c) \cdot \oplus/ = \oplus/ \cdot (\otimes c) *.\]
+
+
+对所有非空列表成立。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathrm{Show}\ \mathrm{that} \\ &f = \oplus/ \cdot \otimes/ *\cdot\ \mathit{tails}\end{align*}
+
+
+满足方程\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}f\ [] &= e \\ f\ (x \cat [a]) &= f\ x \odot a\end{align*}
+
+
+\end{tcolorbox}
+
+
+\slidehead{Horner 法则的推广}
+
+推广 1：\par
+
+
+\Needspace{4\baselineskip}
+\[\oplus/ \cdot \otimes/ *\cdot\ \mathit{tails}^{+} = \odot\mathrel{\to\mkern-21mu/}\]
+
+
+其中\par
+
+
+\Needspace{4\baselineskip}
+\[a \odot b = (a \otimes b) \oplus b\]
+
+
+推广 2：\par
+
+
+\Needspace{4\baselineskip}
+\[\oplus/ \cdot (\otimes/ \cdot f *)\ *\cdot\ \mathit{tails} = \odot\mathrel{\to\mkern-21mu/}_{e}\]
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&e = \mathit{id}_{\otimes} \\ &a \odot b = (a \otimes f\ b) \oplus e\end{align*}
+
+
+\subsection{应用}
+\slidehead{最大段和（mss）问题}
+
+计算给定数列（元素可正、可负或为零）所有段的和的最大值。\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{mss}\ [3,\ 1, - 4,\ 1,\ 5, - 9,\ 2] = 6\]
+
+
+\slidehead{直接解法}
+
+\Needspace{4\baselineskip}
+\[\mathit{mss} = \uparrow/ \cdot +/ *\cdot\ \mathit{segs}\]
+
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+\end{tcolorbox}
+
+
+为这一直接解法编写一个 Haskell 程序。\par
+
+
+\slidehead{利用 Horner 法则演算线性算法}
+
+\Needspace{4\baselineskip}
+\begin{align*}&\quad \mathit{mss} \\ &= \{\, \text{mss 的定义} \,\} \\ &\quad \uparrow/ \cdot +/ *\cdot\ \mathit{segs} \\ &= \{\, \text{segs 的定义} \,\} \\ &\quad \uparrow/ \cdot +/ *\cdot \cat/ \cdot \mathit{tails}\ *\cdot\ \mathit{inits} \\ &= \{\, \text{map 与归约提升律} \,\} \\ &\quad \uparrow/ \cdot (\uparrow/ \cdot +/ *\cdot\ \mathit{tails})\ *\cdot\ \mathit{inits} \\ &= \{\, \text{Horner’s rule with a}\, \odot\, \text{b = (a+b)}\, \uparrow\, \text{0} \,\} \\ &\quad \uparrow/ \cdot \odot\mathrel{\to\mkern-21mu/}_{0}\ *\cdot\ \mathit{inits} \\ &= \{\, \text{累积引理} \,\} \\ &\quad \uparrow/ \cdot \odot\mathrel{\to\mkern-21mu/\mkern-3mu/}_{0}\end{align*}
+
+
+\slidehead{Haskell 程序}
+
+\begin{tcolorbox}[slidecardred, title={作业 BMF 1-2}]
+
+\end{tcolorbox}
+
+
+用 Haskell 编写推导出的 mss 线性算法。\par
+
+
+\slidehead{段分解}
+
+在 mss 问题的推导中给出的计算步骤序列经常出现。其核心思想可以概括为一个一般定理。\par
+
+
+\begin{tcolorbox}[slidecardred, title={定理（段分解）}]
+
+假设 S 和 T 由下式定义\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}S &= \oplus/ \cdot f\ *\cdot\ \mathit{segs} \\ T &= \oplus/ \cdot f\ *\cdot\ \mathit{tails}\end{align*}
+
+
+若 T 可以表示为 $T = h \cdot \odot\mathrel{\to\mkern-21mu/}_{e},$ 的形式，则我们有\par
+
+
+\Needspace{4\baselineskip}
+\[S = \oplus/ \cdot h\ *\cdot\odot\mathrel{\to\mkern-21mu/\mkern-3mu/}_{e}\]
+
+
+\end{tcolorbox}
+
+
+
+\begin{tcolorbox}[slidecardred, title={作业 BMF 1-3}]
+
+\end{tcolorbox}
+
+
+证明段分解定理。\par
+
+
+\setcounter{chapter}{22}
+\chapter{序列理论概述（in Agda）}
+\begin{tcolorbox}[metabox]
+原课件文件：\texttt{\detokenize{Ch23_BMF_agda.pdf}}\\ 原课件总页数：33 页\\ 授课日期：2026年12月9日\\ 原作者：胡振江、张伟（北京大学计算机学院）
+\end{tcolorbox}
+\section{序列理论（Theory of Lists）}
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item • BMF（Bird–Meertens 形式化）
+\end{itemize}
+
+\begin{tcolorbox}[slidecardblue, title={BMF 核心思想}]
+\[\begin{gathered}
+\text{一组组合子（列表上的高阶函数）} + \text{一组规则/定律（性质）} \\
+\Downarrow \\
+\text{计算式函数式编程（构造性函数式编程）}
+\end{gathered}\]
+\end{tcolorbox}
+
+
+参考资料： Richard Bird, Lecture Notes on Constructive Functional Programming, Technical Monograph PRG-69, Oxford University, 1988.\par
+
+
+\section{复习}
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item • 我们已经简单地讨论了在agda上的 – 自然数的定义和性质 – 布尔值的定义和性质 – 等式推理方法 – 简单的序列上的函数定义和推理
+\end{itemize}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+open import Data.Nat.Base as ℕ
+         using (ℕ; zero; suc; _+_; _*_ ; _≤_ ; _>_ ; s≤s)
+open import Data.Nat.Properties
+         using (*-assoc)
+open import Data.Bool.Base as Bool
+         using (Bool; false; true; not; _∧_; _∨_; if_then_else_)
+import Relation.Binary.PropositionalEquality as Eq
+open Eq  using (_≡_; refl; trans; sym; cong; cong-app; subst)
+open Eq.≡-Reasoning using (begin_; _≡⟨⟩_; step-≡; _@msq )
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{函数}
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item • 外延相等
+\end{itemize}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+postulate
+   extensionality : ∀ {A B : Set} {f g : A → B}
+   → (∀ (x : A) → f x ≡ g x)
+     -----------------------
+   → f ≡ g
+\end{Verbatim}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item • 恒等函数是函数合成的左单位元
+\end{itemize}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+∘-identity-l : ∀ {A B : Set} (f : A → B) → id ∘ f ≡ f
+∘-identity-l {A} f = extensionality lem
+  where
+    lem : ∀ (x : A) → (id ∘ f) x ≡ f x
+    lem x = begin
+        (id ∘ f) x
+      ≡⟨⟩
+        id (f x)
+      ≡⟨⟩
+        f x
+      @msq
+\end{Verbatim}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item • 恒等函数是函数合成的右单位元
+\end{itemize}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+∘-identity-r : ∀ {A B : Set} (f : A → B) → f ∘ id ≡ f
+∘-identity-r {A} f = extensionality lem
+  where
+    lem : ∀ (x : A) → (f ∘ id) x ≡ f x
+    lem x = begin
+        (f ∘ id) x
+      ≡⟨⟩
+        f (id x)
+      ≡⟨⟩
+        f x
+      @msq
+\end{Verbatim}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item • 函数合成是可结合的
+\end{itemize}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+∘-assoc : ∀ {A B C D : Set} (f : A → B) (g : B → C) (h : C → D)
+        → h ∘ (g ∘ f) ≡ (h ∘ g) ∘ f
+∘-assoc {A} f g h = extensionality lem
+  where
+    lem : ∀ (x : A) → (h ∘ (g ∘ f)) x ≡ ((h ∘ g) ∘ f) x
+    lem x = begin
+        (h ∘ (g ∘ f)) x
+      ≡⟨⟩
+        h ((g ∘ f) x)
+      ≡⟨⟩
+        h (g (f x))
+      ≡⟨⟩
+        (h ∘ g) (f x)
+      ≡⟨⟩
+        ((h ∘ g) ∘ f) x
+      @msq
+\end{Verbatim}
+\end{tcolorbox}
+
+
+练习：证明下面关于程序合成的性质。\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+∘-assoc' : ∀ {B C D : Set} (g : B → C) (h : C → D)
+         → (h ∘_) ∘ (g ∘_) ≡ ((h ∘ g) ∘_)
+∘-assoc' {B} g h = extensionality lem
+  where
+    lem : ∀ {A : Set} (f : A → B) → ((h ∘_) ∘ (g ∘_)) f ≡ ((h ∘ g) ∘_) f
+    lem f = begin
+        ((h ∘_) ∘ (g ∘_)) f
+      ≡⟨⟩
+        (h ∘_) (g ∘ f)
+      ≡⟨⟩
+        h ∘ (g ∘ f)
+      ≡⟨ ∘-assoc f g h ⟩
+        (h ∘ g) ∘ f
+      ≡⟨⟩
+        ((h ∘ g) ∘_) f
+      @msq
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{序列List}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+data List (A : Set) : Set where
+  []  : List A
+  _∷_ : A → List A → List A
+
+infixr 5 _∷_
+
+_ : List ℕ
+_ = 0 ∷ 1 ∷ 2 ∷ []
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{序列上的函数定义}
+
+序列链接函数\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+_++_ : ∀ {A : Set} → List A → List A → List A
+[]       ++ ys = ys
+(x ∷ xs) ++ ys = x ∷ (xs ++ ys)
+
+_ : 0 ∷ 1 ∷ 2 ∷ [] ++ 3 ∷ 4 ∷ [] ≡ 0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ []
+_ =
+  begin
+    0 ∷ 1 ∷ 2 ∷ [] ++ 3 ∷ 4 ∷ []
+  ≡⟨⟩
+    0 ∷ (1 ∷ 2 ∷ [] ++ 3 ∷ 4 ∷ [])
+  ≡⟨⟩
+    0 ∷ 1 ∷ (2 ∷ [] ++ 3 ∷ 4 ∷ [])
+  ≡⟨⟩
+    0 ∷ 1 ∷ 2 ∷ ([] ++ 3 ∷ 4 ∷ [])
+  ≡⟨⟩
+    0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ []
+  @msq
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{序列上的函数定义及其性质}
+
+计算序列长度函数\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+# : ∀ {A : Set} → List A → ℕ
+# []       = zero
+# (x ∷ xs) = suc (# xs)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+序列反转函数\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+reverse : ∀ {A : Set} → List A → List A
+reverse []       = []
+reverse (x ∷ xs) = reverse xs ++ (x ∷ [])
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+#-++ : ∀ {A : Set} (xs ys : List A)
+     → # (xs ++ ys) ≡ # xs + # ys
+#-++ {A} [] ys =
+  begin
+    # ([] ++ ys)
+  ≡⟨⟩
+    # ys
+  ≡⟨⟩
+    # {A} [] + # ys
+  @msq
+#-++ (x ∷ xs) ys =
+  begin
+    # ((x ∷ xs) ++ ys)
+  ≡⟨⟩
+    suc (# (xs ++ ys))
+  ≡⟨ cong suc (#-++ xs ys) ⟩
+    suc (# xs + # ys)
+  ≡⟨⟩
+    # (x ∷ xs) + # ys
+  @msq
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{高阶函数map}
+
+定义\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+map : ∀ {A B : Set} → (A → B) → List A → List B
+map f [] = []
+map f (x ∷ xs) = f x ∷ map f xs
+\end{Verbatim}
+\end{tcolorbox}
+
+
+分配律\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+map-compose : ∀ {A B C : Set} → (f : A → B) → (g : B → C)
+             → map g ∘ map f ≡ map (g ∘ f)
+map-compose f g = extensionality (map-compose-p f g)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+map-compose-p : ∀ {A B C : Set} (f : A → B) (g : B → C) (x : List A)
+              → (map g ∘ map f) x ≡ map (g ∘ f) x
+map-compose-p f g [] =
+  begin
+    (map g ∘ map f) []
+  ≡⟨⟩
+    map g (map f [])
+  ≡⟨⟩
+    map g []
+  ≡⟨⟩
+    []
+  ≡⟨⟩
+    map (g ∘ f) []
+  @msq
+map-compose-p f g (x ∷ xs) =
+  begin
+    (map g ∘ map f) (x ∷ xs)
+  ≡⟨⟩
+    map g (map f (x ∷ xs))
+  ≡⟨⟩
+    map g (f x ∷ map f xs)
+  ≡⟨⟩
+    g (f x) ∷ map g (map f xs)
+  ≡⟨ cong (g (f x) ∷_) (map-compose-p f g xs) ⟩
+    g (f x) ∷ map (g ∘ f) xs
+  ≡⟨⟩
+    (g ∘ f) x ∷ map (g ∘ f) xs
+  ≡⟨⟩
+    map (g ∘ f) (x ∷ xs)
+  @msq
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{高阶函数：foldr, foldl}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+foldr : ∀ {A B : Set} → (A → B → B) → B → List A → B
+foldr _⊗_ e [] = e
+foldr _⊗_ e (x ∷ xs) = x ⊗ foldr _⊗_ e xs
+foldl : ∀ {A B : Set} → (B → A → B) → B → List A → B
+foldl _⊗_ e [] = e
+foldl _⊗_ e (x ∷ xs) = foldl _⊗_ (e ⊗ x) xs
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{高阶函数：scanr, scanl}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+scanr : ∀ {A B : Set} → (A → B → B) → B → List A → List B
+scanr _⊗_ e []       = e ∷ []
+scanr _⊗_ e (x ∷ xs) with scanr _⊗_ e xs
+... | y ∷ ys = x ⊗ y ∷ (y ∷ ys)
+... | []     = []   -- non-executable branch
+
+scanl : ∀ {A B : Set} → (B → A → B) → B → List A → List B
+scanl _⊗_ e []       = e ∷ []
+scanl _⊗_ e (x ∷ xs) = e ∷ scanl _⊗_ (e ⊗ x) xs
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{Monoid（幺半群）代数结构}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+record IsMonoid {A : Set} (_⊗_ : A → A → A) (e : A) : Set where
+  field
+    assoc     : ∀ (x y z : A) → (x ⊗ y) ⊗ z ≡ x ⊗ (y ⊗ z)
+    identityˡ : ∀ (x : A) → e ⊗ x ≡ x
+    identityʳ : ∀ (x : A) → x ⊗ e ≡ x
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+open IsMonoid
+
+++-monoid : ∀ {A : Set} → IsMonoid {List A} _++_ []
+++-monoid =
+  record
+    { assoc     = ++-assoc
+    ; identityˡ = ++-identityˡ
+    ; identityʳ = ++-identityʳ
+    }
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+infix 5 _↑_
+
+_↑_ : ℕ → ℕ → ℕ
+zero  ↑ n     = n
+suc n ↑ zero  = suc n
+suc n ↑ suc m = suc (n ↑ m)
+
+postulate
+  ↑-assoc      : ∀ (m n p : ℕ) → (m ↑ n) ↑ p ≡ m ↑ (n ↑ p)
+  ↑-identity-l : ∀ (n : ℕ) → zero ↑ n ≡ n
+  ↑-identity-r : ∀ (n : ℕ) → n ↑ zero ≡ n
+
+↑-monoid : IsMonoid _↑_ zero
+↑-monoid =
+  record
+    { assoc     = ↑-assoc
+    ; identityˡ = ↑-identity-l
+    ; identityʳ = ↑-identity-r
+    }
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{Maximum Segment Sum 的问题描述}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+[-]_ : ∀ {A : Set} (x : A) → List A
+[-] x = x ∷ []
+
+inits : ∀ {A : Set} → List A → List (List A)
+inits = scanl _++_ [] ∘ map ([-]_)
+
+tails : ∀ {A : Set} → List A → List (List A)
+tails = scanr _++_ [] ∘ map ([-]_)
+
+segs : ∀ {A : Set} → List A → List (List A)
+segs = foldr _++_ [] ∘ map tails ∘ inits
+
+sum : List ℕ → ℕ
+sum = foldr _+_ zero
+
+max : List ℕ → ℕ
+max = foldr _↑_ zero
+
+mss : List ℕ → ℕ
+mss = max ∘ map sum ∘ segs
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{序列函数的性质证明例1}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+foldr-monoid : ∀ {A : Set} (_⊗_ : A → A → A) (e : A)
+             → IsMonoid _⊗_ e
+               ----------------
+             → ∀ (xs : List A) (y : A) → foldr _⊗_ y xs ≡ foldr _⊗_ e xs ⊗ y
+
+foldr-monoid _⊗_ e ⊗-monoid [] y =
+  begin
+    foldr _⊗_ y []
+  ≡⟨⟩
+    y
+  ≡⟨ sym (identityˡ ⊗-monoid y) ⟩
+    (e ⊗ y)
+  ≡⟨⟩
+    foldr _⊗_ e [] ⊗ y
+  @msq
+
+foldr-monoid _⊗_ e ⊗-monoid (x ∷ xs) y =
+  begin
+    foldr _⊗_ y (x ∷ xs)
+  ≡⟨⟩
+    x ⊗ (foldr _⊗_ y xs)
+  ≡⟨ cong (x ⊗_) (foldr-monoid _⊗_ e ⊗-monoid xs y) ⟩
+    x ⊗ (foldr _⊗_ e xs ⊗ y)
+  ≡⟨ sym (assoc ⊗-monoid x (foldr _⊗_ e xs) y) ⟩
+    (x ⊗ foldr _⊗_ e xs) ⊗ y
+  ≡⟨⟩
+    foldr _⊗_ e (x ∷ xs) ⊗ y
+  @msq
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{序列函数的性质证明例2}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+postulate
+  foldr-++ : ∀ {A : Set} (_⊗_ : A → A → A) (e : A) (xs ys : List A)
+           → foldr _⊗_ e (xs ++ ys) ≡ foldr _⊗_ (foldr _⊗_ e ys) xs
+
+foldr-monoid-++ : ∀ {A : Set} (_⊗_ : A → A → A) (e : A) → IsMonoid _⊗_ e
+                → ∀ (xs ys : List A) → foldr _⊗_ e (xs ++ ys) ≡ foldr _⊗_ e xs ⊗ foldr _⊗_ e ys
+foldr-monoid-++ _⊗_ e monoid-⊗ xs ys =
+  begin
+    foldr _⊗_ e (xs ++ ys)
+  ≡⟨ foldr-++ _⊗_ e xs ys ⟩
+    foldr _⊗_ (foldr _⊗_ e ys) xs
+  ≡⟨ foldr-monoid _⊗_ e monoid-⊗ xs (foldr _⊗_ e ys) ⟩
+    foldr _⊗_ e xs ⊗ foldr _⊗_ e ys
+  @msq
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{Hom：Map/Reduce}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+reduce : ∀{A : Set} → (_⊕_ : A → A → A) → (e : A)
+          → IsMonoid _⊕_ e → List A -> A
+reduce _⊕_ e _ [] = e
+reduce _⊕_ e p (x ∷ xs) = x ⊕ reduce _⊕_ e p xs
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+hom : ∀{A B : Set} (_⊕_ : B → B → B) (e : B)
+       (p : IsMonoid _⊕_ e) → (A → B)
+       → List A -> B
+hom _⊕_ e p f = reduce _⊕_ e p ∘ map f
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{提升律}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+map-promotion :
+   ∀{A B : Set} (f : A → B)
+   → map f ∘ flatten ≡ flatten ∘ map (map f)
+reduce-promotion :
+   ∀{A : Set} (_⊕_ : A → A → A) (e : A)
+       (p : IsMonoid _⊕_ e)
+   → reduce _⊕_ e p ∘ flatten
+       ≡ reduce _⊕_ e p ∘ map (reduce _⊕_ e p)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+flatten : ∀{A : Set} → List (List A) → List A
+flatten = foldr _++_ []
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{同态–同态融合}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+hom-hom : ∀{A B C : Set} (_⊕_ : C → C → C) (e : C)
+   (p : IsMonoid _⊕_ e)(g : A → List B) (f : B → C)
+   → hom _⊕_ e p f ∘ hom _++_ [] _ g
+       ≡ hom _⊕_ e p (hom _⊕_ e p f ∘ g)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{align*}
+&\quad \oplus/ \cdot f* \cdot \cat/ \cdot g* \\
+&= \quad \{\,\text{map promotion}\,\} \\
+&\quad \oplus/ \cdot \cat/ \cdot f** \cdot g* \\
+&= \quad \{\,\text{reduce promotion}\,\} \\
+&\quad \oplus/ \cdot (\oplus/)* \cdot f** \cdot g* \\
+&= \quad \{\,\text{map distribution}\,\} \\
+&\quad \oplus/ \cdot (\oplus/ \cdot f* \cdot g)*
+\end{align*}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{$}]
+reduce_⊕_e _ = ⊕/
+\end{Verbatim}
+\end{tcolorbox}
+
+
+记号：\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+map f = f*
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\section{累积引理}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+acc-lemma : ∀{A : Set} (_⊕_ : A → A → A) (e : A)
+   → scanl _⊕_ e ≡ map (foldl _⊕_ e) ∘ inits
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\[
+(\oplus\lacc_{e}) = (\oplus\lred_{e})* \cdot \mathit{inits}
+\]
+\textit{注：左边的时间复杂度为 $O(n)$，右边为 $O(n^2)$。}\par
+
+
+\section{Horner 法则}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+R-Dist : ∀{A : Set} (_⊕_ : A → A → A)(_⊗_ : A → A → A) → Set
+R-Dist {A} _⊕_ _⊗_ = ∀ (a b c : A)
+    → (a ⊕ b) ⊗ c ≡ (a ⊗ c) ⊕ (b ⊗ c)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+horner-rule : ∀{A : Set} (_⊕_ : A → A → A) (e-⊕ : A)
+               (_⊗_ : A → A → A) (e-⊗ : A)
+    → (p : IsMonoid _⊕_ e-⊕)
+    → (q : IsMonoid _⊗_ e-⊗)
+    → (rdist : R-Dist _⊕_ _⊗_)
+     -----------------------------
+    → reduce _⊕_ e-⊕ p ∘ map (reduce _⊗_ e-⊗ q) ∘ tails
+       ≡ foldl (λ a b → (a ⊗ b) ⊕ e-⊗ ) e-⊗
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\begin{align*}
+\oplus/ \cdot \otimes/* \cdot \mathit{tails} &= \odot\lred_{e} \\
+\text{where}\quad e &= \mathit{id}_{\otimes} \\
+a \odot b &= (a \otimes b) \oplus e
+\end{align*}
+
+
+\section{高效mss的程序推导}
+
+\begin{align*}
+&\quad \mathit{mss} \\
+&= \quad \{\,\text{definition of } \mathit{mss}\,\} \\
+&\quad {\uparrow}/ \cdot +/* \cdot \mathit{segs} \\
+&= \quad \{\,\text{definition of } \mathit{segs}\,\} \\
+&\quad {\uparrow}/ \cdot +/* \cdot \cat/ \cdot \mathit{tails}* \cdot \mathit{inits} \\
+&= \quad \{\,\text{map and reduce promotion}\,\} \\
+&\quad {\uparrow}/ \cdot ({\uparrow}/ \cdot +/* \cdot \mathit{tails})* \cdot \mathit{inits} \\
+&= \quad \{\,\text{Horner's rule with } a \odot b = (a + b) \uparrow 0\,\} \\
+&\quad {\uparrow}/ \cdot \odot\lred_{0}* \cdot \mathit{inits} \\
+&= \quad \{\,\text{accumulation lemma}\,\} \\
+&\quad {\uparrow}/ \cdot \odot\lacc_{0}
+\end{align*}
+
+
+\section{作业}
+
+23-1. 证明 \_++\_ 满足结合律，而且 [] 是它的单位元。\par
+
+
+\texttt{++-assoc} : $\forall\ \{A : \mathit{Set}\}\ (xs\ ys\ zs : \mathit{List}\ A) \to (xs \cat ys) \cat zs \equiv xs \cat (ys \cat zs)$\par
+
+
+\texttt{++-identity}$^{\mathrm{l}}$ : $\forall\ \{A : \mathit{Set}\}\ (xs : \mathit{List}\ A) \to [] \cat xs \equiv xs$\par
+
+
+\texttt{++-identity}$^{\mathrm{r}}$ : $\forall\ \{A : \mathit{Set}\}\ (xs : \mathit{List}\ A) \to xs \cat [] \equiv xs$\par
+
+
+23-2. 证明以下性质：\texttt{foldr-++} : $\forall\ \{A : \mathit{Set}\}\ (\_\otimes\_ : A \to A \to A)\ (e : A)\ (xs\ ys : \mathit{List}\ A) \to \mathit{foldr}\ \_\otimes\_\ e\ (xs \cat ys) \equiv \mathit{foldr}\ \_\otimes\_\ (\mathit{foldr}\ \_\otimes\_\ e\ ys)\ xs$\par
+
+
+23-3. 证明 reverse $\circ$ reverse = id，其中 reverse 的定义\par
+
+
+如下。reverse：$\forall$ \{A: Set\} $\to$ List A $\to$ List A\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+reverse [] = []
+reverse (x ∷xs)  =  reverse xs ++ (x ∷[])
+\end{Verbatim}
+\end{tcolorbox}
+
+
+23-4. 利用agda实现mss的程序推导。\par
+
+
+\setcounter{chapter}{23}
+\chapter{同态}
+\begin{tcolorbox}[metabox]
+原课件文件：\texttt{\detokenize{Ch24.pdf}}\\ 原课件总页数：65 页\\ 授课日期：2026年12月16日\\ 原作者：胡振江、张伟（北京大学计算机学院）
+\end{tcolorbox}
+
+\begin{tcolorbox}[slidecardred, title={最长偶数段问题}]
+
+给定谓词 p 和序列 x。要求给出一个高效算法，计算 x 的某个最长段，使得该段的所有元素都满足 p。\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{lsp}\ \mathit{even}\ [3,\ 1,\ 4,\ 1,\ 5,\ 9,\ 2,\ 6,\ 5] = [2,\ 6]\]
+
+
+\end{tcolorbox}
+
+
+\slidehead{列表上的同态}
+
+从幺半群 $(\alpha, \oplus,$ id $\oplus)$ 到幺半群 $(\beta, \otimes,$ id $\otimes)$ 的同态是一个满足以下两个方程的函数 h：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}h\ \mathit{id}_{\oplus} &= \mathit{id}_{\otimes} \\ h\ (x \oplus y) &= h\ x \otimes h\ y\end{align*}
+
+
+\slidehead{非空列表上的同态}
+
+从半群 $(\alpha, \oplus)$ 到半群 $(\beta, \otimes)$ 的同态是一个满足以下方程的函数 h：\par
+
+
+\Needspace{4\baselineskip}
+\[h\ (x \oplus y) = h\ x \otimes h\ y\]
+
+
+\slidehead{Map：一个同态}
+
+$f * [$ a1 $,$ a2 $,...,$ a $n$] = [f a1 $,\ f$ a2 $,...,\ f$ an]\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}f * [] &= [] \\ f * [a] &= [f\ a] \\ f * (x \cat  y) &= (f * x) \cat (f * y)\end{align*}
+
+
+\slidehead{Reduce：一个同态}
+
+$\oplus/ [$ a1 $,$ a2 $,...,$ a $n$] = a1 $\oplus$ a2 $\oplus\cdot \cdot \cdot \oplus$ a $n$\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\oplus/ [] &= \mathit{id}_{\oplus} \\ \oplus/ [a] &= a \\ \oplus/ (x \cat  y) &= (\oplus/ x) \oplus (\oplus/ y)\end{align*}
+
+
+
+\begin{tcolorbox}[slidecardred, title={引理（提升）}]
+
+h 是从 $(\alpha, \oplus,$ id $\oplus)$ 到 $(\beta, \otimes,$ id $\otimes)$ 的同态，当且仅当以下条件成立。$h \cdot \oplus/ = \otimes/ \cdot h *$\par
+
+
+证明概要。\par
+
+
+$\Leftarrow\ :$ 很简单。\par
+
+
+$\Rightarrow\ :$ 通过归纳法。\par
+
+
+\end{tcolorbox}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathrm{So}\ \mathrm{we}\ \mathrm{have} & \\ f\ *\cdot \cat/ &= \cat/ \cdot f\ ** \\ \oplus/ \cdot \cat/ &= \oplus/ \cdot (\oplus/) *\end{align*}
+
+
+\slidehead{同态的刻画}
+
+\begin{tcolorbox}[slidecardred, title={引理（单位元）}]
+
+\end{tcolorbox}
+
+
+\Needspace{4\baselineskip}
+\[\mathit{id} = \cat/ \cdot [\cdot] *\]
+
+
+\begin{tcolorbox}[slidecardred, title={引理}]
+
+h 是列表幺半群的同态，当且仅当存在 f 和 $\oplus$ 使得 $h = \oplus/ \cdot f *$\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{证明}
+
+\Needspace{4\baselineskip}
+\begin{align*}\Rightarrow\ : & \\ &\quad h \\ &= \{\, \text{id 的定义} \,\} \\ &\quad h \cdot \mathit{id} \\ &= \{\, \text{恒等引理} \,\} \\ &\quad h \cdot \cat/ \cdot [\cdot] * \\ &= \{\, \text{h 是同态} \,\} \\ &\quad \oplus/ \cdot h\ *\cdot\ [\cdot] * \\ &= \{\, \text{map 分配律} \,\} \\ &\quad \oplus/ \cdot (h \cdot [\cdot ]) * \\ &= \{\, \text{h on singleton 的定义} \,\} \\ &\quad \oplus/ \cdot f *\end{align*}
+
+
+\slidehead{证明（续）}
+
+$\Leftarrow\ :$ 我们通过计算来论证 $h = \oplus/ \cdot f *$ 是同态\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{$}]
+h · ++ /
+={ given form for h }
+⊕/ · f ∗· ++ /
+={ map and reduce promotion }
+⊕/ · (⊕/ · f ∗)∗
+={ hypothesis }
+⊕/ · h∗
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\slidehead{同态的例子}
+
+\#：计算列表的长度。\par
+
+
+\Needspace{4\baselineskip}
+\[\# = +/ \cdot K_{1} *\]
+
+
+reverse：反转列表中元素的顺序。\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{reverse} = \widetilde{\cat }/ \cdot [\cdot] *\]
+
+
+\Needspace{4\baselineskip}
+\[\mathrm{Here},\ x \widetilde{\oplus} y = y \oplus x.\]
+
+
+
+sort：将列表中的元素按升序重新排列。\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{sort} = \land\land/ \cdot [\cdot] *\]
+
+
+这里，$\land\land$（读作 merge）由以下方程定义：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}x \land\land [] &= x \\ [] \land\land y &= y \\ ([a] \cat  x) \land\land ([b] \cat  y) &= [a] \cat (x \land\land ([b] \cat  y)),\ \text{if}\ a \le b \\ &= [b] \cat (([a] \cat  x) \land\land y),\ \text{otherwise}\end{align*}
+
+
+
+all p：若输入列表的每个元素都满足谓词 p，则返回 True。all $p = \land/ \cdot p *$ some p：若输入列表中至少有一个元素满足谓词 p，则返回 True。\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{some}\ p = \lor/ \cdot p *\]
+
+
+
+\begin{tcolorbox}[slidecardred, title={作业 BMF 2-1}]
+
+1 证明将非空列表拆分为其最后一个元素和其余部分的函数 split 是一个同态。\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{split}\ [1,\ 2,\ 3,\ 4] = ([1,\ 2,\ 3],\ 4)\]
+
+
+2 令 init $= \pi$1 $\cdot$ split，其中 $\pi$1 (a $,\ b$) = a。证明 init 不是同态。\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{全部应用于}
+
+运算符 o（读作 all applied to）接受一个函数序列和一个值，并返回将每个函数应用于该值所得的结果。\par
+
+
+$[f,\ g,...,\ h]^{o}$ a = [f a $,\ g$ a $,...,\ h$ a] 形式上，我们有\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}[]^{o}\ a &= [] \\ [f]^{o}\ a &= [f\ a] \\ (\mathit{fs} \cat  \mathit{gs})^{o}\ a &= (\mathit{fs}^{o}\ a) \cat (\mathit{gs}^{o}\ a)\end{align*}
+
+
+因此，(o a) 是一个同态。\par
+
+
+练习：证明 $[\cdot$] = [id]o。\par
+
+
+\slidehead{条件表达式}
+
+条件记号\par
+
+
+\Needspace{4\baselineskip}
+\[h\ x = \text{if}\ p\ x\ \text{then}\ f\ x\ \text{else}\ g\ x\]
+
+
+将用 McCarthy 条件形式书写：\par
+
+
+\Needspace{4\baselineskip}
+\[h = (p \to f,\ g)\]
+
+
+条件形式的定律\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}h \cdot (p \to f,\ g) &= (p \to h \cdot f,\ h \cdot g) \\ (p \to f,\ g) \cdot h &= (p \cdot h \to f \cdot h,\ g \cdot h) \\ (p \to f,\ f) &= f\end{align*}
+
+
+（注：所有函数均假定为全函数。）\par
+
+
+\slidehead{Filter}
+
+运算符 $\triangleleft$（读作 filter）接受一个谓词 p 和一个列表 x，并返回 x 的子列表，该子列表按顺序由 x 中所有满足 p 的元素组成。\par
+
+
+\Needspace{4\baselineskip}
+\[p\ \triangleleft = \cat/ \cdot (p \to [\mathit{id}]^{o},\ []^{o}) *\]
+
+
+练习：证明 filter 满足 filter 提升性质：$(p\ \triangleleft) \cdot \cat/ = \cat/ \cdot (p\ \triangleleft)*$\par
+
+
+练习：证明 filter 满足 map-filter 交换性质：$(p\ \triangleleft) \cdot f * = f\ *\cdot\ (p \cdot f)\ \triangleleft$\par
+
+
+\slidehead{叉积}
+
+$X_{\oplus}$ 是一个二元运算符，接受两个列表 x 和 y，并返回一个列表，其值为对 x 中所有 a 和 y 中所有 b 形成的 a $\oplus b$。\par
+
+
+\relax{} [a $,\ b]\ X_{\oplus}\ [c,\ d,\ e$] = [a $\oplus c,\ b \oplus c,$ a $\oplus d,\ b \oplus d,$ a $\oplus e,\ b \oplus e]$ 形式上，我们用三个方程定义 $X_{\oplus}$：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{xX}_{\oplus}\ [] &= [] \\ \mathit{xX}_{\oplus}\ [a] &= (\oplus a) * x \\ \mathit{xX}_{\oplus}\ (y \cat  z) &= (\mathit{xX}_{\oplus}\ y) \cat (\mathit{xX}_{\oplus}\ z)\end{align*}
+
+
+因此 xX $\oplus$ 是一个同态。\par
+
+
+\slidehead{性质}
+
+\relax{} [ ] 是 $X_{\oplus}\ :$ 的零元\par
+
+
+\Needspace{4\baselineskip}
+\[[]\ X_{\oplus}\ x = \mathit{xX}_{\oplus}\ [] = []\]
+
+
+我们有交叉提升规则：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}f\ **\cdot\ X_{\cat }/ &= X_{\cat }/ \cdot f\ *** \\ (\oplus/)\ *\cdot\ X_{\cat }/ &= X_{\oplus}/ \cdot (\oplus/)\ **\end{align*}
+
+
+\slidehead{叉积的示例应用}
+
+cp：接受一个列表的列表，并返回一个列表的列表，其中每个元素分别取自各个分量。\par
+
+
+cp [[a $,\ b],\ [c],\ [d,\ e$]] = [[a $,\ c,\ d],\ [b,\ c,\ d],\ [$ a $,\ c,\ e],\ [b,\ c,\ e\ ]]$\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{cp} = X_{\cat }/ \cdot ([\ \mathit{id}]^{o} *) *\]
+
+
+
+subs：计算一个列表的所有子序列。\par
+
+
+subs [a $,\ b,\ c$] = [[]$,\ [$ a $],\ [b],\ [$ a $,\ b],\ [c],\ [$ a $,\ c],\ [b,\ c],\ [$ a $,\ b,\ c\ ]]$\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{subs} = X_{\cat }/ \cdot [[]^{o},\ [\mathit{id}]^{o}]^{o} *\]
+
+
+练习：用 cp 定义 subs。\par
+
+
+
+(all $p)\ \triangleleft\ :$\par
+
+
+\Needspace{4\baselineskip}
+\[(\mathit{all}\ \mathit{even})\ \triangleleft\ [[1,\ 3],\ [2,\ 4],\ [1,\ 2,\ 3]] = [[2,\ 4]]\]
+
+
+\Needspace{4\baselineskip}
+\[(\mathit{all}\ p)\ \triangleleft = \cat/ \cdot (X_{\cat }/ \cdot (p \to [[\ \mathit{id}]^{o}]^{o},\ []^{o}) *) *\]
+
+
+练习：计算表达式 (all even $)\ \triangleleft$ [[1 $,$ 3]$,$ [2 $,$ 4]$,$ [1 $,$ 2 $,$ 3]] 的值。\par
+
+
+\slidehead{选择运算符}
+
+假设 f 是一个数值函数。我们希望定义一个算子 $\uparrow_{f}$，使得 1 $\uparrow_{f}$ 满足结合律、交换律和幂等律；\par
+
+
+2 $\uparrow_{f}$ 具有选择性，即\par
+
+
+\Needspace{4\baselineskip}
+\[x\ \uparrow_{f}\ y = x\ \mathrm{or}\ x\ \uparrow_{f}\ y = y\]
+
+
+3 $\uparrow_{f}$ 具有最大化性质，即\par
+
+
+\Needspace{4\baselineskip}
+\[f\ (x\ \uparrow_{f}\ y) = f\ x\ \uparrow\ f\ y\]
+
+
+条件：f 应当是单射。\par
+
+
+\slidehead{一个例子：$\uparrow$\#}
+
+但如果 f 不是单射，那么当 $x \neq y$ 但 f x = f y 时，$x\ \uparrow_{f}\ y$ 未被指定。[1 $,$ 2]$\uparrow$\# [3 $,$ 4]\par
+
+
+为解决这个问题，我们可以将 f 细化为一个单射函数 $f^{\prime}$，使得 $f\ x < f\ y\ \Rightarrow\ f^{\prime}\ x < f^{\prime}\ y.$ 于是当 \#x = \#y 时，我们可以选择字典序最小的序列作为 $x\ \uparrow$\# y 的值。\par
+
+
+
+在这种情况下，++ 对 $\uparrow$\# 满足分配律：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}x \cat (y\ \uparrow_{\#}\ z) &= (x \cat  y)\ \uparrow_{\#}\ (x \cat  z) \\ (x\ \uparrow_{\#}\ y) \cat  z &= (x \cat  z)\ \uparrow_{\#}\ (y \cat  z)\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathrm{That}\ \mathrm{is}, & \\ (x \cat ) \cdot \uparrow_{\#}/ &= \uparrow_{\#}/ \cdot (x \cat ) * \\ (\cat \ x) \cdot \uparrow_{\#}/ &= \uparrow_{\#}/ \cdot (\cat \ x) *.\end{align*}
+
+
+我们假设 $\omega = \uparrow$\# $/$[ ]，满足 \#$\omega = -\infty.\ (\omega$ 是 ++ 的零元）\par
+
+
+\slidehead{一段简短的计算}
+
+证明 $\uparrow$\# $/ \cdot ($ all $p)\ \triangleleft$ 是一个同态。\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{$}]
+↑# / · (all p)◁
+={ definition before }
+↑# / · ++ / · (X++ / · (p →[[id]o]o, [ ]o)∗)∗
+={ reduce promotion }
+↑# / · (↑# / · X++ / · (p →[[id]o]o, [ ]o)∗)∗
+={ ++ distributes over ↑# }
+↑# / · (++ / · (↑# /) ∗·(p →[[id]o]o, [ ]o)∗)∗
+={ many steps ... }
+↑# / · (++ / · (p →[id]o, Kω)∗)∗
+\end{Verbatim}
+\end{tcolorbox}
+
+
+\slidehead{同态的存在性}
+
+\begin{tcolorbox}[slidecardred, title={存在性引理}]
+
+列表函数 h 是同态，当且仅当蕴含式\par
+
+
+\Needspace{4\baselineskip}
+\[h\ v = h\ x \land h\ w = h\ y\ \Rightarrow\ h\ (v \cat  w) = h\ (x \cat  y)\]
+
+
+对所有列表 $v,\ w,\ x,\ y.$ 成立\par
+
+
+\end{tcolorbox}
+
+
+证明概要。\par
+
+
+$\Rightarrow\ :$ 假设 $h = \odot/ \cdot f *.$ 即可得证\par
+
+
+$\Leftarrow\ :$ 通过 $t \odot u = h\ (g\ t \cat  g\ u).$ 定义 $\odot$，其中 g 满足 $h = h \cdot g \cdot h$（这样的 g 是存在的！）。因此\par
+
+
+\Needspace{4\baselineskip}
+\[h\ (x \cat  y) = h\ x \odot h\ y.\]
+
+
+\slidehead{问题的规约}
+
+回顾计算列表中满足给定性质 p 的最长段的问题。\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{lsp} = \uparrow_{\#}/ \cdot (\mathit{all}\ p)\ \triangleleft \cdot \mathit{segs}\]
+
+
+\begin{tcolorbox}[slidecardred, title={性质：lsp 不是同态。}]
+
+这是因为：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{lsp}\ [2,\ 1] &= \mathit{lsp}\ [2] = [2] \\ \mathit{lsp}\ [4] &= \mathit{lsp}\ [4] = [4]\end{align*}
+
+
+并不蕴含\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{lsp}\ ([2,\ 1] \cat [4]) = \mathit{lsp}\ ([2] \cat [4]).\]
+
+
+\end{tcolorbox}
+
+
+\slidehead{计算问题的解}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{$}]
+↑# / · (all p) ◁·segs
+={ segment decomposition }
+↑# / · (↑# / · (all p) ◁·tails) ∗·inits
+={ result before }
+↑# / · (↑# / · (++ / · (p →[id]o, Kω)∗) ∗·tails) ∗·inits
+={ Horner’s rule with x ⊙a = (x ++ (p a →[a], ω) ↑# [ ] }
+↑# / · ⊙→/ [ ] ∗·inits
+={ accumulation lemma }
+↑# / · ⊙→// [ ]
+\end{Verbatim}
+\end{tcolorbox}
+
+
+
+\begin{tcolorbox}[slidecardred, title={作业 BMF 2-2}]
+
+证明 lsp 的最终程序中 p 的计算次数是线性的，并用 Haskell 编写该程序。\par
+
+
+\end{tcolorbox}
+
+
+
+\begin{tcolorbox}[slidecardred, title={极小极大问题}]
+
+给定一个由数字列表组成的列表。要求给出一个高效算法，计算每个列表中最大数的最小值。更简洁地说，我们要计算\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{minimax} = \downarrow/ \cdot \uparrow/ *\]
+
+
+并尽可能高效地完成计算。\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{列表的三种视角}
+
+幺半群视角：每个列表要么是 (i) 空列表；要么是 (ii) 单元素列表；要么是 (iii) 两个（非空）列表的连接。Snoc 视角：每个列表要么是 (i) 空列表；要么是 (ii) 形如 x ++ [a] 的列表，其中 x 为某个列表、a 为某个值。Cons 视角：每个列表要么是 (i) 空列表；要么是 (ii) 形如 [a] ++ [x] 的列表，其中 x 为某个列表、a 为某个值。\par
+
+
+\slidehead{三种一般计算形式}
+
+幺半群视角：同态\par
+
+
+Snoc 视角：左归约（foldl）\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\oplus\mathrel{\to\mkern-21mu/}_{e}\ [] &= e \\ \oplus\mathrel{\to\mkern-21mu/}_{e}\ (x \cat [a]) &= (\oplus\mathrel{\to\mkern-21mu/}_{e}\ x) \oplus a\end{align*}
+
+
+Cons 视角：右归约（foldr）\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\oplus\mathrel{\leftarrow\mkern-17mu/}_{e}\ [] &= e \\ \oplus\mathrel{\leftarrow\mkern-17mu/}_{e}\ ([a] \cat  x) &= a \oplus (\oplus\mathrel{\leftarrow\mkern-17mu/}_{e}\ x)\end{align*}
+
+
+\slidehead{循环与左归约}
+
+左归约 $\oplus\mathrel{\to\mkern-21mu/}_{e}\ x$ 可以翻译为常规命令式语言中的如下程序。|[ var a; a:= e; for b in x do a:= a oplus b; return a ]|\par
+
+
+\slidehead{左零元}
+
+左归约要求完整遍历参数列表。如果我们认识到某个算子可能存在左零元，这种遍历就可以提前终止。$\omega$ 是 $\oplus$ 的左零元，如果对所有 a 都有 $\omega \oplus$ a $= \omega$。\par
+
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+证明：若 $\omega$ 是 $\oplus$ 的左零元，则\par
+
+
+\Needspace{4\baselineskip}
+\[\oplus\mathrel{\to\mkern-21mu/}_{\omega}\ x = \omega\]
+
+
+对所有 x 成立。\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{特化引理}
+
+\begin{tcolorbox}[slidecardred, title={引理（特化）}]
+
+列表上的每个同态都可以表示为左归约（或右归约）。更准确地说，\par
+
+
+\Needspace{4\baselineskip}
+\[\oplus/ \cdot f * = \odot\mathrel{\to\mkern-21mu/}_{e}\]
+
+
+其中\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}e &= \mathit{id}_{\oplus} \\ a \odot b &= a \oplus f\ b\end{align*}
+
+
+\end{tcolorbox}
+
+
+练习：证明特化引理。\par
+
+
+\slidehead{极小极大}
+
+让我们回到计算\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{minimax} = \downarrow/ \cdot \uparrow/ *\]
+
+
+的问题，并高效地完成计算。利用特化引理，我们可以写出\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{minimax} = \odot\mathrel{\to\mkern-21mu/}_{\infty}\]
+
+
+其中 $\infty$ 是 $\downarrow,$ 的单位元，并且\par
+
+
+\Needspace{4\baselineskip}
+\[a \odot x = a\ \downarrow\ (\uparrow/ x)\]
+
+
+
+由于 $\downarrow$ 对 $\uparrow$ 满足分配律，我们有\par
+
+
+\Needspace{4\baselineskip}
+\[a \odot x = \uparrow/ ((a\ \downarrow) * x)\]
+
+
+再次利用特化引理，我们得到\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&a \odot x = \oplus_{a} \mathrel{\to\mkern-21mu/}_{-\infty}\ x \\ &\text{where}\ b \oplus_{a}\ c = b\ \uparrow\ (a\ \downarrow\ c)\end{align*}
+
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+\end{tcolorbox}
+
+
+$\oplus$ a 和 $\odot$ 的左零元是什么？\par
+
+
+\slidehead{minimax xs 的高效实现}
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+|[ var a; a := infinity;
+for x in xs while a <> -infinity
+do a := a odot x;
+return a
+]|
+where the assignment a := a odot x can be implemented by the
+loop:
+|[ var b; b := -infinity;
+for c in x while b<a
+do b := b max (a min c);
+a := b
+]|
+\end{Verbatim}
+\end{tcolorbox}
+
+
+
+\begin{tcolorbox}[slidecardred, title={作业 BMF 2-3}]
+
+\end{tcolorbox}
+
+
+用 Haskell 编写 minimax 的高效实现。\par
+
+
+\setcounter{chapter}{24}
+\chapter{融合与元组化}
+\begin{tcolorbox}[metabox]
+原课件文件：\texttt{\detokenize{Ch25.pdf}}\\ 原课件总页数：37 页\\ 授课日期：2026年12月23日\\ 原作者：胡振江、张伟（北京大学计算机学院）
+\end{tcolorbox}
+\section{融合}
+\slidehead{大纲}
+
+1 融合\par
+
+
+2 元组化\par
+
+
+
+\begin{tcolorbox}[slidecardred, title={max}]
+
+考虑计算列表最大值的函数（通过复用 sort）：max: [Int $] \to$ Int max = head $\cdot$ sort，其中 sort 定义为\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{sort} &= \mathit{foldr}\ \mathit{insert}\ [] \\ \mathit{insert}\ a\ [] &= [a] \\ \mathit{insert}\ a\ (b\ :\ x) &= \text{if}\ a \ge b\ \text{then}\ a\ :\ (b\ :\ x) \\ &\quad \text{else}\ b\ :\ \mathit{insert}\ a\ x.\end{align*}
+
+
+如何在计算 max 时消除所有中间结果？\par
+
+
+\end{tcolorbox}
+
+
+
+\begin{tcolorbox}[slidecardred, title={reverse}]
+
+考虑以下反转列表的函数：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{rev}\ x &= \mathit{fastrev}^{\prime}\ x\ [] \\ \mathit{fastrev}^{\prime}\ x\ y &= \mathit{reverse}\ x \cat  y\end{align*}
+
+
+其中 reverse = foldr $(\lambda$ a r $.\ r$ ++ [a]) [ ] 如何在计算 fastrev $'$ 时消除中间列表？\par
+
+
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+展示 rev [1 $,$ 2 $,$ 3 $,$ 4] 的求值步骤，并说明 (rev xs) 是一个平方时间复杂度的程序。\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{Foldr 的融合律}
+
+\begin{tcolorbox}[slidecardred, title={引理（foldr 融合）}]
+\[
+\frac{f\ (a \oplus r) = a \otimes f\ r}{f \cdot \mathit{foldr}\ (\oplus)\ e = \mathit{foldr}\ (\otimes)\ (f\ e)}
+\]
+也可写作：
+\[
+\frac{f\ (a \oplus r) = a \otimes f\ r}{f \cdot \oplus\rred_{e} = \otimes\rred_{f\ e}}
+\]
+\end{tcolorbox}
+
+
+\slidehead{融合：max}
+
+考虑 max 的融合：\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{max} = \mathit{head} \cdot \mathit{foldr}\ \mathit{insert}\ []\]
+
+
+\Needspace{4\baselineskip}
+\[\text{where}\ \mathrm{we}\ \mathrm{assume}\ \mathrm{that}\ \mathit{max}\ [] = -\infty.\]
+
+
+为应用 foldr 融合引理，我们考虑 head (insert a r) 的计算。\par
+
+
+
+我们按如下方式计算。\par
+
+
+对于 r = [ ] 的情形，我们有：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\quad \mathit{head}\ (\mathit{insert}\ a\ []) \\ &= \{\, \text{insert 的定义} \,\} \\ &\quad \mathit{head}\ [a] \\ &= \{\, \text{head 的定义} \,\} \\ &\quad a\end{align*}
+
+
+\slidehead{融合示例：max}
+
+对于 r = b: x 的情形，我们有：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\quad \mathit{head}\ (\mathit{insert}\ a\ (b\ :\ x)) \\ &= \{\, \text{insert 的定义} \,\} \\ &\quad \mathit{head}\ (\text{if}\ a \ge b\ \text{then}\ a\ :\ (b\ :\ x)\ \text{else}\ b\ :\ \mathit{insert}\ a\ x) \\ &= \{\, \text{distribute head over if} \,\} \\ &\quad \text{if}\ a \ge b\ \text{then}\ \mathit{head}\ (a\ :\ (b\ :\ x))\ \text{else}\ \mathit{head}\ (b\ :\ \mathit{insert}\ a\ x) \\ &= \{\, \text{head 的定义} \,\} \\ &\quad \text{if}\ a \ge b\ \text{then}\ a\ \text{else}\ b \\ &= \{\, \text{assumption: r =b :x} \,\} \\ &\quad \text{if}\ a \ge \mathit{head}\ r\ \text{then}\ a\ \text{else}\ \mathit{head}\ r\end{align*}
+
+
+
+综上，我们得到\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{head}\ (\mathit{insert}\ a\ r) = a \otimes \mathit{head}\ r \\ &\text{where}\ a \otimes r = \text{if}\ a \ge r\ \text{then}\ a\ \text{else}\ r\end{align*}
+
+
+由 foldr 融合引理，我们得到 max 的如下新定义。\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{max} = \mathit{foldr}\ (\otimes)\ (-\infty)\]
+
+
+一个线性时间的程序！\par
+
+
+\slidehead{融合示例：快速 reverse}
+
+考虑以下程序的融合：\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{fastrev}^{\prime}\ x\ y = \mathit{reverse}\ x \cat  y\]
+
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+上述计算中的中间列表是什么？若重写该定义，即可看出融合计算应用在何处。\par
+
+
+\end{tcolorbox}
+
+
+上述计算中的中间列表是什么？若重写该定义，即可看出融合计算应用在何处。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{fastrev}^{\prime}\ x &= (\cat )\ (\mathit{reverse}\ x) \\ &= ((\cat ) \cdot \mathit{foldr}\ (\lambda\ a\ r.\ r \cat [a])\ [])\ x\end{align*}
+
+
+
+让我们计算融合条件：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\quad (\cat )\ (r \cat [a]) \\ &= \{\, \eta\, \text{expansion} \,\} \\ &\quad \lambda\ y.\ (\cat )\ (r \cat [a])\ y \\ &= \{\, \text{section notation} \,\} \\ &\quad \lambda\ y.\ (r \cat [a]) \cat  y \\ &= \{\, \text{\cat  的结合律} \,\} \\ &\quad \lambda\ y.\ r \cat ([a] \cat  y)\end{align*}
+
+
+将其与 $\otimes$ ((++) r) 进行匹配，得到 $\otimes r^{\prime} = \lambda\ y.\ r^{\prime}$ ([a] ++ y)\par
+
+
+
+于是我们得到 fastrev $'\ x$ = foldr $(\otimes)$ ((++) []) x，其中 a $\otimes r^{\prime} = \lambda\ y.\ r^{\prime}$ ([a] ++ y)，这与下式相同\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{fastrev}^{\prime}\ x &= \mathit{foldr}\ (\otimes)\ \mathit{id}\ x \\ \text{where}\ a \otimes r^{\prime} &= \lambda\ y.\ r^{\prime}\ ([a] \cat  y)\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathrm{That}\ \mathrm{is}, & \\ \mathit{fastrev}^{\prime}\ []\ y &= y \\ \mathit{fastrev}^{\prime}\ (a\ :\ r)\ y &= \mathit{fastrev}^{\prime}\ r\ (a\ :\ y)\end{align*}
+
+
+一个线性时间算法！\par
+
+
+
+\begin{tcolorbox}[slidecardred, title={作业 BMF 3-1}]
+
+使用 foldr 融合引理证明以下两个等式。1 foldr $(\oplus)\ e \cdot$ map f = foldr $(\lambda$ a $r.\ f$ a $\oplus r)\ e$\par
+
+
+\Needspace{4\baselineskip}
+\[^{2}\ \mathit{map}\ f \cdot \mathit{map}\ g = \mathit{map}\ (f \cdot g)\]
+
+
+\end{tcolorbox}
+
+
+\section{元组化}
+
+\begin{tcolorbox}[slidecardred, title={练习}]
+
+以下从列表中计算最大元素的函数的时间复杂度是多少\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{maximum}\ [a] &= a \\ \mathit{maximum}\ (a\ :\ x) | a > \mathit{maximum}\ x &= a \\ | \mathit{otherwise} &= \mathit{maximum}\ x\end{align*}
+
+
+\end{tcolorbox}
+
+
+
+\begin{tcolorbox}[slidecardred, title={枚举较大元素}]
+
+枚举列表中的所有较大元素。若某元素大于其后直至列表末尾的所有元素之和，则该元素是较大的。biggers [3 $,$ 10 $,$ 4 $, -$2 $,$ 1 $,$ 3] = [10 $,$ 4 $,$ 3]\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{biggers}\ [] = [] \\ &\mathit{biggers}\ (a\ :\ x) = \text{if}\ a > \mathit{sum}\ x\ \text{then}\ a\ :\ \mathit{biggers}\ x\ \text{else}\ \mathit{biggers}\ x\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{sum}\ [] = 0 \\ &\mathit{sum}\ (a\ :\ x) = a + \mathit{sum}\ x\end{align*}
+
+
+我们如何优化这个程序？\par
+
+
+\end{tcolorbox}
+
+
+练习：biggers 是一个 foldr 吗？\par
+
+
+
+\begin{tcolorbox}[slidecardred, title={定义（互态）}]
+
+若每个 fi（i = 1 $,$ 2 $,...,\ n)$）按如下形式定义，则称函数 $f$1 $,...,\ f_{n}$ 构成一个互态\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}f_{i}\ [] &= e_{i} \\ f_{i}\ (a\ :\ x) &= a \oplus_{i}\ (f_{1}\ x,\ f_{2}\ x,...,\ f_{n}\ x)\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{where}\ e_{i}\ (i = 1,\ 2,...,\ n)\ \mathit{are}\ \mathit{given}\ \mathit{constants}\ \mathit{and} \oplus_{i} \\ &(i = 1,\ 2,...,\ n)\ \mathit{are}\ \mathit{given}\ \mathit{binary}\ \mathit{functions}.\ \mathit{We}\ \mathit{represent}\ \mathit{the} \\ &\mathit{function}\ f\ x = (f_{1}\ x,...,\ f_{n}\ x)\ \mathit{as}\ \mathit{follows}.\end{align*}
+
+
+\Needspace{4\baselineskip}
+\[f = [[(e_{1},...,\ e_{n}),\ (\oplus_{1},..., \oplus_{n}\ )]].\]
+
+
+\end{tcolorbox}
+
+
+\slidehead{互递归同态的表达能力}
+
+foldr 是一个特例：\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{foldr}\ (\oplus)\ e = [[(e),\ (\oplus)]]\]
+
+
+它涵盖了列表上的所有原始递归函数。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{prim}\ [] &= e \\ \mathit{prim}\ (a\ :\ x) &= F\ (a,\ x,\ \mathit{prim}\ x)\end{align*}
+
+
+这是因为我们可以将 prim 与列表上的恒等函数相互定义。\par
+
+
+\slidehead{将 biggers 表示为互递归同态}
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{biggers} = \mathit{fst} \circ [[([],\ 0),\ (\oplus_{1}, \oplus_{2}\ )]] \\ &\text{where}\ a \oplus_{1}\ (r,\ s) = \text{if}\ a > s\ \text{then}\ a\ :\ r\ \text{else}\ r \\ &a \oplus_{2}\ (r,\ s) = a + s\end{align*}
+
+
+
+\begin{tcolorbox}[slidecardred, title={引理（互态元组化）}]
+
+\Needspace{4\baselineskip}
+\begin{align*}&[[(e_{1},\ e_{2},...,\ e_{n}),\ (\oplus_{1}, \oplus_{2},..., \oplus_{n}\ )]] \\ &= \mathit{foldr}\ (\oplus)\ (e_{1},\ e_{2},...,\ e_{n}) \\ &\text{where}\ a \oplus r = (a \oplus_{1}\ r,\ a \oplus_{2}\ r,...,\ a \oplus_{n}\ r)\end{align*}
+
+
+\end{tcolorbox}
+
+
+
+作为例子，考虑将互态元组化引理应用于 biggers。\par
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+biggers
+={ mutumorphism for biggers }
+fst ◦[[([], 0), (⊕1, ⊕2)]]
+={ mutu-tupling lemma }
+fst ◦foldr (⊕) ([], 0)
+where a ⊕(r, s) = (if a > s then a : r else r, a + s)
+\end{Verbatim}
+\end{tcolorbox}
+
+
+
+将 foldr 内联到推导出的程序中，得到如下可读的递归程序：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{biggers}\ x = \text{let}\ (r,\ s) = \mathit{tup}\ x\ \text{in}\ r \\ &\text{where}\ \mathit{tup}\ [] = ([],\ 0) \\ &\mathit{tup}\ (a\ :\ x) = \text{let}\ (r,\ s) = \mathit{tup}\ x \\ &\text{in}\ (\text{if}\ a > s\ \text{then}\ a\ :\ r\ \text{else}\ r,\ a + s)\end{align*}
+
+
+
+\begin{tcolorbox}[slidecardred, title={引理（Foldr 元组化）}]
+
+\Needspace{4\baselineskip}
+\begin{align*}&(\mathit{foldr}\ (\oplus_{1})\ e_{1}\ x,\ \mathit{foldr}\ (\oplus_{2})\ e_{2}\ x) = \mathit{foldr}\ (\oplus)\ (e_{1},\ e_{2})\ x \\ &\text{where}\ a \oplus (r_{1},\ r_{2}) = (a \oplus_{1}\ r_{1},\ a \oplus_{2}\ r_{2})\end{align*}
+
+
+\end{tcolorbox}
+
+
+
+例如，以下用于计算列表平均值的程序：average x = sum $x/$ length x，可以用 foldr 元组化引理变换为如下形式。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{average}\ x &= \text{let}\ (s,\ l) = \mathit{tup}\ x\ \text{in}\ s/ l \\ \text{where}\ \mathit{tup} &= \mathit{foldr}\ (\lambda\ a\ (s,\ l).\ (a + s,\ 1 + l))\ (0,\ 0)\end{align*}
+
+
+
+\begin{tcolorbox}[slidecardred, title={作业 BMF 3-2}]
+
+(1) 使用元组化变换推导一个计算 tailsums 的高效程序。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{tailsums}\ [] &= [0] \\ \mathit{tailsums}\ (a\ :\ x) &= \mathit{tailsums}\ x \cat [a + \mathit{sum}\ x]\end{align*}
+
+
+(2) 用 Haskell 编写该高效程序。\par
+
+
+\end{tcolorbox}
+
+
+\setcounter{chapter}{25}
+\chapter{展开（unfold）}
+\begin{tcolorbox}[metabox]
+原课件文件：\texttt{\detokenize{Ch26.pdf}}\\ 原课件总页数：22 页\\ 授课日期：2026年12月23日\\ 原作者：胡振江、张伟（北京大学计算机学院）
+\end{tcolorbox}
+\section{复习：foldr}
+\slidehead{大纲}
+
+1 回顾：Foldr\par
+
+
+2 Unfold\par
+
+
+\slidehead{foldr}
+
+h 的计算模式由高阶函数 foldr 刻画。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{foldr} :: (\alpha \to \beta \to \beta) \to \beta \to [\alpha] \to \beta & \\ \mathit{foldr}\ f\ e\ [] &= e \\ \mathit{foldr}\ f\ e\ (x\ :\ \mathit{xs}) &= f\ x\ (\mathit{foldr}\ f\ e\ \mathit{xs})\end{align*}
+
+
+在 BMF 中，我们将其写作从右到左的归约。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\oplus\mathrel{\leftarrow\mkern-17mu/}_{e}\ [] &= e \\ \oplus\mathrel{\leftarrow\mkern-17mu/}_{e}\ (a\ :\ x) &= a \oplus (\oplus\mathrel{\leftarrow\mkern-17mu/}_{e}\ x)\end{align*}
+
+
+\section{展开（unfold）}
+\slidehead{unfold}
+
+unfold 是生成（可能无限的）列表的基本且最简单的计算模式。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{unfold} :: (b \to \mathit{Bool}) \to (b \to a) \to (b \to b) \to b \to [a] \\ &\mathit{unfold}\ p\ f\ g\ x = \text{if}\ p\ x\ \text{then}\ []\ \text{else}\ f\ x\ :\ \mathit{unfold}\ p\ f\ g\ (g\ x)\end{align*}
+
+
+其含义是：若输入满足 p，则生成空列表；否则生成一个列表，其头部由 f 作用于输入得到，其尾部由 g 作用于输入所产生的新输入递归生成。\par
+
+
+\slidehead{用 unfold 给出规约}
+
+\begin{tcolorbox}[slidecardgreen, title={例：用 unfold 定义 upto}]
+
+考虑函数 upto：\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{upto}\ (3,\ 6) = [3,\ 4,\ 5,\ 6]\]
+
+
+我们可以将其定义为 unfold。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{upto}\ (m,\ n) = \mathit{unfold}\ \mathit{fstGreater}\ \mathit{fst}\ \mathit{succFst}\ (m,\ n) \\ &\text{where}\ \mathit{fstGreater}\ (x,\ y) = x > y \\ &\mathit{succFst}\ (x,\ y) = (x + 1,\ y)\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{upto} = \mathit{unfold}\ \mathit{fstGreater}\ \mathit{fst}\ \mathit{succFst} \\ &\text{where}\ \mathit{fstGreater}\ (x,\ y) = x > y \\ &\mathit{succFst}\ (x,\ y) = (x + 1,\ y)\end{align*}
+
+
+\end{tcolorbox}
+
+
+\slidehead{用 unfold 给出规约}
+
+\begin{tcolorbox}[slidecardgreen, title={例：用 unfold 定义 map}]
+
+\Needspace{4\baselineskip}
+\[\mathit{map}\ f = \mathit{unfold}\ (==\ [])\ (f \cdot \mathit{head})\ \mathit{tail}\]
+
+
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[slidecardred, title={作业 BMF 4-1}]
+
+给定两个有序列表（xs $,$ ys），函数 merge (xs $,$ ys) 将它们合并为一个有序列表。请将 merge 定义为 unfold。\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{用 unfold 给出规约}
+
+\begin{tcolorbox}[slidecardgreen, title={例：用 unfold 定义 fib}]
+
+考虑函数 fib，用于生成所有 Fibonacci 数构成的无限序列：\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{fib}\ (0,\ 1) = [0,\ 1,\ 1,\ 2,\ 3,\ 5,\ 8,\ 13,\ 21,...]\]
+
+
+我们可以将其定义为 unfold。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{fib} = \mathit{unfold}\ (\mathit{const}\ \mathit{False})\ \mathit{fst}\ (\lambda\ (x,\ y).\ (y,\ x + y)) \\ &\text{where}\ \mathit{const}\ x\ y = x\end{align*}
+
+
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[slidecardred, title={作业 BMF 4-2}]
+
+修改上述 fib 的定义，使其生成所有小于 1000,000 的 Fibonacci 数。\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{用 unfold 给出规约：unfold$\infty$}
+
+unfold $\infty,$ 是 unfold 的一个特例，用于生成流（无限列表，记作 [a $]^{\infty}\ ).$\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{unfold}^{\infty}\ f\ g = \mathit{unfold}\ (\mathit{const}\ \mathit{False})\ f\ g\]
+
+
+它由以下两个等式刻画。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{head} \cdot \mathit{unfold}^{\infty}\ f\ g &= f \\ \mathit{tail} \cdot \mathit{unfold}^{\infty}\ f\ g &= \mathit{unfold}^{\infty}\ f\ g \cdot g\end{align*}
+
+
+\slidehead{用 unfold 给出规约：unfold$\infty$}
+
+\begin{tcolorbox}[slidecardgreen, title={例}]
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{fib} &= \mathit{unfold}^{\infty}\ \mathit{fst}\ (\lambda\ (x,\ y).\ (y,\ x + y)) \\ \mathit{from} &= \mathit{unfold}^{\infty}\ \mathit{id}\ \mathit{succ}\ \text{where}\ \mathit{succ}\ n = n + 1 \\ \mathit{iterate}\ f &= \mathit{unfold}^{\infty}\ \mathit{id}\ f \\ \mathit{ones} &= \mathit{unfold}^{\infty}\ (\mathit{const}\ 1)\ \mathit{id}\end{align*}
+
+
+\end{tcolorbox}
+
+
+\slidehead{一个函数何时能用 unfold 描述？}
+
+并非所有函数都能用单个 unfold 描述。\par
+
+
+\begin{tcolorbox}[slidecardgreen, title={例}]
+
+该函数\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{mults} :: \mathit{Nat} \to [a]^{\infty} \\ &\mathit{mults}\ n = [n \times 0,\ n \times 1,\ n \times 2,...]\end{align*}
+
+
+无法用单个 unfold 描述。证明梗概。若存在 f 和 g 使得 mults = unfold $^{\infty}\ f\ g$，则会破坏等式 tail $\cdot$ unfold $^{\infty}\ f\ g$ = unfold $^{\infty}\ f\ g \cdot g.$\par
+
+
+\end{tcolorbox}
+
+
+你能为 unfold 构造一套理论吗（就像我们为同态所建立的那样）？\par
+
+
+\setcounter{chapter}{26}
+\chapter{自动并行化}
+\begin{tcolorbox}[metabox]
+原课件文件：\texttt{\detokenize{Ch27.pdf}}\\ 原课件总页数：42 页\\ 授课日期：2026年12月25日\\ 原作者：胡振江、张伟（北京大学计算机学院）
+\end{tcolorbox}
+\section{自动并行化}
+\slidehead{大纲}
+
+1 自动并行化 列表函数的并行化 树函数的并行化\par
+
+
+
+\begin{tcolorbox}[slidecardred, title={最大前缀和问题}]
+
+设计一个 D\&C 并行程序，计算一个列表所有前缀和的最大值。\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{mps}\ [1, - 2,\ 3, - 9,\ 5,\ 7, - 10,\ 8, - 9,\ 10] = 5\]
+
+
+\end{tcolorbox}
+
+
+\slidehead{回顾：列表同态}
+
+列表上的函数 h 是列表同态，如果\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}h\ [] &= e \\ h\ [a] &= f\ a \\ h\ (x \cat  y) &= h\ x \odot h\ y\end{align*}
+
+
+对某个 $\odot.$\par
+
+
+性质\par
+
+
+适合以 D\&C 风格进行并行计算\par
+
+
+骨架并行编程的基本概念\par
+
+
+享有许多良好的代数性质（第一、第二、第三同态定理）\par
+
+
+\slidehead{回顾：同态的存在性}
+
+\begin{tcolorbox}[slidecardred, title={存在性引理}]
+
+列表函数 h 是同态，当且仅当蕴含式\par
+
+
+\Needspace{4\baselineskip}
+\[h\ v = h\ x \land h\ w = h\ y\ \Rightarrow\ h\ (v \cat  w) = h\ (x \cat  y)\]
+
+
+对所有列表 $v,\ w,\ x,\ y.$ 成立\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{第三同态定理（Gibbons：JFP95）}
+
+函数 f 可以描述为 foldl 和 foldr\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}h &= \oplus\mathrel{\leftarrow\mkern-17mu/}_{e} \\ h &= \otimes\mathrel{\to\mkern-21mu/}_{e}\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathrm{that}\ \mathrm{is}, & \\ h\ ([a] \cat  x) &= a \oplus h\ x \\ h\ (x \cat [a]) &= h\ x \otimes a\end{align*}
+
+
+当且仅当存在一个满足结合律的运算符 $\odot$，使得\par
+
+
+\Needspace{4\baselineskip}
+\[h\ (x \cat  y) = h\ x \odot h\ y.\]
+
+
+两个串行程序保证了并行程序的存在！\par
+
+
+\slidehead{第三同态定理的证明}
+
+证明。令 h v = h x 且 h w = h y。则：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\quad h\ (v \cat  w) \\ &= \{\, \text{h=}\, \oplus\mathrel{\leftarrow\mkern-17mu/}\, \text{e} \,\} \\ &\quad \oplus\mathrel{\leftarrow\mkern-17mu/}_{e}\ (v \cat  w) \\ &= \{\, \text{自右向左归约的性质} \,\} \\ &\quad \oplus\mathrel{\leftarrow\mkern-17mu/}_{\oplus\leftarrow / e w}\ v \\ &= \{\, \text{h w =h y} \,\} \\ &\quad \oplus\mathrel{\leftarrow\mkern-17mu/}_{\oplus\leftarrow / e y}\ v \\ &= \{\, \text{自右向左归约的性质} \,\} \\ &\quad \oplus\mathrel{\leftarrow\mkern-17mu/}_{e}\ (v \cat  y) \\ &= \{\, \text{h=}\, \oplus\mathrel{\leftarrow\mkern-17mu/}\, \text{e} \,\} \\ &\quad h\ (v \cat  y) \\ &= \{\, \text{symmetrically, since h=}\, \otimes\mathrel{\to\mkern-21mu/}\, \text{e} \,\} \\ &\quad h\ (x \cat  y)\end{align*}
+
+
+由存在性引理，h 是同态。\par
+
+
+\slidehead{例}
+
+\Needspace{4\baselineskip}
+\[\mathit{sum}\ [1,\ 2,\ 3] = 6\]
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{sum}\ (a\ :\ x) &= a + \mathit{sum}\ x \\ \mathit{sum}\ (x \cat [a]) &= \mathit{sum}\ x + a\end{align*}
+
+
+\Needspace{4\baselineskip}
+\[\mathit{sort}\ [1,\ 3,\ 2] = [1,\ 2,\ 3]\]
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{sort}\ (a\ :\ x) &= \mathit{insert}\ a\ (\mathit{sort}\ x) \\ \mathit{sort}\ (x \cat [b]) &= \mathit{insert}\ b\ (\mathit{sort}\ x)\end{align*}
+
+
+\Needspace{4\baselineskip}
+\[\mathit{psums}\ [1,\ 2,\ 3] = [1,\ 1 + 2,\ 1 + 2 + 3]\]
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{psums}\ (a\ :\ x) &= a\ :\ (a\ +) * (\mathit{psums}\ x) \\ \mathit{psums}\ (x \cat [b]) &= \mathit{psums}\ x \cat [\mathit{last}\ (\mathit{psums}\ x) + b]\end{align*}
+
+
+\slidehead{一个挑战性问题}
+
+如何从 $\oplus$ 和 $\otimes.$ 自动推导出高效且满足结合律的运算符 $\odot$，仍是一个挑战\par
+
+
+\subsection{列表函数的并行化}
+\slidehead{并行化定理}
+
+令 $f^{\circ}$ 表示 f 的一个弱右逆。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}f\ (a\ :\ x) &= a \oplus f\ x \\ f\ (x \cat [b]) &= f\ x \otimes b \\ f\ (x \cat  y) = f\ x \odot f\ y & \\ \text{where}\ a \odot b &= f\ (f^{\circ}\ a \cat  f^{\circ}\ b)\end{align*}
+
+
+\slidehead{弱（右）逆}
+
+g 是 f 的逆，如果\par
+
+
+\Needspace{4\baselineskip}
+\[g\ y = x\ \Leftrightarrow\ f\ x = y\]
+
+
+g 是 f 的弱（右）逆，如果对 $y \in$ image(f )\par
+
+
+\Needspace{4\baselineskip}
+\[g\ y = x\ \Rightarrow\ f\ x = y\]
+
+
+\Needspace{4\baselineskip}
+\begin{center}\includegraphics[width=222.0pt]{assets/ch27_p19_fig_00003.png}\end{center}
+
+
+\slidehead{弱逆的性质}
+
+弱逆总是存在，但可能不唯一。\par
+
+
+例：函数 sum\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{sum}\ [] &= 0 \\ \mathit{sum}\ (a\ :\ x) &= a + \mathit{sum}\ x\end{align*}
+
+
+可以有无穷多个弱逆：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}g_{1}\ y &= [y] \\ g_{2}\ y &= [0,\ y] \\ &\quad \cdot \cdot \cdot\end{align*}
+
+
+\slidehead{并行化 sum}
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathrm{From} \\ &^{1}\ \mathit{sum}\ (a\ :\ x) = a + \mathit{sum}\ x\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&^{2}\ \mathit{sum}\ (x \cat [b]) = \mathit{sum}\ x + b \\ &^{3}\ \mathit{sum}^{\circ}\ y = [y]\end{align*}
+
+
+我们很快得到\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{sum}\ (x \cat  y) = \mathit{sum}\ x \odot \mathit{sum}\ y\]
+
+
+其中\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}a \odot b &= \mathit{sum}\ (\mathit{sum}^{\circ}\ a \cat  \mathit{sum}^{\circ}\ b) \\ &= \mathit{sum}\ ([a] \cat [b]) \\ &= a + b\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathrm{That}\ \mathrm{is}, \\ &\mathit{sum}\ (x \cat  y) = \mathit{sum}\ x + \mathit{sum}\ y.\end{align*}
+
+
+\slidehead{弱逆并不容易！}
+
+sum 的弱逆是什么？sum $\circ y$ = [y]\par
+
+
+sum 的弱逆是什么？\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{sum}\ [] &= 0 \\ \mathit{sum}\ (a\ :\ x) &= a + \mathit{sum}\ x\end{align*}
+
+
+mps 的弱逆是什么？mps $\circ y$ = [y]\par
+
+
+mps 的弱逆是什么？\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{mps}\ [] = 0 \\ &\mathit{mps}\ (a\ :\ x) = 0\ \uparrow\ a\ \uparrow\ (a + \mathit{mps}\ x)\end{align*}
+
+
+f = mps $\triangle$ sum 的弱逆是什么？$f^{\circ}\ (p,\ s$) = [$p,\ s - p]$\par
+
+
+f = mps $\triangle$ sum 的弱逆是什么？\par
+
+
+\Needspace{4\baselineskip}
+\[f\ x = (\mathit{mps}\ x,\ \mathit{sum}\ x)\]
+
+
+\slidehead{弱逆具有挑战性}
+
+你能为 f 找到一个弱逆吗？\par
+
+
+\Needspace{4\baselineskip}
+\[f\ x = (\mathit{mss}\ x,\ \mathit{mps}\ x,\ \mathit{mts}\ x,\ \mathit{sum}\ x)\]
+
+
+其中\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{mss}\ [] &= 0 \\ \mathit{mss}\ (a\ :\ x) &= (a + \mathit{mps}\ x)\ \uparrow\ \mathit{mss}\ x\ \uparrow\ 0 \\ \mathit{mts}\ [] &= 0 \\ \mathit{mts}\ (a\ :\ x) &= (a + \mathit{sum}\ x)\ \uparrow\ \mathit{mts}\ x\ \uparrow\ 0\end{align*}
+
+
+\Needspace{4\baselineskip}
+\[f^{\circ}\ (m,\ p,\ t,\ s) = [p,\ s - p - t,\ m,\ t - m]\]
+
+
+\slidehead{弱右逆的推导}
+
+思路：通过求解条件线性方程推导弱右逆 $\Downarrow$\par
+
+
+考虑为如下定义的 f 寻找一个弱右逆\par
+
+
+\Needspace{4\baselineskip}
+\[f\ x = (\mathit{mps}\ x,\ \mathit{sum}\ x)\]
+
+
+设 $x$1 $,\ x$2 是下列方程组的解：\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}0\ \uparrow\ x_{1}\ \uparrow\ (x_{1} + x_{2}) &= p \\ x_{1} + x_{2} &= s\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{mps}\ [x_{1},\ x_{2}] &= p \\ \mathit{sum}\ [x_{1},\ x_{2}] &= s\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}x_{1} &= p \\ x_{2} &= s - p\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\text{then} \\ &f^{\circ}\ (p,\ s) = [p,\ s - p]\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&\text{then} \\ &f^{\circ}\ (p,\ s) = [x_{1},\ x_{2}]\end{align*}
+
+
+\slidehead{条件线性方程}
+
+\Needspace{4\baselineskip}
+\begin{align*}t_{1}\ (x_{1},\ x_{2},...,\ x_{m}) &= c_{1} \\ t_{2}\ (x_{1},\ x_{2},...,\ x_{m}) &= c_{2} \\ &\quad ... \\ t_{m}\ (x_{1},\ x_{2},...,\ x_{m}) &= c_{m}\end{align*}
+
+
+\begin{tcolorbox}[codebox]
+\begin{Verbatim}[fontsize=\fontsize{9.50}{12.10}\selectfont, commandchars={@}{`}{/}]
+t ::= n | x | n x | t1 + t2 | p →t1; t2
+p ::= t1 < t2 | t1 = t2 | ¬p | p1 ∧p2 | p1 ∨p2
+\end{Verbatim}
+\end{tcolorbox}
+
+
+条件线性方程可以用 Mathematica 高效求解。[PLDI’07]\par
+
+
+\subsection{树函数的并行化}
+\slidehead{我们能否把这一思想从列表推广到树？}
+
+\Needspace{4\baselineskip}
+\begin{align*}f\ (a\ :\ x) &= a \oplus f\ x \\ f\ (x \cat [b]) &= f\ x \otimes b \\ f\ (x \cat  y) = f\ x \odot f\ y & \\ \text{where}\ a \odot b &= f\ (f^{\circ}\ a \cat  f^{\circ}\ b)\end{align*}
+
+
+\Needspace{4\baselineskip}
+\[\Downarrow\]
+
+
+$f$ 是自底向上的树归约，$f$ 是自顶向下的树归约：
+\[f\ (t_1 \triangleleft t_2) = f\ t_1 \odot f\ t_2, \qquad \text{其中}\ a \odot b = f\ (f^{\circ}\ a \triangleleft f^{\circ}\ b)\]
+是的，见 POPL’09。事实上，本课程中的所有思想都可以自然地推广到树。\par
+
+
+\setcounter{chapter}{27}
+\chapter{最大标记问题}
+\begin{tcolorbox}[metabox]
+原课件文件：\texttt{\detokenize{Ch28.pdf}}\\ 原课件总页数：29 页\\ 授课日期：2026年12月25日\\ 原作者：胡振江、张伟（北京大学计算机学院）
+\end{tcolorbox}
+
+\begin{tcolorbox}[slidecardred, title={最大独立子段和问题}]
+
+计算一种对列表中元素进行标记的方式，使得任意两个被标记的元素都不相邻，且被标记元素之和最大。例如，\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{mis}\ [1,\ 2,\ 3,\ 4,\ 5] = [1^{*},\ 2,\ 3^{*},\ 4,\ 5^{*}],\]
+
+
+它在所有可行标记中给出最大和 9。\par
+
+
+\end{tcolorbox}
+
+
+
+\begin{tcolorbox}[slidecardred, title={最大偶段和问题}]
+
+计算一种对列表中元素进行标记的方式，使得所有被标记的元素都相邻，被标记元素的个数为偶数，且被标记元素之和最大。例如，mess [1 $,$ 2 $,$ 3 $, -$4 $,$ 4] = [1 $,$ 2 $*,$ 3 $^{*}, -$4 $,$ 4]$,$\par
+
+
+\end{tcolorbox}
+
+
+
+\begin{tcolorbox}[slidecardred, title={最优着色问题}]
+
+假设有三种标记：红色、蓝色和黄色。问题是找到一种标记所有元素的方式，使得每种标记都不连续出现，并且红色标记元素之和减去蓝色标记元素之和最大。\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{最大标记问题}
+
+\begin{tcolorbox}[slidecardred, title={问题定义}]
+
+给定一个列表 $\mathit{xs}$（类型为 $[\alpha]$），最大标记问题是找到 $\mathit{xs}$ 元素的一种标记，使得标记后的列表 $\mathit{xs}^{*}$（类型为 $[\alpha^{*}]$）满足某个性质 $p$，并且 $\mathit{xs}^{*}$ 中被标记元素之和最大。\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{规约}
+
+\Needspace{4\baselineskip}
+\begin{align*}&\mathit{mmp}\ :\ ([\alpha^{*}] \to \mathit{Bool}) \to [\alpha] \to [\alpha^{*}] \\ &\mathit{mmp}\ p = \uparrow_{\mathit{sum}}/ \circ p\ \triangleleft \circ \mathit{gen}\end{align*}
+
+
+函数 gen 生成输入数据的所有可能标记。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{gen}\ :\ [\alpha] \to [[\alpha^{*}]] & \\ \mathit{gen}\ [] &= [] \\ \mathit{gen}\ [a] &= [[(a,\ \mathit{True})],\ [(a,\ \mathit{False})]] \\ \mathit{gen}\ (x \cat y) &= \mathit{gen}\ x\ X_{\cat}\ \mathit{gen}\ y\end{align*}
+
+
+即，gen = $X_{\cat }/ \cdot (\lambda$ a $.\ [[($ a $,$ True $)],\ [($ a $,$ False $)]]) *$\par
+
+
+
+\begin{tcolorbox}[slidecardred, title={定理（Sasano 等：ICFP’00）}]
+
+对于规约\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{mmp}\ p = \uparrow_{\mathit{sum}}/ \circ p\ \triangleleft \circ \mathit{gen}\]
+
+
+若 p = accept $\circ h$，其中 h 是值域有限的从右到左归约，则我们可以得到一个线性时间算法来求解该问题：mmp p = $\uparrow$ fst $/ \circ h^{\prime}$，其中 $h^{\prime}$ 是从右到左归约。[注：$O\ (|$ range $(h) | * n)]$\par
+
+
+\end{tcolorbox}
+
+
+Isao Sasano, Zhenjiang Hu, Masato Takeichi, Mizuhito Ogawa, Make it Practical: A Generic Linear Time\par
+
+
+Algorithm for Solving Maximum Weightsum Problems, The 2000 ACM SIGPLAN International Conference on\par
+
+
+Functional Programming, (ICFP 2000), Montreal, Canada, 18-20 September 2000. ACM Press. pp. 137-149.\par
+
+
+\slidehead{从右到左归约：回顾}
+
+$\oplus\mathrel{\leftarrow\mkern-17mu/} [$ a1 $,...,$ a $n -$1 $,$ a $n]$ = a1 $\oplus (\cdot \cdot \cdot \oplus ($ a $n -$1 $\oplus$ a $_{n}\ ))$\par
+
+
+\begin{tcolorbox}[slidecardred, title={从右到左归约的推导}]
+
+若函数 f 按如下形式定义\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}f\ [x] &= k\ x \\ f\ (x\ :\ \mathit{xs}) &= x \oplus f\ \mathit{xs}\end{align*}
+
+
+则 f 是从右到左归约。\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{从右到左归约：回顾}
+
+$\oplus\mathrel{\leftarrow\mkern-17mu/} [$ a1 $,...,$ a $n -$1 $,$ a $n]$ = a1 $\oplus (\cdot \cdot \cdot \oplus ($ a $n -$1 $\oplus$ a $_{n}\ ))$\par
+
+
+\begin{tcolorbox}[slidecardred, title={从右到左归约的推导：元组化}]
+
+令 h 定义为\par
+
+
+\Needspace{4\baselineskip}
+\[h\ \mathit{xs} = (f_{1}\ \mathit{xs},...,\ f_{n}\ \mathit{xs}).\]
+
+
+若每个 fi 按如下形式定义\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}f_{i}\ [x] &= k_{i}\ x \\ f_{i}\ (x\ :\ \mathit{xs}) &= x \oplus_{i}\ (f_{1}\ \mathit{xs},...,\ f_{n}\ \mathit{xs})\end{align*}
+
+
+则 h 是从右到左归约。\par
+
+
+\end{tcolorbox}
+
+
+\slidehead{例：最大独立子表和问题}
+
+条件是任意两个被标记的元素都不相邻。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}p\ :\ [\alpha^{*}] \to \mathit{Bool} & \\ p\ [x] &= \mathit{True} \\ p\ (x\ :\ \mathit{xs}) &= \text{if}\ \mathit{marked}\ x \\ &\quad \text{then}\ \mathit{not}\ (\mathit{marked}\ (\mathit{hd}\ \mathit{xs}\ )) \land p\ \mathit{xs} \\ &\quad \text{else}\ p\ \mathit{xs}\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{hd}\ :\ [\alpha] \to \alpha & \\ \mathit{hd}\ [x] &= x \\ \mathit{hd}\ (x\ :\ \mathit{xs}) &= x\end{align*}
+
+
+如何用有限范围的从右到左归约来表达 p？\par
+
+
+
+我们将 p 演算为所需的形式。\par
+
+
+\Needspace{4\baselineskip}
+\[\mathrm{Fusing}\ \mathit{mhd} = \mathit{marked} \cdot \mathit{hd}.\]
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{mhd}\ [x] &= \mathit{marked}\ x \\ \mathit{mhd}\ (x\ :\ \mathit{xs}) &= \mathit{marked}\ x\end{align*}
+
+
+\Needspace{4\baselineskip}
+\[(\mathrm{Note}:\ \mathit{marked}\ (x,\ b) = b\ .)\]
+
+
+将 p 与 mhd 元组化。\par
+
+
+\Needspace{4\baselineskip}
+\[h\ \mathit{xs} = (p\ \mathit{xs},\ \mathit{mhd}\ \mathit{xs})\]
+
+
+\Needspace{4\baselineskip}
+\[\mathrm{Thus},\ p = \mathit{fst} \cdot h.\]
+
+
+
+应用该定理得到如下线性时间程序。\par
+
+
+\slidehead{例：最大段和问题}
+
+该性质是：列表中所有被标记的元素应当相邻（连通）\par
+
+
+\begin{align*}
+\mathit{conn}\ [x] &= \mathit{True} \\
+\mathit{conn}\ (x : \mathit{xs}) &= \mathbf{if}\ \mathit{marked}\ x\ \mathbf{then} \\
+&\qquad \mathit{nm}\ \mathit{xs} \lor (\mathit{marked}\ (\mathit{hd}\ \mathit{xs}) \land \mathit{conn}\ \mathit{xs}) \\
+&\quad \mathbf{else}\ \mathit{conn}\ \mathit{xs}
+\end{align*}
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{nm}\ [x] &= \mathit{not}\ (\mathit{marked}\ x) \\ \mathit{nm}\ (x\ :\ \mathit{xs}) &= \mathit{not}\ (\mathit{marked}\ x) \land \mathit{nm}\ \mathit{xs}\end{align*}
+
+
+很简单：融合 + 元组化！\par
+
+
+\slidehead{例：最大偶段和问题}
+
+该性质是：列表中所有被标记的元素应当相邻（连通），且被标记元素的个数为偶数。\par
+
+
+\Needspace{4\baselineskip}
+\[p\ \mathit{xs} = \mathit{conn}\ \mathit{xs} \land \mathit{evens}\ \mathit{xs}\]
+
+
+其中 $\mathit{evens}$ 可定义为：
+\begin{align*}
+\mathit{evens}\ [x] &= \mathbf{if}\ \mathit{marked}\ x\ \mathbf{then}\ \mathit{False}\ \mathbf{else}\ \mathit{True} \\
+\mathit{evens}\ (x : \mathit{xs}) &= \mathbf{if}\ \mathit{marked}\ x\ \mathbf{then}\ \mathit{not}\ (\mathit{evens}\ \mathit{xs})\ \mathbf{else}\ \mathit{evens}\ \mathit{xs}
+\end{align*}
+
+
+\slidehead{扩展}
+
+我们可以有一个更强的定理来求解更广的一类最大标记问题 [Sasano et al.: SAIG’01]：\par
+
+
+\Needspace{4\baselineskip}
+\[\mathit{mmp}^{\prime}\ p\ f\ k = \uparrow_{\mathit{sum} \circ f *}/ \circ p\ \triangleleft \circ \mathit{gen}\ k\]
+
+
+其中我们允许：用 k 个标记生成可能的标记方式，以及用 f 表示更灵活的目标函数，p 描述为有限的高阶 foldr1\par
+
+
+\slidehead{例：最优着色问题}
+
+k = 3，其中 1 表示“红”，2 表示“蓝”，3 表示“黄”。\par
+
+
+该性质：每种被标记的颜色都不相邻出现。\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}\mathit{indep}\ \mathit{xs} &= \mathit{indep}^{\prime}\ \mathit{xs}\ 0 \\ \mathit{indep}^{\prime}\ [x]\ \mathit{color} &= \mathit{markKind}\ x \neq \mathit{color} \\ \mathit{indep}^{\prime}\ (x\ :\ \mathit{xs})\ \mathit{color} &= \mathit{markKind}\ x \neq \mathit{color} \\ &\quad \land \mathit{indep}^{\prime}\ \mathit{xs}\ (\mathit{markKind}\ x).\end{align*}
+
+
+f 的定义\par
+
+
+\Needspace{4\baselineskip}
+\begin{align*}&f\ x = \text{case}\ \mathit{markKind}\ x\ \text{of} \\ &1 \to \mathit{weight}\ x \\ &2 \to- (\mathit{weight}\ x) \\ &3 \to 0\end{align*}
+
+
+\end{document}

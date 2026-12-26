@@ -1,0 +1,4930 @@
+
+######## 第16章 原文件 ch16_intro.pdf（64页）########
+
+--- 原页码 [2] 原帧标题: Outline ---
+[原PDF第2页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Outline
+1
+Specification and Implementation
+2
+Problem Solving
+3
+Program Calculation
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [5] 原帧标题: Specification and Implementation ---
+[原PDF第5页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Specification and Implementation
+A specification
+describes what task an algorithm is to perform,
+expresses the programmers’ intent,
+should be as clear as possible.
+An implementation
+describes how task is to perform,
+expresses an algorithm (an execution),
+should be efficiently done within the time and space available.
+The link is that the implementation should be proved to satisfy the
+specification.
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [7] 原帧标题: How to write a specification? ---
+[原PDF第7页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+How to write a specification?
+By predicates: describing intended relationship between input
+and output of an algorithm.
+By functions: describing straightforward functional mapping
+from input to output of an algorithm, which is executable but
+could be terribly inefficient.
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [9] 原帧标题: Specifying Algorithms by Predicates (1/3) ---
+[原PDF第9页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Specifying Algorithms by Predicates (1/3)
+Specification: describing intended relationship between input and
+output of an algorithm.
+Example: increase
+The specification
+increase :: Int →Int
+increase x > square x
+says that the result of increase should be strictly greater than the
+square of its input, where square x = x ∗x.
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [12] 原帧标题: Specifying Algorithms by Predicates (2/3) ---
+[原PDF第12页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Specifying Algorithms by Predicates (2/3)
+In this case, an Implementation is first given and then proved to
+satisfy the specification.
+Example: increase (continue)
+One implementation is
+increase x = square x + 1
+which can be proved by the following simple calculation.
+increase x
+=
+{ definition of increase }
+square x + 1
+>
+{ arithmetic property }
+square x
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [13] 原帧标题: Specifying Algorithms by Predicates (3/3) ---
+[原PDF第13页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Specifying Algorithms by Predicates (3/3)
+Exercise
+Give another implementation of increase and prove that your
+implementation meets its specification.
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [15] 原帧标题: Specifying Algorithms by Functions (1/3) ---
+[原PDF第15页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Specifying Algorithms by Functions (1/3)
+Specification: describing straightforward functional mapping from
+input to output of an algorithm, which is executable but could be
+terribly inefficient.
+Example: quad
+The specification for computing quadruple of a number can be
+described straightforwardly by
+quad x = x ∗x ∗x ∗x
+which is not efficient in the sense that multiplications are used
+three times.
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [17] 原帧标题: Specifying Algorithms by Functions (2/3) ---
+[原PDF第17页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Specifying Algorithms by Functions (2/3)
+With functional specification, we do not need to invent the
+implementation; just to improve specification via calculation.
+Example: quad (continue)
+We derive (develop) an efficient algorithm with only two multiplications
+by the following calcualtion.
+quad x
+=
+{ specification }
+x ∗x ∗x ∗x
+=
+{ since ∗is associative }
+(x ∗x) ∗(x ∗x)
+=
+{ definition of square }
+square x ∗square x
+=
+{ definition of square }
+square (aquare x)
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [18] 原帧标题: Specifying Algorithms by Functions (3/3) ---
+[原PDF第18页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Specifying Algorithms by Functions (3/3)
+Exercise
+Extend the idea in the derivation of efficient quad to develop an
+efficient algorithm for computing exp defined by
+exp(x, n) = xn.
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [22] 原帧标题: Advantages of Functional Specification ---
+[原PDF第22页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Advantages of Functional Specification
+Functional specification is executable.
+Functional specification is powerful to express intended
+mappings directly by functions or through their composition.
+Functional specification is suitable for reasoning, when
+functions used are well-structured with good algebraic
+properties.
+In this course, we consider functional specification.
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [24] 原帧标题: Tsuru-Kame-Zan ---
+[原PDF第24页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Tsuru-Kame-Zan
+The Tsuru-Kame Problem
+Some cranes (tsuru) and tortoises (kame) are mixed in a cage.
+Known is that there are 6 heads and 20 legs. Find out the
+numbers of cranes and tortoises.
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [27] 原帧标题: A Kindergarten Approach ---
+[原PDF第27页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+A Kindergarten Approach
+A simple enumeration
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [33] 原帧标题: Primary School ---
+[原PDF第33页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Primary School
+Reasoning
+if all 6 animals were cranes, there ought to be 6 × 2 = 12 legs.
+However, there are in fact 20 legs, the extra 20 −12 = 8 legs
+must belong to some tortoises.
+Since one tortoise can add 2 legs, we have 8/2 = 4 tortoises.
+So there must be 6 −4 = 2 cranes.
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [37] 原帧标题: Middle School ---
+[原PDF第37页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Middle School
+Algebra (Equation Theory)
+x + y
+=
+6
+2x + 4y
+=
+20
+which gives
+x
+=
+2
+y
+=
+4
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [40] 原帧标题: (无) ---
+[原PDF第40页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+The same problem may have different difficulties depending
+on what weapons we have in hand.
+Many arithmetic problems can be easily solved
+if we use the equation theory.
+What are weapons for solving programming problems? Do we
+have an “equation theory” for constructing correct and
+efficient programs?
+⇓
+Calculational Programming
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [41] 原帧标题: A Programming Problem ---
+[原PDF第41页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+A Programming Problem
+Can you develop a correct linear-time program for solving the
+following problem?
+Maximum Segment Sum Problem
+Given a list of numbers, find the maximum of sums of all
+consecutive sublists.
+[−1, 3, 3, −4, −1, 4, 2, −1]
+=⇒
+7
+[−1, 3, 1, −4, −1, 4, 2, −1]
+=⇒
+6
+[−1, 3, 1, −4, −1, 1, 2, −1]
+=⇒
+4
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [47] 原帧标题: A Simple Solution ---
+[原PDF第47页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+A Simple Solution
+1 Enumerating all segments (segs);
+2 Computing sum for each segment(sums);
+3 Calculating the maximum of all the sums (max).
+Exercise
+How many segments does a list of length n have?
+Exercise
+What is the time complexity of this simple solution?
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [48] 原帧标题: There indeed exists a clever solution! ---
+[原PDF第48页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+There indeed exists a clever solution!
+mss=0; s=0;
+for(i=0;i<n;i++){
+s += x[i];
+if(s<0) s=0;
+if(mss<s) mss= s;
+}
+x[i]
+3
+1
+−4
+−1
+1
+2
+−1
+s
+0
+3
+4
+0
+0
+1
+3
+2
+mss
+0
+3
+4
+4
+4
+4
+4
+4
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [53] 原帧标题: (无) ---
+[原PDF第53页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+There is a big gap between the simple and clever solutions!
+Can we calculate the clever solution from the simple solution?
+What rules and theorems are necessary to do so?
+How to apply the rules and theorems to do so?
+Can we reuse the derivation procedure to solve similar
+problems, say maximum increasing segment sum problme?
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [55] 原帧标题: Transformational Programming ---
+[原PDF第55页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Transformational Programming
+One starts by writing clean and correct programs, and then use
+program transformation techniques to transform them step-by-step
+to more efficient equivalents.
+Specification: Clean and Correct programs
+⇓
+Folding/Unfolding Program Transformation
+⇓
+Efficient Programs
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [57] 原帧标题: Program Calculation ---
+[原PDF第57页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Program Calculation
+Program calculation is a kind of program transformation based on
+Constructive Algorithmics, a framework for developing
+laws/rules/theories for manipulating programs.
+Specification: Clean and Correct programs
+⇓
+Folding-free Program Transformation
+⇓
+Efficient Programs
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [59] 原帧标题: Work on Program Calculation ---
+[原PDF第59页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Work on Program Calculation
+Algorithm Derivation
+Fold/Unfold-based Transformational Programming
+(Darlington&Burstall:77)
+Bird-Meertens Formalism (BMF) (Bird:87)
+Algebra of Programming (Bird&de Moor:96)
+Our Work on Program Transformation in Calculation Form
+Fusion (ICFP’96)
+Tupling (ICFP’97)
+Accumulation (NGC’99)
+Inversion/Bidirectionalization (MPC’04, PEPM’07, ICFP’07, MPC’10, ICFP’10)
+Dynamic Programming (ICFP’00, ICFP’03, ICFP’08)
+Parallelization (POPL’98, ESOP’02, PLDI’07, POPL’09, ESOP’12)
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [61] 原帧标题: What I will talk in this course? ---
+[原PDF第61页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+What I will talk in this course?
+Algorithm Derivation
+Fold/Unfold-based Transformational Programming
+(Darlington&Burstall:77)
+Bird-Meertens Formalism (BMF) (Bird:87)
+Algebra of Programming (Bird&de Moor:96)
+Our Work on Program Transformation in Calculation Form
+Fusion (ICFP’96)
+Tupling (ICFP’97)
+Accumulation (NGC’99)
+Inversion/Bidirectionalization (MPC’04, PEPM’07, ICFP’07, MPC’10, ICFP’10)
+Dynamic Programming (ICFP’00, ICFP’03, ICFP’08)
+Parallelization (POPL’98, ESOP’02, PLDI’07, POPL’09, ESOP’12)
+⇑
+Functional Programming
+(basic concepts of algorithmic languages, program specification and reasoning)
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [62] 原帧标题: Plan ---
+[原PDF第62页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Plan
+1 Tool for Calculation: Agda (about 3 lectures)
+Learn functional programming in Agda
+Learn program reasoning in Agda
+2 Program Calculus: BMF (about 4 lectures)
+Learn basic programming theory for calculating programs from
+problem specifications
+Learn basic techniques for calculating programs
+3 Applications of Calculational Programming (about 1 lectures)
+Learn how to solve a wide class of optimization problems
+Learn how to automatic parallelize sequential programs
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [63] 原帧标题: References ---
+[原PDF第63页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+References
+Aaron Stump, Verified Functional Programming in Agda.
+ACM Book, 2016.
+Ulf Norell, Dependently Typed Programming in Agda.
+Advanced Functional Programming 2008: 230-266.
+Richard Bird, Lecture Notes on Constructive Functional
+Programming, Technical Monograph PRG-69, Oxford
+University, 1988.
+Richard Bird and Oege de Moor, The Algebra of
+Programming, Prentice-Hall, 1996.
+Roland Backhouse, Program Construction: Calculating
+Implementation from Specification, Wiley, 2003.
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+--- 原页码 [64] 原帧标题: Homework ---
+[原PDF第64页文字]
+Specification and Implementation
+Problem Solving
+Program Calculation
+Homework
+16-1 Write a Haskell program to solve the maximum segment sum
+problem, following the three steps in the slides.
+16-2 Write a Haskell program to solve the maximum segment sum
+problem, using the smart algorithm in the slides.
+Zhenjiang Hu, Wei Zhang
+Chapter 16: Introduction to Calculational Programming
+
+
+######## 第17章 原文件 ch17_agda_basics.pdf（19页）########
+
+--- 原页码 [2] 原帧标题: What is Agda？ ---
+[原PDF第2页文字]
+What is Agda？
+• A dependently typed programming language
+– Implemented in Haskell
+• A proof assistant: propositions-as-types
+– Types: propositions
+– Terms (functional programs): proofs
+2
+
+
+--- 原页码 [3] 原帧标题: Installation ---
+[原PDF第3页文字]
+Installation
+• There are several ways to install Agda:
+– Using a released source package from Hackage
+– Using a binary package prepared for your platform
+– Using the development version from the 
+Git repository
+• More information is available at
+https://agda.readthedocs.io/en/latest/getting-
+started/installation.html
+3
+
+
+--- 原页码 [4] 原帧标题: Textbook ---
+[原PDF第4页文字]
+Textbook
+4
+https://dl.acm.org/doi/book/10.1145/2841316
+Agda source: http://svn.divms.uiowa.edu/repos/clc/projects/agda/ial-releases/1.2
+
+
+--- 原页码 [5] 原帧标题: Reference ---
+[原PDF第5页文字]
+Reference
+5
+https://plfa.github.io/
+
+
+--- 原页码 [6] 原帧标题: (无) ---
+[原PDF第6页文字]
+17.1 Functional Programming with the 
+Booleans
+6
+
+
+--- 原页码 [7] 原帧标题: Declaring the Datatype of Booleans ---
+[原PDF第7页文字]
+Declaring the Datatype of Booleans
+7
+module bool where
+-------------------------------
+-- datatypes
+-------------------------------
+data 𝔹: Set where
+tt : 𝔹
+ff : 𝔹
+Load:  
+C-c C-l
+Type Check:
+C-c C-d
+Compute:
+C-c C-n
+bool.agda
+基本命令
+
+
+--- 原页码 [8] 原帧标题: Defining Boolean Operations ---
+[原PDF第8页文字]
+Defining Boolean Operations
+8
+-- not
+~_ : 𝔹→ 𝔹
+~ tt = ff
+~ ff = tt
+-- and
+_&&_ : 𝔹→ 𝔹→ 𝔹
+tt && b = b
+ff && b = ff
+-- or
+_||_ : 𝔹→ 𝔹→ 𝔹
+tt || b = tt
+ff || b = b
+注：类型不可省略。
+
+
+--- 原页码 [9] 原帧标题: Defining Boolean Operations ---
+[原PDF第9页文字]
+Defining Boolean Operations
+9
+if_then_else_ : ∀ {ℓ} {A : Set ℓ} 
+→ 𝔹→ A → A → A
+if tt then y else z = y
+if ff then y else z = z
+_xor_ : 𝔹→ 𝔹→ 𝔹
+tt xor ff = tt
+ff xor tt = tt
+tt xor tt = ff
+ff xor ff = ff
+_nor_ : 𝔹→ 𝔹→ 𝔹
+x nor y = ~ (x || y)
+
+
+--- 原页码 [10] 原帧标题: (无) ---
+[原PDF第10页文字]
+17.2 Constructive Proof
+10
+
+
+--- 原页码 [11] 原帧标题: Curry-Howard Isomorphism ---
+[原PDF第11页文字]
+Curry-Howard Isomorphism
+• Formulas (Properties) as Types
+• Proof as Programs 
+11
+~ ~ tt ≡tt
+~~tt : ~ ~ tt ≡tt
+~~tt = refl
+~~ff : ~ ~ ff ≡ff
+~~ff = refl
+definitionally equal.
+data _≡_ {ℓ} {A : Set ℓ} (x : A) : A → Set ℓwhere
+refl : x ≡x
+
+
+--- 原页码 [12] 原帧标题: Proving Theorems using Pattern Matching ---
+[原PDF第12页文字]
+Proving Theorems using Pattern Matching
+12
+~~-elim : ∀ (b : 𝔹) → ~ ~ b ≡b
+~~-elim tt = ~~tt
+~~-elim ff = ~~ff
+&&-idem : ∀ (b : 𝔹) → b && b ≡ b
+&&-idem tt = refl
+&&-idem ff = refl
+
+
+--- 原页码 [13] 原帧标题: Implicit Arguments ---
+[原PDF第13页文字]
+Implicit Arguments
+13
+&&-idem : ∀ {b} → b && b ≡ b
+&&-idem{tt} = refl
+&&-idem{ff} = refl
+&&-idem : ∀ (b : 𝔹) → b && b ≡ b
+&&-idem tt = refl
+&&-idem ff = refl
+&&-idem : ∀ (b) → b && b ≡ b
+&&-idem tt = refl
+&&-idem ff = refl
+自动推导𝔹
+implicit argument b
+
+
+--- 原页码 [14] 原帧标题: Implicit Arguments ---
+[原PDF第14页文字]
+Implicit Arguments
+14
+&&-idem-tt : tt && tt ≡ tt
+&&-idem-tt = &&-idem
+=
+&&-idem-tt : tt && tt ≡ tt
+&&-idem-tt = &&-idem{tt} 
+
+
+--- 原页码 [15] 原帧标题: Theorems with Hypotheses ---
+[原PDF第15页文字]
+Theorems with Hypotheses
+15
+||≡ff₂ : ∀ {b1 b2} → b1 || b2 ≡ ff → b2 ≡ ff
+||≡ff₂ {tt} ()
+||≡ff₂ {ff}{tt} ()
+||≡ff₂ {ff}{ff} p = refl
+absurd pattern ():  the case being considered is impossible.
+||≡ff₁ : ∀ {b1 b2} → b1 || b2 ≡ ff → ff ≡ b1
+In-Class Exercise: Prove the following. 
+
+
+--- 原页码 [16] 原帧标题: Matching on Equality Proofs ---
+[原PDF第16页文字]
+Matching on Equality Proofs
+16
+||-cong₁ : ∀ {b1 b1' b2} → 
+b1 ≡ b1' → b1 || b2 ≡ b1' || b2
+||-cong₁ refl = refl
+引入等式
+定义性相等
+=
+||-cong₁ : ∀ {b1 b1' b2} → 
+b1 ≡ b1' → b1 || b2 ≡ b1' || b2
+||-cong₁{b1}{.b1’}{b2} refl = refl
+dot pattern
+
+
+--- 原页码 [17] 原帧标题: The rewrite Directive ---
+[原PDF第17页文字]
+The rewrite Directive
+17
+||-cong₂ : ∀ {b1 b2 b2’} → 
+b2 ≡ b2' → b1 || b2 ≡ b1 || b2'
+||-cong₂ p rewrite p = refl
+rewrite p: allow a more complicated equation proved by p
+
+
+--- 原页码 [18] 原帧标题: Other Examples ---
+[原PDF第18页文字]
+Other Examples
+18
+ite-same : ∀{ℓ}{A : Set ℓ} → 
+∀(b : 𝔹) (x : A) → 
+(if b then x else x) ≡ x
+ite-same tt x = refl
+ite-same ff x = refl
+Polymorphic theorem
+𝔹-contra : ff ≡ tt → ∀{ℓ} {P : Set ℓ} → P
+𝔹-contra ()
+
+
+--- 原页码 [19] 原帧标题: Homework ---
+[原PDF第19页文字]
+Homework
+17.1. Define a datatype day, which is similar to the B 
+datatype but has one constructor for each day of the 
+week.
+17.2. Using the day datatype from the previous 
+problem, define a function nextday of type day →day, 
+which given a day of the week will return the next day 
+of the week.
+17.3. Give a proof of the following formula:
+19
+ite-arg : ∀{ℓℓ'}{A : Set ℓ}{B : Set ℓ'} → 
+(f : A → B)(b : 𝔹)(x y : A) → 
+(f (if b then x else y)) ≡(if b then f x else f y)
+
+
+######## 第18章 原文件 ch18_agda_nat.pdf（23页）########
+
+--- 原页码 [2] 原帧标题: Peano Natural Number ---
+[原PDF第2页文字]
+Peano Natural Number
+2
+data ℕ: Set where
+zero : ℕ
+suc : ℕ→ ℕ
+0 = zero 
+1= suc zero 
+2 = suc (suc zero) 
+3= suc (suc (suc zero)) 
+...
+
+
+--- 原页码 [3] 原帧标题: Some Operations on Natural Numbers ---
+[原PDF第3页文字]
+Some Operations on Natural Numbers
+3
+_+_ : ℕ→ ℕ→ ℕ
+zero + n = n
+suc m + n = suc (m + n)
+_*_ : ℕ→ ℕ→ ℕ
+zero * n = zero
+suc m * n = n + (m * n)
+pred : ℕ→ ℕ
+pred 0 = 0
+pred (suc n) = n
+
+
+--- 原页码 [4] 原帧标题: Two Simple Theorems about Addition ---
+[原PDF第4页文字]
+Two Simple Theorems about Addition
+4
+0+ : ∀ (x : ℕ) → 0 + x ≡ x
+0+ x = refl
++0 : ∀ (x : ℕ) → x + 0 ≡ x
++0 zero = refl
++0 (suc x) rewrite +0 x = refl
+
+
+--- 原页码 [5] 原帧标题: Associativity and Working with Holes ---
+[原PDF第5页文字]
+Associativity and Working with Holes
+5
++assoc : ∀ (x y z : ℕ) → x + (y + z) ≡(x + y) + z
++assoc zero y z = refl
++assoc (suc x) y z rewrite +assoc x y z = refl
+加法的结合律
+如何通过“hole”来交互式地开发以上的证明？
++assoc zero y z = ？
+步骤1: 通过？引⼊hole
+Ctrl+cCtrl+l
++assoc zero y z = {! 0!}
+
+
+--- 原页码 [6] 原帧标题: Associativity and Working with Holes ---
+[原PDF第6页文字]
+Associativity and Working with Holes
+6
++assoc : ∀ (x y z : ℕ) → x + (y + z) ≡(x + y) + z
++assoc zero y z = refl
++assoc (suc x) y z rewrite +assoc x y z = refl
+加法的结合律
+如何通过“hole”来交互式地开发以上的证明？
+步骤2: Ctrl+cCtrl+, 观察正规化后的goal和context
++assoc zero y z = {! 0!}
+Goal:y+z ≡y+z
+--------------------------------------------
+z: N 
+y: N
+
+
+--- 原页码 [7] 原帧标题: Associativity and Working with Holes ---
+[原PDF第7页文字]
+Associativity and Working with Holes
+7
++assoc : ∀ (x y z : ℕ) → x + (y + z) ≡(x + y) + z
++assoc zero y z = refl
++assoc (suc x) y z rewrite +assoc x y z = refl
+加法的结合律
+如何通过“hole”来交互式地开发以上的证明？
+步骤3: 输⼊解决⽅法，Ctrl+cCtrl+r进⾏检查（有时可自动推导出解决⽅法）
++assoc zero y z = {! 0!}
++assoc zero y z = refl
+Exercise: Prove the second case for +assoc.
+
+
+--- 原页码 [8] 原帧标题: Commutativity of Addition and Helper Lemmas ---
+[原PDF第8页文字]
+Commutativity of Addition and Helper Lemmas
+8
++comm : ∀(x y : N) →x + y ≡y + x 
++comm zero y = ? 
++comm (suc x) y = ?
+Load file (Ctrl+cCtrl+l)
++comm : ∀(x y : N) →x + y ≡y + x 
++comm zero y = { }0 
++comm (suc x) y = { }1
+---------------------------------------------------------
+?0 : zero + y ≡y + zero
+?1 : suc x + y ≡y + suc x
+
+
+--- 原页码 [9] 原帧标题: Commutativity of Addition and Helper Lemmas ---
+[原PDF第9页文字]
+Commutativity of Addition and Helper Lemmas
+9
++comm : ∀(x y : N) →x + y ≡y + x 
++comm zero y = { }0
+观察hole (Ctrl+cCtrl+,)
+Goal: y ≡y+0
+--------------------------------------------------
+y: N
+因此，
++comm : ∀(x y : N) →x + y ≡y + x 
++comm zero y rewrite +0 y = refl
+
+
+--- 原页码 [10] 原帧标题: Commutativity of Addition and Helper Lemmas ---
+[原PDF第10页文字]
+Commutativity of Addition and Helper Lemmas
+10
++comm : ∀(x y : N) →x + y ≡y + x 
++comm zero y rewrite +0 y = refl
++comm (suc x) y = { }0
+观察hole (Ctrl+cCtrl+,)
+Goal: suc (x + y) ≡y + suc x 
+---------------------------------------------------------
+y : N 
+x : N
+我们可以利用归纳假设x + y ≡y + x 来重写上面的goal
+
+
+--- 原页码 [11] 原帧标题: Commutativity of Addition and Helper Lemmas ---
+[原PDF第11页文字]
+Commutativity of Addition and Helper Lemmas
+11
++comm : ∀(x y : N) →x + y ≡y + x 
++comm zero y rewrite +0 y = refl
++comm (suc x) y rewrite +comm x y = { }0
+观察hole (Ctrl+cCtrl+,)
+Goal: suc (y + x) ≡y + suc x 
+---------------------------------------------------------
+y : N 
+x : N
+证明辅助引理：suc (y + x) ≡y + suc x ？
++suc : ∀(x y : N) →x + (suc y) ≡suc (x + y) 
++suc zero y = refl 
++suc (suc x) y rewrite +suc x y = refl
+
+
+--- 原页码 [12] 原帧标题: Commutativity of Addition and Helper Lemmas ---
+[原PDF第12页文字]
+Commutativity of Addition and Helper Lemmas
+12
++comm : ∀(x y : N) →x + y ≡y + x 
++comm zero y rewrite +0 y = refl
++comm (suc x) y rewrite +comm x y = { }0
+使用辅助引理
++comm : ∀(x y : N) →x + y ≡y + x 
++comm zero y rewrite +0 y = refl
++comm (suc x) y rewrite +suc y x | +comm x y = refl
+
+
+--- 原页码 [13] 原帧标题: Distributivity of Multiplication and Choosing the Induction Variable ---
+[原PDF第13页文字]
+Distributivity of Multiplication and 
+Choosing the Induction Variable
+13
+*distribr : ∀(x y z : N) →(x + y) * z ≡x * z + y * z 
+*distribr x y z = {  }0
+*distribr : ∀(x y z : N) →(x + y) * z ≡x * z + y * z 
+*distribr zero y z = {  }0 
+*distribr (suc x) y z = {  }1
+选择递归变量Ctrl+cCtrl+l
+
+
+--- 原页码 [14] 原帧标题: Distributivity of Multiplication and Choosing the Induction Variable ---
+[原PDF第14页文字]
+Distributivity of Multiplication and 
+Choosing the Induction Variable
+14
+*distribr : ∀(x y z : N) →(x + y) * z ≡x * z + y * z 
+*distribr zero y z = {  }0
+*distribr (suc x) y z = {  }1
+选择递归变量Ctrl+cCtrl+,
+y * z ≡y * z
+*distribr : ∀(x y z : N) →(x + y) * z ≡x * z + y * z 
+*distribr zero y z = refl
+*distribr (suc x) y z = {  }1
+Ctrl+cCtrl+r
+
+
+--- 原页码 [15] 原帧标题: Distributivity of Multiplication and Choosing the Induction Variable ---
+[原PDF第15页文字]
+Distributivity of Multiplication and 
+Choosing the Induction Variable
+15
+观察goal和context Ctrl+cCtrl+,
+z + (x + y) * z ≡z + x * z + y * z
+*distribr : ∀(x y z : N) →(x + y) * z ≡x * z + y * z 
+*distribr zero y z = refl
+*distribr (suc x) y z = {  }0
+即：z + ((x + y) * z) ≡(z + x * z) + y * z
+*distribr : ∀(x y z : N) →(x + y) * z ≡x * z + y * z 
+*distribr zero y z = refl
+*distribr (suc x) y z rewrite *distribr x y z = +assoc z (x * z)  (y * z)
+
+
+--- 原页码 [16] 原帧标题: Arithmetic Comparison ---
+[原PDF第16页文字]
+Arithmetic Comparison
+16
+_<_ : ℕ→ ℕ→ 𝔹
+0 < 0 = ff
+0 < (suc y) = tt
+(suc x) < (suc y) = x < y
+(suc x) < 0 = ff
+_=ℕ_ : ℕ→ ℕ→ 𝔹
+0 =ℕ0 = tt
+suc x =ℕsuc y = x =ℕy
+_ =ℕ_ = ff
+_≤_ : ℕ→ ℕ→ 𝔹
+x ≤y = (x < y) || x =ℕy
+_>_ : ℕ→ ℕ→ 𝔹
+a > b = b < a
+_≥_ : ℕ→ ℕ→ 𝔹
+a ≥b = b ≤a
+
+
+--- 原页码 [17] 原帧标题: Arithmetic Comparison ---
+[原PDF第17页文字]
+Arithmetic Comparison
+17
+<-trans : ∀ {x y z : ℕ} → x < y ≡tt → y < z ≡tt → x < z ≡tt
+<-trans {x} {0} p1 p2 rewrite <-0 x = 𝔹-contra p1
+<-trans {0} {suc y} {0} p1 () 
+<-trans {0} {suc y} {suc z} p1 p2 = refl
+<-trans {suc x} {suc y} {0} p1 () 
+<-trans {suc x} {suc y} {suc z} p1 p2 = <-trans {x} {y} {z} p1 p2
+传递性
+𝔹-contra : ff ≡tt → ∀{ℓ} {P : Set ℓ} → P
+<-0 : ∀ (x : ℕ) → x < 0 ≡ff
+<-0 0 = refl
+<-0 (suc y) = refl
+自然数不可能小于0
+
+
+--- 原页码 [18] 原帧标题: Dotted Variables ---
+[原PDF第18页文字]
+Dotted Variables
+18
+<-trans : ∀{x y z : N} →
+x < y ≡tt →y < z ≡tt →x < z ≡tt
+<-trans p q = {  }0
+Goal: .x < .z ≡tt
+-------------------------------------------------
+p : .x < .y ≡tt
+q : .y < .z ≡tt
+.z : N
+.y : N 
+.x : N
+观察goal和context Ctrl+cCtrl+,
+
+
+--- 原页码 [19] 原帧标题: Dotted Variables ---
+[原PDF第19页文字]
+Dotted Variables
+19
+<-trans : ∀{x y z : N} →
+x < y ≡tt →y < z ≡tt →x < z ≡tt
+<-trans{x}{y}{z} p q = {  }0 
+Goal: x < z ≡tt
+-------------------------------------------------
+p : x < y ≡tt
+q : y < z ≡tt
+z : N
+y : N 
+x : N
+观察goal和context Ctrl+cCtrl+,
+
+
+--- 原页码 [20] 原帧标题: An Equality Test ---
+[原PDF第20页文字]
+An Equality Test
+20
+A function f of type A →A →B is defined to be an equality test 
+when f x y returns tt if and only if x ≡y is provable. 
+_=ℕ_ : ℕ→ ℕ→ 𝔹
+0 =ℕ0 = tt
+suc x =ℕsuc y = x =ℕy
+_ =ℕ_ = ff
+如何证明_=ℕ_ 是⼀个相等测试。
+
+
+--- 原页码 [21] 原帧标题: An Equality Test ---
+[原PDF第21页文字]
+An Equality Test
+21
+A function f of type A →A →B is defined to be an equality test 
+when f x y returns tt if and only if x ≡y is provable. 
+=ℕ-to-≡ : ∀ {x y : ℕ} → x =ℕy ≡ tt → x ≡ y
+=ℕ-to-≡ {0} {0} u = refl
+=ℕ-to-≡ {suc x} {0} ()
+=ℕ-to-≡ {0} {suc y} ()
+=ℕ-to-≡ {suc x} {suc y} u rewrite =ℕ-to-≡ {x} {y} u = refl
+=ℕ-from-≡ : ∀ {x y : ℕ} → x ≡ y → x =ℕy ≡ tt
+=ℕ-from-≡ {x} refl = =ℕ-refl x
+=ℕ-refl : ∀ (x : ℕ) → (x =ℕx) ≡ tt
+=ℕ-refl 0 = refl
+=ℕ-refl (suc x) = =ℕ-refl x
+
+
+--- 原页码 [22] 原帧标题: Mutually Recursive Definitions ---
+[原PDF第22页文字]
+Mutually Recursive Definitions
+22
+is-even : ℕ→ 𝔹
+is-odd : ℕ→ 𝔹
+is-even zero = tt
+is-even (suc x) = is-odd x
+is-odd zero = ff
+is-odd (suc x) = is-even x
+相互递归的函数定义
+相互递归的证明
+even~odd : ∀ (x : ℕ) → is-even x ≡ ~ is-odd x
+odd~even : ∀ (x : ℕ) → is-odd x ≡ ~ is-even x
+even~odd zero = refl
+even~odd (suc x) = odd~even x
+odd~even zero = refl
+odd~even (suc x) = even~odd x
+
+
+--- 原页码 [23] 原帧标题: Homework ---
+[原PDF第23页文字]
+Homework
+18.1. 证明_*_ 满⾜交换性和结合律。
+∀{x y : N} →x * y ≡y * x
+∀{x y z : N} →x * (y * z) ≡(x * y) * z
+18.2. 证明下面的性质。
+23
+∀ (n : ℕ) → n < n ≡ ff
+∀ {x y : ℕ} → x < y ≡ tt → y < x ≡ ff
+∀ (n m : ℕ) → n < m ≡ tt || n =ℕm || m < n ≡ tt
+
+
+######## 第19章 原文件 ch19_agda_list.pdf（8页）########
+
+--- 原页码 [2] 原帧标题: The List Datatype and Type Parameters ---
+[原PDF第2页文字]
+The List Datatype and Type Parameters
+2
+data 𝕃{ℓ} (A : Set ℓ) : Set ℓwhere
+[] : 𝕃A
+_::_ : (x : A) (xs : 𝕃A) → 𝕃A
+[]
+1 :: 2 :: 3 :: [] 
+tt :: tt :: ff :: ff :: []
+
+
+--- 原页码 [3] 原帧标题: Basic Operations on Lists ---
+[原PDF第3页文字]
+Basic Operations on Lists
+3
+[_] : ∀ {ℓ} {A : Set ℓ} → A → 𝕃A
+[ x ] = x :: []
+is-empty : ∀{ℓ}{A : Set ℓ} → 𝕃A → 𝔹
+is-empty [] = tt
+is-empty (_ :: _) = ff
+head : ∀{ℓ}{A : Set ℓ} → (l : 𝕃A) → is-empty l ≡ff → A
+head [] ()
+head (x :: xs) _ = x
+head2 : ∀{ℓ}{A : Set ℓ} → (l : 𝕃A) → maybe A
+head2 [] = nothing
+head2 (a :: _) = just a
+
+
+--- 原页码 [4] 原帧标题: Basic Operations on Lists ---
+[原PDF第4页文字]
+Basic Operations on Lists
+4
+length : ∀{ℓ}{A : Set ℓ} → 𝕃A → ℕ
+length [] = 0
+length (x :: xs) = suc (length xs)
+_++_ : ∀ {ℓ} {A : Set ℓ} → 𝕃A → 𝕃A → 𝕃A
+[] ++ ys = ys
+(x :: xs) ++ ys = x :: (xs ++ ys)
+map : ∀ {ℓℓ'} {A : Set ℓ} {B : Set ℓ'} → (A → B) → 𝕃A → 𝕃B
+map f [] = []
+map f (x :: xs) = f x :: map f xs
+filter : ∀{ℓ}{A : Set ℓ} → (A → 𝔹) → 𝕃A → 𝕃A
+filter p [] = []
+filter p (x :: xs) = let r = filter p xs in
+if p x then x :: r else r
+foldr : ∀{ℓℓ'}{A : Set ℓ}{B : Set ℓ'} → (A → B → B) → B → 𝕃A → B
+foldr f b [] = b
+foldr f b (a :: as) = f a (foldr f b as)
+
+
+--- 原页码 [5] 原帧标题: Reasoning about List Operations ---
+[原PDF第5页文字]
+Reasoning about List Operations
+5
+length-++ : ∀{ℓ}{A : Set ℓ}(l1 l2 : 𝕃A) → 
+length (l1 ++ l2) ≡(length l1) + (length l2)
+length-++ [] l2 = refl
+length-++ (h :: t) l2 rewrite length-++ t l2 = refl
+map-append : ∀ {ℓℓ'} {A : Set ℓ} {B : Set ℓ'} → 
+(f : A → B) (l1 l2 : 𝕃A) → 
+map f (l1 ++ l2) ≡(map f l1) ++ (map f l2)
+map-append f [] l2 = refl
+map-append f (x :: xs) l2 rewrite map-append f xs l2 = refl
+
+
+--- 原页码 [6] 原帧标题: Length of Filtered Lists, and the with Construct ---
+[原PDF第6页文字]
+Length of Filtered Lists, and the with Construct
+6
+length-filter : ∀{ℓ}{A : Set ℓ}(p : A → 𝔹)(l : 𝕃A) → 
+length (filter p l) ≤ length l ≡ tt
+length-filter p [] = refl
+length-filter p (x :: l) with p x
+…| tt = length-filter p l
+…| ff = ≤-trans{length (filter p l)} 
+(length-filter p l) 
+(≤-suc (length l))
+postulate
+≤-trans : ∀ {x y z : ℕ} → 
+x ≤y ≡tt → y ≤z ≡tt → x ≤z ≡tt
+≤-suc : (x : ℕ) → x ≤suc x ≡tt
+
+
+--- 原页码 [7] 原帧标题: Filter Is Idempotent ---
+[原PDF第7页文字]
+Filter Is Idempotent
+7
+filter-idem : ∀{ℓ}{A : Set ℓ}(p : A → 𝔹)(l : 𝕃A) →
+(filter p (filter p l)) ≡(filter p l)
+filter-idem p [] = refl
+filter-idem p (x :: l) with keep (p x)
+filter-idem p (x :: l) | tt , p’
+rewrite p' | p' | filter-idem p l = refl
+filter-idem p (x :: l) | ff , p’
+rewrite p' = filter-idem p l
+keep : ∀{ℓ}{A : Set ℓ} →(x : A) →Σ A (λ y →x ≡y)
+keep x = ( x , refl )
+
+
+--- 原页码 [8] 原帧标题: Homework ---
+[原PDF第8页文字]
+Homework
+19.1. Define a polymorphic function takeWhile, which 
+takes in a predicate on type A (i.e., a function of type A →
+B), and a list of As, and returns the longest prefix of the list 
+that satisfies the predicate.
+19.2. Define a function repeat function that takes a number 
+n and an element a, and constructs a list of length n where 
+all elements are just a.
+19.3. Prove that if value a satisfies predicate p, then 
+takeWhile p (repeat n a) is equal to repeat n a, where 
+takeWhile is the function you defined in the previous 
+problem.
+8
+
+
+######## 第20章 原文件 ch20_internal.pdf（18页）########
+
+--- 原页码 [2] 原帧标题: External and Internal Proofs ---
+[原PDF第2页文字]
+External and Internal Proofs
+• External verification: proofs are external to 
+programs. 
+– Algebraic properties are usually proved externally
+• Internal verification: write functions with more 
+semantically expressive types.
+– Can be applied for essential invariants of datatypes
+– Easier to apply for complex programs
+– Harder to read
+2
+
+
+--- 原页码 [3] 原帧标题: The Vector Datatype ---
+[原PDF第3页文字]
+The Vector Datatype
+3
+data 𝕍{ℓ} (A : Set ℓ) : ℕ→ Set ℓwhere
+[] : 𝕍A 0
+_::_ : {n : ℕ} → A → 𝕍A n → 𝕍A (suc n)
+test-vector : 𝕍𝔹4
+test-vector = ff :: tt :: ff :: ff :: []
+test-vector2 : 𝕃(𝕍𝔹2)
+test-vector2 = (ff :: tt :: []) :: 
+(tt :: ff :: []) :: 
+(tt :: ff :: []) :: []
+test-vector3 : 𝕍(𝕍𝔹3) 2
+test-vector3 = (tt :: tt :: tt :: []) ::
+(ff :: ff :: ff :: []) :: []
+
+
+--- 原页码 [4] 原帧标题: Functions over Vectors ---
+[原PDF第4页文字]
+Functions over Vectors
+4
+_++𝕍_ : ∀ {ℓ} {A : Set ℓ}{n m : ℕ} → 
+𝕍A n → 𝕍A m → 𝕍A (n + m)
+[] ++𝕍ys = ys
+(x :: xs) ++𝕍ys = x :: xs ++𝕍ys
+head𝕍: ∀ {ℓ} {A : Set ℓ}{n : ℕ} → 𝕍A (suc n) → A
+head𝕍(x :: _) = x
+tail𝕍: ∀ {ℓ} {A : Set ℓ}{n : ℕ} → 𝕍A n → 𝕍A (pred n)
+tail𝕍[] = []
+tail𝕍(_ :: xs) = xs
+map𝕍: ∀ {ℓℓ'} {A : Set ℓ} {B : Set ℓ'}{n : ℕ} → 
+(A → B) → 𝕍A n → 𝕍B n
+map𝕍f [] = []
+map𝕍f (x :: xs) = f x :: map𝕍f xs
+
+
+--- 原页码 [5] 原帧标题: Functions over Vectors ---
+[原PDF第5页文字]
+Functions over Vectors
+5
+concat𝕍: ∀{ℓ}{A : Set ℓ}{n m : ℕ} → 
+𝕍(𝕍A n) m → 𝕍A (m * n)
+concat𝕍[] = []
+concat𝕍(x :: xs) = x ++𝕍(concat𝕍xs)
+nth𝕍: ∀ {ℓ} {A : Set ℓ}{m : ℕ} → 
+(n : ℕ) → n < m ≡tt → 𝕍A m → A
+nth𝕍0 _ (x :: _) = x
+nth𝕍(suc n) p (_ :: xs) = nth𝕍n p xs
+nth𝕍(suc n) () []
+nth𝕍0 () []
+repeat𝕍: ∀ {ℓ} {A : Set ℓ} → (a : A)(n : ℕ) → 𝕍A n
+repeat𝕍a 0 = []
+repeat𝕍a (suc n) = a :: (repeat𝕍a n)
+
+
+--- 原页码 [6] 原帧标题: Binary Search Trees ---
+[原PDF第6页文字]
+Binary Search Trees
+6
+
+
+--- 原页码 [7] 原帧标题: Relations ---
+[原PDF第7页文字]
+Relations
+7
+module relations {ℓℓ' : level}{A : Set ℓ} 
+(_≥A_ : A → A → Set ℓ') where
+reflexive : Set (ℓ⊔ℓ')
+reflexive = ∀ {a : A} → a ≥A a
+transitive : Set (ℓ⊔ℓ')
+transitive = ∀ {a b c : A} → a ≥A b → b ≥A c → a ≥A c
+
+
+--- 原页码 [8] 原帧标题: Boolean Relations ---
+[原PDF第8页文字]
+Boolean Relations
+8
+module bool-relations {ℓ: level}{A : Set ℓ} (_≤A_ : A → A → 𝔹) where
+open import relations (λ a a' → a' ≤A a ≡tt) public using
+(reflexive ; transitive)
+total : Set ℓ
+total = ∀ {a b : A} → a ≤A b ≡ff → b ≤A a ≡tt
+total-reflexive : total → reflexive
+total-reflexive tot {a} with keep (a ≤A a)
+total-reflexive tot {a} | tt , p = p
+total-reflexive tot {a} | ff , p = tot p
+_iso𝔹_ : A → A → 𝔹
+d iso𝔹d' = d ≤A d' && d' ≤A d
+iso𝔹-intro : ∀{x y : A} → x ≤A y ≡tt → y ≤A x ≡tt → x iso𝔹y ≡tt
+iso𝔹-intro p1 p2 rewrite p1 | p2 = refl
+
+
+--- 原页码 [9] 原帧标题: Binary Search Trees ---
+[原PDF第9页文字]
+Binary Search Trees
+9
+open import bool-relations using (transitive ; total)
+module bst (A : Set) 
+(_≤A_ : A → A → 𝔹)
+(≤A-trans : transitive _≤A_)
+(≤A-total : total _≤A_) where
+data bst : A → A → Set where
+bst-leaf : ∀ {l u : A} → l ≤A u ≡tt → bst l u
+bst-node : ∀ {l l' u' u : A}(d : A) → 
+bst l' d → bst d u' → 
+l ≤A l' ≡tt → u' ≤A u ≡tt → 
+bst l u
+
+
+--- 原页码 [10] 原帧标题: Searching for an Element in a Binary Search Tree ---
+[原PDF第10页文字]
+Searching for an Element in a Binary Search Tree
+10
+bst-search : ∀{l u : A}(d : A) → 
+bst l u → maybe (Σ A (λ d' → d iso𝔹d' ≡tt))
+bst-search d (bst-leaf _) = nothing
+bst-search d (bst-node d' L R _ _) with keep (d ≤A d')
+bst-search d (bst-node d' L R _ _) | tt , p1 with keep (d' ≤A d) 
+bst-search d (bst-node d' L R _ _) 
+| tt , p1 | tt , p2 = just (d' , iso𝔹-intro p1 p2)
+bst-search d (bst-node d' L R _ _) 
+| tt , p1 | ff , p2 = bst-search d L
+bst-search d (bst-node d' L R _ _) 
+| ff , p1 = bst-search d R
+
+
+--- 原页码 [11] 原帧标题: Sigma Types ---
+[原PDF第11页文字]
+Sigma Types
+11
+A Σ-type is a generalization of the usual Cartesian product 
+type A × B, and is often referred to as a dependent sum
+type.
+data Σ {ℓℓ'} (A : Set ℓ) (B : A → Set ℓ') : Set (ℓ⊔ℓ') where
+_,_ : (a : A) → (b : B a) → Σ A B
+_×_ : ∀ {ℓℓ'} (A : Set ℓ) (B : Set ℓ') → Set (ℓ⊔ℓ')
+A × B = Σ A (λ x → B)
+
+
+--- 原页码 [12] 原帧标题: Sigma Types: Nonzero Nat ---
+[原PDF第12页文字]
+Sigma Types: Nonzero Nat
+12
+ℕ⁺ : Set
+ℕ⁺ = Σ ℕ(λ n → iszero n ≡ ff)
+suc⁺ : ℕ⁺ → ℕ⁺ 
+suc⁺ (x , p) = (suc x , refl)
+_+⁺_ : ℕ⁺ → ℕ⁺ → ℕ⁺
+(x , p) +⁺ (y , q) = x + y , iszerosum2 x y p
+_*⁺_ : ℕ⁺ → ℕ⁺ → ℕ⁺
+(x , p) *⁺ (y , q) = (x * y , iszeromult x y p q)
+
+
+--- 原页码 [13] 原帧标题: Inserting an Element into a BST ---
+[原PDF第13页文字]
+Inserting an Element into a BST 
+15
+bst-insert : ∀{lu : A}(d : A) →
+bst l u →bst (min d l) (max d u)
+Specification:
+min : A → A → A
+min = λ x y → if x ≤A y then x else y
+max : A → A → A
+max = λ x y → if x ≤A y then y else x
+
+
+--- 原页码 [14] 原帧标题: Some Properties about min/max ---
+[原PDF第14页文字]
+Some Properties about min/max
+16
+
+
+--- 原页码 [15] 原帧标题: Two Helper Functions for Changing Bounds ---
+[原PDF第15页文字]
+Two Helper Functions for Changing Bounds
+17
+
+
+--- 原页码 [16] 原帧标题: Final Implementation ---
+[原PDF第16页文字]
+Final Implementation
+18
+bst-insert : ∀{l u : A}
+(d : A) → bst l u → bst (min d l) (max d u)
+bst-insert d (bst-leaf p) = 
+bst-node d (bst-leaf ≤A-refl) (bst-leaf ≤A-refl) 
+min-≤1 max-≤1
+bst-insert d (bst-node d' L R p1 p2) with keep (d ≤A d') 
+bst-insert d (bst-node d' L R p1 p2) | tt , p with bst-insert d L
+bst-insert d (bst-node d' L R p1 p2) | tt , p | L' rewrite p = 
+bst-node d’ L’ (bst-inc-ub R (≤A-trans max-≤2 p2)) 
+(min2-mono p1) ≤A-refl
+bst-insert d (bst-node d' L R p1 p2) | ff , p with bst-insert d R
+bst-insert d (bst-node d' L R p1 p2) | ff , p | R' rewrite p = 
+bst-node d' (bst-dec-lb L p1) R’
+min-≤2 (max2-mono p2)
+
+
+--- 原页码 [17] 原帧标题: Homework ---
+[原PDF第17页文字]
+Homework
+20.1. Using the vector type V in a nested fashion, fill in the hole below to define 
+a type for matrices of natural numbers, where the type lists the dimensions of 
+the matrix:
+_by_matrix : N →N →Set 
+n by m matrix = ?
+20.2. Define the following basic operations on matrices, using the definition 
+you propose in the previous problem. You should first figure out the types of 
+the operations, of course, and then write code for them (possibly using helper 
+functions). 
+(a) zero-matrix, which takes in the desired dimensions and produces a matrix 
+of those dimensions, where every value in the matrix is zero.
+(not finished yet, see next page)
+(问题还没结束，下页继续）
+22
+
+
+--- 原页码 [18] 原帧标题: Homework ---
+[原PDF第18页文字]
+Homework
+(b) matrix-elt, which takes in an n by m matrix and a row and column index 
+within those bounds, and returns the element stored at that position in the 
+matrix.  
+(c) diagonal-matrix, which takes in an element d and a dimension n, and re-
+turns the n by n matrix which has zero everywhere except d down the diagonal 
+of the matrix. Use this to define a function
+identity-matrix
+returning a diagonal matrix where the diagonal is 1.
+(d) transpose, which turns an n by m matrix into a m by n matrix by switching 
+the rows and columns.
+(e) _._, the dot product of two vectors.
+23
+
+
+######## 第21章 原文件 ch21_equality.pdf（10页）########
+
+--- 原页码 [2] 原帧标题: 等式理论 ---
+[原PDF第2页文字]
+等式理论
+2
+infix 4 _≡_
+data _≡_ {A : Set} (x : A) : A → Set where
+refl : x ≡x
+trans : ∀ {A : Set} {x y z : A}
+→ x ≡y
+→ y ≡z
+------
+→ x ≡z
+sym : ∀ {A : Set} {x y : A}
+→ x ≡y
+-----
+→ y ≡x
+sym refl = refl
+
+
+--- 原页码 [3] 原帧标题: (无) ---
+[原PDF第3页文字]
+3
+cong : ∀ {A B : Set} (f : A → B) {x y : A}
+→ x ≡y
+---------
+→ f x ≡f y
+cong-app : ∀ {A B : Set} {f g : A → B}
+→ f ≡g
+---------------------
+→ ∀ (x : A) → f x ≡g x
+subst : ∀ {A : Set} {x y : A} (P : A → Set)
+→ x ≡y
+---------
+→ P x → P y
+
+
+--- 原页码 [4] 原帧标题: 等式推理 ---
+[原PDF第4页文字]
+等式推理
+4
+infix
+1 begin_
+Infixr
+2 _≡⟨⟩_ _≡⟨_⟩_
+infix
+3 _∎
+_≡⟨⟩_ : ∀ (x : A) {y : A}
+→ x ≡y
+-----
+→ x ≡y
+x ≡⟨⟩x≡y = x≡y
+begin_ : ∀ {x y : A}
+→ x ≡y
+-----
+→ x ≡y
+begin x≡y = x≡y
+推理开始
+从x新开始
+经过等式变换
+
+
+--- 原页码 [5] 原帧标题: (无) ---
+[原PDF第5页文字]
+5
+_≡⟨_⟩_ : ∀ (x : A) {y z : A}
+→ x ≡y
+→ y ≡z
+-----
+→ x ≡z
+x ≡⟨x≡y ⟩y≡z = trans x≡y y≡z
+_∎: ∀ (x : A)
+-----
+→ x ≡x
+x ∎= refl
+证明结束
+从x开始经过
+等式传递变换
+
+
+--- 原页码 [6] 原帧标题: (无) ---
+[原PDF第6页文字]
+6
+trans′ : ∀ {A : Set} {x y z : A}
+→ x ≡y
+→ y ≡z
+-----
+→ x ≡z
+trans′ {A} {x} {y} {z} x≡y y≡z =
+begin
+x
+≡⟨x≡y ⟩
+y
+≡⟨y≡z ⟩
+z
+∎
+
+
+--- 原页码 [7] 原帧标题: (无) ---
+[原PDF第7页文字]
+7
+trans′ : ∀ {A : Set} {x y z : A}
+→ x ≡y
+→ y ≡z
+-----
+→ x ≡z
+trans′ {A} {x} {y} {z} x≡y y≡z =
+begin
+x
+≡⟨x≡y ⟩
+y
+≡⟨y≡z ⟩
+z
+∎
+
+
+--- 原页码 [8] 原帧标题: 自然数上的证明例 ---
+[原PDF第8页文字]
+自然数上的证明例
+8
+data ℕ: Set where
+zero : ℕ
+suc : ℕ→ ℕ
+_+_ : ℕ→ ℕ→ ℕ
+zero + n = n
+(suc m) + n = suc (m + n)
+postulate
++-identity : ∀ (m : ℕ) → m + zero ≡m
++-suc : ∀ (m n : ℕ) → m + suc n ≡suc (m + n)
++-comm : ∀ (m n : ℕ) → m + n ≡n + m
+如何通过等式变换证明加法的交换性？
+
+
+--- 原页码 [9] 原帧标题: (无) ---
+[原PDF第9页文字]
+9
++-comm m zero =
+begin
+m + zero
+≡⟨+-identity m ⟩
+m
+≡⟨⟩
+zero + m
+∎
++-comm m (suc n) =
+begin
+m + suc n
+≡⟨+-suc m n ⟩
+suc (m + n)
+≡⟨cong suc (+-comm m n) ⟩
+suc (n + m)
+≡⟨⟩
+suc n + m
+∎
+
+
+--- 原页码 [10] 原帧标题: 作业 ---
+[原PDF第10页文字]
+作业
+21-1. 利用等式推理证明下面两个性质：
+10
++-identity : ∀ (m : ℕ) → m + zero ≡m
++-suc : ∀ (m n : ℕ) → m + suc n ≡suc (m + n)
+
+
+######## 第22章 原文件 Ch22.pdf（63页）########
+
+--- 原页码 [2] 原帧标题: Outline ---
+[原PDF第2页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Outline
+1
+Running Example: Maximum Segment Sum Problem
+2
+Bird Meertens Formalism
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [3] 原帧标题: Running Example: Maximum Segment Sum Problem ---
+[原PDF第3页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Running Example: Maximum Segment Sum Problem
+We will explain the basic concepts of BMF by demonstrating how
+to develop a correct linear-time program.
+Maximum Segment Sum Problem
+Given a list of numbers, find the maximum of sums of all
+consecutive sublists.
+[−1, 3, 3, −4, −1, 4, 2, −1]
+=⇒
+7
+[−1, 3, 1, −4, −1, 4, 2, −1]
+=⇒
+6
+[−1, 3, 1, −4, −1, 1, 2, −1]
+=⇒
+4
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [5] 原帧标题: Introduction ---
+[原PDF第5页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Introduction
+BMF is a calculus of functions for people to derive programs from
+specifications:
+a range of concepts and notations for defining functions;
+a set of algebraic laws for manipulating functions.
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [9] 原帧标题: (无) ---
+[原PDF第9页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Question
+Consider the following simple identity:
+(a1 × a2 × a3) + (a2 × a3) + a3 + 1
+= ((1 × a1 + 1) × a2 + 1) × a3 + 1
+This equation generalizes in the obvious way to n variables
+a1, a2, . . . , an, and we will refer to it as Horner’e rule.
+How many × are used in each side?
+Can we generalize × to ⊗, + to ⊕? What are the essential
+constraints for ⊗and ⊕?
+Do you have suitable notation for expressing the Horner’s rule
+concisely?
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [10] 原帧标题: Review: Functions ---
+[原PDF第10页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Review: Functions
+A function f that has source type α and target type β is
+denoted by
+f : α →β
+We shall say that f takes arguments in α and returns results
+in β.
+Function application is written without brackets; thus f a
+means f (a). Function application is more binding than any
+other operation, so f a ⊗b means (f a) ⊗b.
+Functions are curried and applications associates to the left,
+so f a b means (f a) b (sometimes written as fa b).
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [12] 原帧标题: (无) ---
+[原PDF第12页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Function composition is denoted by a centralized dot (·). We
+have
+(f · g) x = f (g x)
+Two functions f and g are equivalence iff
+∀x. f x = g x
+Exercise
+Show the following equation states that functional composition is
+associative.
+(f ·) · (g·) = ((f · g)·)
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [14] 原帧标题: (无) ---
+[原PDF第14页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Binary operators will be denoted by ⊕, ⊗, ⊙, etc. Binary
+operators can be sectioned. This means that (⊕), (a⊕) and
+(⊕a) all denote functions. The definitions are:
+(⊕) a b = a ⊕b
+(a⊕) b = a ⊕b
+(⊕b) a = a ⊕b
+Exercise
+If ⊕has type ⊕: α × β →γ, then what are the types for (⊕),
+(a⊕) and (⊕b) for all a in α and b in β?
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [16] 原帧标题: (无) ---
+[原PDF第16页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+The identity element of ⊕: α × α →α, if it exists, will be
+denoted by id⊕. Thus,
+a ⊕id⊕= id⊕⊕a = a
+The constant values function K : α →β →α is defined by
+the equation
+K a b = a
+Exercise
+What is the identity element of functional composition?
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [17] 原帧标题: Review: Lists ---
+[原PDF第17页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Review: Lists
+Lists are finite sequence of values of the same type. We use
+the notation [α] to describe the type of lists whose elements
+have type α.
+Examples:
+[1, 2, 1] : [Int]
+[[1], [1, 2], [1, 2, 1]] : [[Int]]
+[ ] : [α]
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [18] 原帧标题: List Constructors ---
+[原PDF第18页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+List Constructors
+[ ] : [α] constructs an empty list.
+[.] : α →[α] maps elements of α into singleton lists.
+[.] a = [a]
+The primitive operator on lists is concatenation (++ ).
+[1] ++ [2] ++ [1] = [1, 2, 1]
+Concatenation is associative:
+x ++ (y ++ z) = (x ++ y) ++ z
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [19] 原帧标题: Algebraic View of Lists ---
+[原PDF第19页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Algebraic View of Lists
+([α], ++ , [ ]) is a monoid.
+([α], ++ , [ ]) is a free monoid generated by α under the
+assignment [.] : α →[α].
+([α]+, ++ ) is a semigroup.
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [21] 原帧标题: List Functions: Homomorphisms ---
+[原PDF第21页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+List Functions: Homomorphisms
+A function h defined in the following form is called homomorphism:
+h [ ]
+=
+id⊕
+h [a]
+=
+f a
+h (x ++ y)
+=
+h x ⊕h y
+It defines a map from the monoid ([α], ++ , [ ]) to the monoid
+(β, ⊕: β →β →β, id⊕: β).
+Property: h is uniquely determined by f and ⊕.
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [22] 原帧标题: (无) ---
+[原PDF第22页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+An Example: the function returning the length of a list.
+# [ ]
+=
+0
+# [a]
+=
+1
+# (x ++ y)
+=
+# x + # y
+Note that (Int, +, 0) is a monoid.
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [23] 原帧标题: Bags and Sets ---
+[原PDF第23页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Bags and Sets
+A bag is a list in which the order of the elements is ignored.
+Bags are constructed by adding the rule that ++ is
+commutative (as well as associative):
+x ++ y = y ++ x
+A set is a bag in which repetitions of elements are ignored.
+Sets are constructed by adding the rule that ++ is idempotent
+(as well as commutative and associative):
+x ++ x = x
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [26] 原帧标题: Map ---
+[原PDF第26页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Map
+The operator ∗(pronounced map) takes a function on its left and
+a list on its right. Informally, we have
+f ∗[a1, a2, . . . , an] = [f a1, f a2, . . . , f an]
+Formally, (f ∗) (or sometimes simply written as f ∗) is a
+homomorphism:
+f ∗[ ]
+=
+[ ]
+f ∗[a]
+=
+[f a]
+f ∗(x ++ y)
+=
+(f ∗x) ++ (f ∗y)
+Exercise
+Prove the following map distributivity.
+(f · g)∗= (f ∗) · (g∗)
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [28] 原帧标题: Reduce ---
+[原PDF第28页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Reduce
+The operator / (pronounced reduce) takes an associative binary
+operator on its left and a list on its right. Informally, we have
+⊕/[a1, a2, . . . , an] = a1 ⊕a2 ⊕· · · ⊕an
+Formally, ⊕/ is a homomorphism:
+⊕/[ ]
+=
+id⊕
+{ if id⊕exists }
+⊕/[a]
+=
+a
+⊕/(x ++ y)
+=
+(⊕/x) ⊕(⊕/y)
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [29] 原帧标题: Examples: ---
+[原PDF第29页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Examples:
+max
+:
+[Int] →Int
+max
+=
+↑/
+where a ↑b = if a ≤b then b else a
+head
+:
+[α]+ →α
+head
+=
+⋖/
+where a ⋖b = a
+last
+:
+[α]+ →α
+last
+=
+⋗/
+where a ⋗b = b
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [30] 原帧标题: Promotion ---
+[原PDF第30页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Promotion
+f ∗and ⊕/ can be expressed as identities between functions.
+Empty Rules
+f ∗·K [ ]
+=
+K [ ]
+⊕/ · K [ ]
+=
+K id⊕
+One-Point Rules
+f ∗·[·]
+=
+[·] · f
+⊕/ · [·]
+=
+id
+Join Rules
+f ∗· ++ /
+=
+++ / · (f ∗)∗
+⊕/ · ++ /
+=
+⊕/.(⊕/)∗
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [31] 原帧标题: (无) ---
+[原PDF第31页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Exercise
+Any homomorphism h can be defined in the following form:
+h = ⊕/ · f ∗
+for some functions ⊕and f .
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [32] 原帧标题: An Example of Calculation ---
+[原PDF第32页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+An Example of Calculation
+Composition of two specific homomorphisms is a homomorphism.
+⊕/ · f ∗· ++ / · g∗
+=
+{ map promotion }
+⊕/ · ++ / · f ∗∗· g∗
+=
+{ reduce promotion }
+⊕/ · (⊕/) ∗·f ∗∗· g∗
+=
+{ map distribution }
+⊕/ · (⊕/ · f ∗·g)∗
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [34] 原帧标题: Directed Reductions ---
+[原PDF第34页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Directed Reductions
+We introduce two more computation patterns →/ (pronounced
+left-to-right reduce) and ←/ (right-to-left reduce) which are closely
+related to /. Informally, we have
+⊕→/ e[a1, a2, . . . , an]
+=
+((e ⊕a1) ⊕· · · ) ⊕an
+⊕←/ e[a1, a2, . . . , an]
+=
+a1 ⊕(a2 ⊕· · · ⊕(an ⊕e))
+Formally, we can define ⊕→/ e on lists by two equations.
+⊕→/ e[ ]
+=
+e
+⊕→/ e(x ++ [a])
+=
+(⊕→/ ex) ⊕a
+Exercise: Give a formal definition for ⊕←/ e.
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [36] 原帧标题: Directed Reductions without Seeds ---
+[原PDF第36页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Directed Reductions without Seeds
+⊕→/ [a1, a2, . . . , an]
+=
+((a1 ⊕a2) ⊕· · · ) ⊕an
+⊕←/ [a1, a2, . . . , an]
+=
+a1 ⊕(a2 ⊕· · · ⊕(an−1 ⊕an))
+Properties:
+(⊕→/ ) · ([a] ++ )
+=
+⊕→/ a
+(⊕←/ ) · (++ [a])
+=
+⊕←/ a
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [39] 原帧标题: An Example Use of Left-Reduce ---
+[原PDF第39页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+An Example Use of Left-Reduce
+Consider the right-hand side of Horner’s rule:
+(((1 × a1 + 1) × a2 + 1) × · · · + 1) × an + 1
+This expression can be written using a left-reduce:
+⊙→/ 1[a1, a2, . . . , an]
+where a ⊙b = (a × b) + 1
+Exercise
+Give the definition of ⊖such that the following holds.
+⊖→/ [a1, a2, . . . , an] = (((a1×a2+a2)×a3+a3)×· · ·+an−1)×an+an
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [40] 原帧标题: (无) ---
+[原PDF第40页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+The Special Homework Problem
+Suppose f = ⊕→/ e = ⊗←/ e.
+1 Prove that f is a homomorphism, i.e., there exisits an
+associate operator ⊙s.t.
+f (x ++ y) = f x ⊙f y.
+2 Implement in Haskell an algorithm to derive ⊙from ⊕and ⊗.
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [41] 原帧标题: Accumulations ---
+[原PDF第41页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Accumulations
+With each form of directed reduction over lists there corresponds a
+form of computation called an accumulation. These forms are
+expressed with the operators →
+// (pronounced left-accumulate) and
+←// (right-accumulate) and are defined informally by
+⊕→
+// e[a1, a2, . . . , an]
+=
+[e, e ⊕a1, . . . , ((e ⊕a1)⊕) · · · ⊕an]
+⊕←// e[a1, a2, . . . , an]
+=
+[a1 ⊕(a2 ⊕· · · ⊕(an ⊕e)), . . . , an ⊕e, e]
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [42] 原帧标题: (无) ---
+[原PDF第42页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Formally, we can define ⊕→
+// e on lists by two equations by
+⊕→
+// e[ ]
+=
+[e]
+⊕→
+// e([a] ++ x)
+=
+[e] ++ (⊕→
+// e⊕ax),
+or
+⊕→
+// e[ ]
+=
+[e]
+⊕→
+// e(x ++ [a])
+=
+(⊕→
+// ex) ++ [b ⊕a]
+where b = last(⊕→
+// ex).
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [43] 原帧标题: Efficiency in Accumulate ---
+[原PDF第43页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Efficiency in Accumulate
+⊕→
+// e[a1, a2, . . . , an]: can be evaluated with n −1 calculations of ⊕.
+Exercise
+Consider computation of first n + 1 factorial numbers:
+[0!, 1!, . . . , n!]. How many calculations of × are required for the
+following two programs?
+1 ×→
+// 1[1, 2, . . . , n]
+2 fact ∗[0, 1, 2, · · · , n] where fact n = product [1..n].
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [44] 原帧标题: Relation between Reduce and Accumulate ---
+[原PDF第44页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Relation between Reduce and Accumulate
+⊕→/ e = last · ⊕→
+// e
+⊕→
+// e = ⊗→/ [e]
+where x ⊗a = x ++ [last x ⊕a]
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [45] 原帧标题: Segments ---
+[原PDF第45页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Segments
+A list y is a segment of x if there exists u and v such that
+x = u ++ y ++ v.
+If u = [], then y is called an initial segment.
+If v = [], then y is called an final segment.
+An Example:
+segs [1, 2, 3] = [[], [1], [1, 2], [2], [1, 2, 3], [2, 3], [3]]
+Exercise: How many segments for a list [a1, a2, . . . , an]?
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [47] 原帧标题: inits ---
+[原PDF第47页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+inits
+The function inits returns the list of initial segments of a list, in
+increasing order of a list.
+inits [a1, a2, . . . , an] = [[ ], [a1], [a1, a2], . . . , [a1, a2, . . . , an]]
+inits = (++→
+// []) · [·]∗
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [49] 原帧标题: tails ---
+[原PDF第49页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+tails
+The function tails returns the list of final segments of a list, in
+decreasing order of a list.
+tails [a1, a2, . . . , an] = [[a1, a2, . . . , an], [a2, . . . , an], . . . , [an], [ ]]
+tails = (++ ←// []) · [·]∗
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [50] 原帧标题: segs ---
+[原PDF第50页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+segs
+segs = ++ / · tails ∗·inits
+Exercise: Show the result of segs [1, 2].
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [51] 原帧标题: Accumulation Lemma ---
+[原PDF第51页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Accumulation Lemma
+(⊕→
+// e) = (⊕→/ e) ∗·inits
+(⊕→
+// ) = (⊕→/ ) ∗·inits+
+The accumulation lemma is used frequently in the derivation of
+efficient algorithms for problems about segments.
+On lists of length n, evaluation of the LHS requires O(n)
+computations involving ⊕, while the RHS requires O(n2)
+computations.
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [52] 原帧标题: The Question: Revisit ---
+[原PDF第52页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+The Question: Revisit
+Consider the following simple identity:
+(a1 × a2 × a3) + (a2 × a3) + a3 + 1 = ((1 × a1 + 1) × a2 + 1) × a3 + 1
+This equation generalizes in the obvious way to n variables
+a1, a2, . . . , a2, and we will refer to it as Horner’e rule.
+Can we generalize × to ⊗, + to ⊕? What are the essential
+constraints for ⊗and ⊕?
+Do you have suitable notation for expressing the Horner’s rule
+concisely?
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [53] 原帧标题: Horner’s Rule ---
+[原PDF第53页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Horner’s Rule
+The following equation
+⊕/ · ⊗/ ∗·tails = ⊙→/ e
+where
+e = id⊗
+a ⊙b = (a ⊗b) ⊕e
+holds, provided that ⊗distributes (backwards) over ⊕:
+(a ⊕b) ⊗c = (a ⊗c) ⊕(b ⊗c)
+for all a, b, and c.
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [54] 原帧标题: (无) ---
+[原PDF第54页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Homework BMF 1-1
+Prove the correctness of the Horner’s rule.
+Show that
+(a ⊕b) ⊗c = (a ⊗c) ⊕(b ⊗c)
+is equivalent to
+(⊗c) · ⊕/ = ⊕/ · (⊗c) ∗.
+holds on all non-empty lists.
+Show that
+f = ⊕/ · ⊗/ ∗·tails
+satisfies the equations
+f [ ]
+=
+e
+f (x ++ [a])
+=
+f x ⊙a
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [56] 原帧标题: Generalizations of Horner’s Rule ---
+[原PDF第56页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Generalizations of Horner’s Rule
+Generalization 1:
+⊕/ · ⊗/ ∗·tails+ = ⊙→/
+where
+a ⊙b = (a ⊗b) ⊕b
+Generalization 2:
+⊕/ · (⊗/ · f ∗) ∗·tails = ⊙→/ e
+where
+e = id⊗
+a ⊙b = (a ⊗f b) ⊕e
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [57] 原帧标题: The Maximum Segment Sum (mss) Problem ---
+[原PDF第57页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+The Maximum Segment Sum (mss) Problem
+Compute the maximum of the sums of all segments of a given
+sequence of numbers, positive, negative, or zero.
+mss [3, 1, −4, 1, 5, −9, 2] = 6
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [59] 原帧标题: A Direct Solution ---
+[原PDF第59页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+A Direct Solution
+mss =↑/ · +/ ∗·segs
+Exercise
+Write a Haskell program for this direct solution.
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [60] 原帧标题: Calculating a Linear Algorithm using Horner’s Rule ---
+[原PDF第60页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Calculating a Linear Algorithm using Horner’s Rule
+mss
+=
+{ definition of mss }
+↑/ · +/ ∗·segs
+=
+{ definition of segs }
+↑/ · +/ ∗· ++ / · tails ∗·inits
+=
+{ map and reduce promotion }
+↑/ · (↑/ · +/ ∗·tails) ∗·inits
+=
+{ Horner’s rule with a ⊙b = (a + b) ↑0 }
+↑/ · ⊙→/ 0 ∗·inits
+=
+{ accumulation lemma }
+↑/ · ⊙→
+// 0
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [61] 原帧标题: A Program in Haskell ---
+[原PDF第61页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+A Program in Haskell
+Homework BMF 1-2
+Code the derived linear algorithm for mss in Haskell.
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [62] 原帧标题: Segment Decomposition ---
+[原PDF第62页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Segment Decomposition
+The sequence of calculation steps given in the derivation of the
+mss problem arises frequently. The essential idea can be
+summarized as a general theorem.
+Theorem (Segment Decomposition)
+Suppose S and T are defined by
+S = ⊕/ · f ∗·segs
+T = ⊕/ · f ∗·tails
+If T can be expressed in the form T = h · ⊙→/ e, then we have
+S = ⊕/ · h ∗·⊙→
+// e
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+--- 原页码 [63] 原帧标题: (无) ---
+[原PDF第63页文字]
+Running Example: Maximum Segment Sum Problem
+Bird Meertens Formalism
+Review: Functions and Lists
+Structured Recursive Computation Patterns
+Horner’s Rule
+Application
+Homework BMF 1-3
+Prove the segment decomposition theorem.
+Zhenjiang Hu, Wei Zhang
+Chapter 22. Bird Meertens Formalism (BMF)
+
+
+######## 第23章 原文件 Ch23_BMF_agda.pdf（33页）########
+
+--- 原页码 [2] 原帧标题: 序列理论(Theory of Lists) ---
+[原PDF第2页文字]
+序列理论(Theory of Lists)
+• BMF (Bird Meertens Formalism) 
+2
+A set of combinators
+(higher order functions on Lists)
+A set of rules/laws
+(properties)
++
+Calculational Functional Programming
+(Constructive Functional Programming)
+参考资料：Richard Bird, Lecture Notes on Constructive Functional
+Programming, Technical Monograph PRG-69, Oxford University, 1988.
+
+
+--- 原页码 [3] 原帧标题: 复习 ---
+[原PDF第3页文字]
+复习
+•
+我们已经简单地讨论了在agda上的
+– 自然数的定义和性质
+– 布尔值的定义和性质
+– 等式推理⽅法
+– 简单的序列上的函数定义和推理
+3
+open import Data.Nat.Base as ℕ
+using (ℕ; zero; suc; _+_; _*_ ; _≤_ ; _>_ ; s≤s)
+open import Data.Nat.Properties
+using (*-assoc)
+open import Data.Bool.Base as Bool
+using (Bool; false; true; not; _∧_; _∨_; if_then_else_)
+import Relation.Binary.PropositionalEquality as Eq
+open Eq using (_≡_; refl; trans; sym; cong; cong-app; subst)
+open Eq.≡-Reasoning using (begin_; _≡⟨⟩_; step-≡; _∎)
+
+
+--- 原页码 [4] 原帧标题: 函数 ---
+[原PDF第4页文字]
+函数
+• 外延相等
+4
+postulate
+extensionality : ∀ {A B : Set} {f g : A → B}
+→ (∀ (x : A) → f x ≡g x)
+-----------------------
+→ f ≡g
+
+
+--- 原页码 [5] 原帧标题: 函数 ---
+[原PDF第5页文字]
+函数
+• 恒等函数是函数合成的左单位元
+5
+
+
+--- 原页码 [6] 原帧标题: 函数 ---
+[原PDF第6页文字]
+函数
+• 恒等函数是函数合成的右单位元
+6
+
+
+--- 原页码 [7] 原帧标题: 函数 ---
+[原PDF第7页文字]
+函数
+• 函数合成是可结合的
+7
+
+
+--- 原页码 [8] 原帧标题: 函数 ---
+[原PDF第8页文字]
+函数
+练习：证明下面关于程序合成的性质。
+8
+
+
+--- 原页码 [9] 原帧标题: 序列List ---
+[原PDF第9页文字]
+序列List
+9
+
+
+--- 原页码 [10] 原帧标题: 序列上的函数定义 ---
+[原PDF第10页文字]
+序列上的函数定义
+10
+序列链接函数
+
+
+--- 原页码 [11] 原帧标题: 序列上的函数定义及其性质 ---
+[原PDF第11页文字]
+序列上的函数定义及其性质
+11
+计算序列长度函数
+序列反转函数
+
+
+--- 原页码 [12] 原帧标题: 序列上的函数定义及其性质 ---
+[原PDF第12页文字]
+序列上的函数定义及其性质
+12
+
+
+--- 原页码 [13] 原帧标题: ⾼阶函数map ---
+[原PDF第13页文字]
+⾼阶函数map
+13
+map : ∀ {A B : Set} → (A → B) → List A → List B
+map f [] = []
+map f (x ∷xs) = f x ∷map f xs
+map-compose : ∀ {A B C : Set} → (f : A → B) → (g : B → C) 
+→ map g ∘ map f ≡ map (g ∘ f)
+map-compose f g = extensionality (map-compose-p f g) 
+定义
+分配律
+
+
+--- 原页码 [14] 原帧标题: ⾼阶函数map ---
+[原PDF第14页文字]
+⾼阶函数map
+14
+
+
+--- 原页码 [15] 原帧标题: ⾼阶函数map ---
+[原PDF第15页文字]
+⾼阶函数map
+15
+
+
+--- 原页码 [16] 原帧标题: ⾼阶函数：foldr, foldl ---
+[原PDF第16页文字]
+⾼阶函数：foldr, foldl
+16
+foldr : ∀ {A B : Set} → (A → B → B) → B → List A → B
+foldr _⊗_ e [] = e
+foldr _⊗_ e (x ∷xs) = x ⊗foldr _⊗_ e xs
+foldl : ∀ {A B : Set} → (B → A → B) → B → List A → B
+foldl _⊗_ e [] = e
+foldl _⊗_ e (x ∷xs) = foldl _⊗_ (e ⊗x) xs
+
+
+--- 原页码 [17] 原帧标题: ⾼阶函数：scanr, scanl ---
+[原PDF第17页文字]
+⾼阶函数：scanr, scanl
+17
+
+
+--- 原页码 [18] 原帧标题: Monoid 代数结构 ---
+[原PDF第18页文字]
+Monoid 代数结构
+18
+
+
+--- 原页码 [19] 原帧标题: Monoid 代数结构 ---
+[原PDF第19页文字]
+Monoid 代数结构
+19
+
+
+--- 原页码 [20] 原帧标题: Maximum Segment Sum 的问题描述 ---
+[原PDF第20页文字]
+Maximum Segment Sum 的问题描述
+20
+
+
+--- 原页码 [21] 原帧标题: 序列函数的性质证明例1 ---
+[原PDF第21页文字]
+序列函数的性质证明例1
+21
+
+
+--- 原页码 [22] 原帧标题: 序列函数的性质证明例1 ---
+[原PDF第22页文字]
+序列函数的性质证明例1
+22
+
+
+--- 原页码 [23] 原帧标题: 序列函数的性质证明例1 ---
+[原PDF第23页文字]
+序列函数的性质证明例1
+23
+
+
+--- 原页码 [24] 原帧标题: 序列函数的性质证明例2 ---
+[原PDF第24页文字]
+序列函数的性质证明例2
+24
+
+
+--- 原页码 [25] 原帧标题: Hom: Map/Reduce ---
+[原PDF第25页文字]
+Hom: Map/Reduce
+25
+reduce : ∀{A : Set} → (_⊕_ : A → A → A) → (e : A) 
+→ IsMonoid _⊕_ e → List A -> A
+reduce _⊕_ e _ [] 
+= e
+reduce _⊕_ e p (x ∷xs) = x ⊕ reduce _⊕_ e p xs
+hom : ∀{A B : Set} (_⊕_ : B → B → B) (e : B) 
+(p : IsMonoid _⊕_ e) → (A → B) 
+→ List A -> B
+hom _⊕_ e p f = reduce _⊕_ e p ∘ map f 
+
+
+--- 原页码 [26] 原帧标题: Promotion Laws ---
+[原PDF第26页文字]
+Promotion Laws
+26
+map-promotion :
+∀{A B : Set} (f : A → B) 
+→ map f ∘ flatten ≡ flatten ∘ map (map f)
+reduce-promotion :
+∀{A : Set} (_⊕_ : A → A → A) (e : A) 
+(p : IsMonoid _⊕_ e)
+→ reduce _⊕_ e p ∘ flatten 
+≡ reduce _⊕_ e p ∘ map (reduce _⊕_ e p)
+flatten : ∀{A : Set} → List (List A) → List A
+flatten = foldr _++_ []
+
+
+--- 原页码 [27] 原帧标题: Hom-Hom Fusion ---
+[原PDF第27页文字]
+Hom-Hom Fusion
+27
+hom-hom : ∀{A B C : Set} (_⊕_ : C → C → C) (e : C)
+(p : IsMonoid _⊕_ e)(g : A → List B) (f : B → C)
+→ hom _⊕_ e p f ∘ hom _++_ [] _ g
+≡ hom _⊕_ e p (hom _⊕_ e p f ∘ g)
+reduce _⊕_ e _ = ⊕/
+map f = f*
+记号：
+
+
+--- 原页码 [28] 原帧标题: Accumulation Lemma ---
+[原PDF第28页文字]
+Accumulation Lemma
+28
+acc-lemma : ∀{A : Set} (_⊕_ : A → A → A) (e : A) 
+→ scanl _⊕_ e ≡ map (foldl _⊕_ e) ∘ inits
+O(n2)
+O(n)
+
+
+--- 原页码 [29] 原帧标题: Honor’s Rule ---
+[原PDF第29页文字]
+Honor’s Rule
+29
+horner-rule : ∀{A : Set} (_⊕_ : A → A → A) (e-⊕ : A)
+(_⊗_ : A → A → A) (e-⊗ : A)
+→ (p : IsMonoid _⊕_ e-⊕)
+→ (q : IsMonoid _⊗_ e-⊗)
+→ (rdist : R-Dist _⊕_ _⊗_)
+-----------------------------
+→ reduce _⊕_ e-⊕ p ∘ map (reduce _⊗_ e-⊗ q) ∘ tails
+≡ foldl (λ a b → (a ⊗ b) ⊕ e-⊗ ) e-⊗
+R-Dist : ∀{A : Set} (_⊕_ : A → A → A)(_⊗_ : A → A → A) → Set
+R-Dist {A} _⊕_ _⊗_ = ∀ (a b c : A) 
+→ (a ⊕ b) ⊗ c ≡ (a ⊗ c) ⊕ (b ⊗ c)
+
+
+--- 原页码 [30] 原帧标题: ⾼效mss的程序推导 ---
+[原PDF第30页文字]
+⾼效mss的程序推导
+30
+
+
+--- 原页码 [31] 原帧标题: 作业 ---
+[原PDF第31页文字]
+作业
+23-1.证明_++_满⾜结合律，⽽且[]是它的单位元。
+++-assoc : ∀{A : Set} (xs ys zs : List A)
+→(xs ++ ys) ++ zs ≡xs ++ (ys ++ zs)
+++-identityˡ : ∀{A : Set} (xs : List A) →[] ++ xs ≡xs
+++-identityʳ : ∀{A : Set} (xs : List A)  →xs ++ [] ≡xs
+31
+
+
+--- 原页码 [32] 原帧标题: 作业 ---
+[原PDF第32页文字]
+作业
+23-2.证明以下性质：
+foldr-++ : ∀{A : Set} (_⊗_ : A →A →A) (e : A) (xs ys : List A) →
+foldr _⊗_ e (xs ++ ys) ≡foldr _⊗_ (foldr _⊗_ e ys) xs
+23-3. 证明reverse ∘reverse = id, 其中reverse的定义
+如下。
+reverse : ∀{A : Set} →List A →List A
+reverse []        
+=  []
+reverse (x ∷xs)  =  reverse xs ++ (x ∷[])
+32
+
+
+--- 原页码 [33] 原帧标题: 作业 ---
+[原PDF第33页文字]
+作业
+23-4. 利用agda实现mss的程序推导。
+33
+
+
+######## 第24章 原文件 Ch24.pdf（65页）########
+
+--- 原页码 [2] 原帧标题: (无) ---
+[原PDF第2页文字]
+Longest Even Segment Problem
+Given is a predicate p and a sequence x. Required is an efficient
+algorithm for computing some longest segment of x, all of whose
+elements satisfy p.
+lsp even [3, 1, 4, 1, 5, 9, 2, 6, 5] = [2, 6]
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [3] 原帧标题: Homomorphisms on Lists ---
+[原PDF第3页文字]
+Homomorphisms on Lists
+A homomorphism from a monoid (α, ⊕, id⊕) to a monoid
+(β, ⊗, id⊗) is a function h satisfying the two equations:
+h id⊕
+=
+id⊗
+h (x ⊕y)
+=
+h x ⊗h y
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [4] 原帧标题: Homomorphisms on Non-Empty Lists ---
+[原PDF第4页文字]
+Homomorphisms on Non-Empty Lists
+A homomorphism from a semi-group (α, ⊕) to a semi-group (β, ⊗)
+is a function h satisfying the following equation:
+h (x ⊕y)
+=
+h x ⊗h y
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [5] 原帧标题: Map: a Homomorphism ---
+[原PDF第5页文字]
+Map: a Homomorphism
+f ∗[a1, a2, . . . , an] = [f a1, f a2, . . . , f an]
+f ∗[ ]
+=
+[ ]
+f ∗[a]
+=
+[f a]
+f ∗(x ++ y)
+=
+(f ∗x) ++ (f ∗y)
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [6] 原帧标题: Reduce: a Homomorphism ---
+[原PDF第6页文字]
+Reduce: a Homomorphism
+⊕/[a1, a2, . . . , an] = a1 ⊕a2 ⊕· · · ⊕an
+⊕/[ ]
+=
+id⊕
+⊕/[a]
+=
+a
+⊕/(x ++ y)
+=
+(⊕/x) ⊕(⊕/y)
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [9] 原帧标题: (无) ---
+[原PDF第9页文字]
+Lemma (Promotion)
+h is a homomorphism from (α, ⊕, id⊕) to (β, ⊗, id⊗) if and only if
+the following holds.
+h · ⊕/ = ⊗/ · h∗
+Proof Sketch.
+⇐: simple.
+⇒: by induction.
+So we have
+f ∗· ++ /
+=
+++ / · f ∗∗
+⊕/ · ++ /
+=
+⊕/ · (⊕/)∗
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [11] 原帧标题: Characterization of Homomorphisms ---
+[原PDF第11页文字]
+Characterization of Homomorphisms
+Lemma (Identity)
+id = ++ / · [·]∗
+Lemma
+h is a homomorphism from the list monoid if and only if there exist
+f and ⊕such that
+h = ⊕/ · f ∗
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [12] 原帧标题: Proof ---
+[原PDF第12页文字]
+Proof
+⇒:
+h
+=
+{ definition of id }
+h · id
+=
+{ identity lemma }
+h · ++ / · [·]∗
+=
+{ h is a homomorphism }
+⊕/ · h ∗·[·]∗
+=
+{ map distributivity }
+⊕/ · (h · [·])∗
+=
+{ definition of h on singleton }
+⊕/ · f ∗
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [13] 原帧标题: Proof (Cont.) ---
+[原PDF第13页文字]
+Proof (Cont.)
+⇐: We reason that h = ⊕/ · f ∗is a homomorphism by calculating
+h · ++ /
+=
+{ given form for h }
+⊕/ · f ∗· ++ /
+=
+{ map and reduce promotion }
+⊕/ · (⊕/ · f ∗)∗
+=
+{ hypothesis }
+⊕/ · h∗
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [15] 原帧标题: Examples of Homomorphisms ---
+[原PDF第15页文字]
+Examples of Homomorphisms
+#: compute the length of a list.
+# = +/ · K1∗
+reverse: reverses the order of the elements in a list.
+reverse = ˜
+++ / · [·]∗
+Here, x ˜⊕y = y ⊕x.
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [16] 原帧标题: (无) ---
+[原PDF第16页文字]
+sort: reorders the elements of a list into ascending order.
+sort = ∧∧/ · [·]∗
+Here, ∧∧
+(pronounced merge) is defined by the equations:
+x ∧∧[ ]
+=
+x
+[ ] ∧∧y
+=
+y
+([a] ++ x) ∧∧([b] ++ y)
+=
+[a] ++ (x ∧∧([b] ++ y)),
+if a ≤b
+=
+[b] ++ (([a] ++ x) ∧∧y),
+otherwise
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [18] 原帧标题: (无) ---
+[原PDF第18页文字]
+all p: returns True if every element of the input list satisfies
+the predicate p.
+all p = ∧/ · p∗
+some p: returns True if at least one element of the input list
+satisfies the predicate p.
+some p = ∨/ · p∗
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [19] 原帧标题: (无) ---
+[原PDF第19页文字]
+Homework BMF 2-1
+1 Show that function split that splits a non-empty list into its
+last element and the remainder is a homomorphism.
+split [1, 2, 3, 4] = ([1, 2, 3], 4)
+2 Let init = π1 · split, where π1 (a, b) = a. Show that init is not
+a homomorphism.
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [20] 原帧标题: All applied to ---
+[原PDF第20页文字]
+All applied to
+The operator o (pronounced all applied to) takes a sequence of
+functions and a value and returns the result of applying each
+function to the value.
+[f , g, . . . , h]oa = [f a, g a, . . . , h a]
+Formally, we have
+[ ]o a
+=
+[ ]
+[f ]o a
+=
+[f a]
+(fs ++ gs)o a
+=
+(fso a) ++ (gso a)
+so, (o a) is a homomorphism.
+Exercise: Show that [·] = [id]o.
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [22] 原帧标题: Conditional Expressions ---
+[原PDF第22页文字]
+Conditional Expressions
+The conditional notation
+h x
+=
+if p x then f x else g x
+will be written by the McCarthy conditional form:
+h = (p →f , g)
+Laws on Conditional Forms
+h · (p →f , g)
+=
+(p →h · f , h · g)
+(p →f , g) · h
+=
+(p · h →f · h, g · h)
+(p →f , f )
+=
+f
+(Note: all functions are assumed to be total.)
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [25] 原帧标题: Filter ---
+[原PDF第25页文字]
+Filter
+The operator ◁(pronounced filter) takes a predicate p and a list x
+and returns the sublist of x consisting, in order, of all those
+elements of x that satisfy p.
+p◁= ++ / · (p →[id]o, [ ]o)∗
+Exercise: Prove that the filter satisfies the filter promotion
+property:
+(p◁) · ++ / = ++ / · (p◁)∗
+Exercise: Prove that the filter satisfies the map-filter swap
+property:
+(p◁) · f ∗= f ∗·(p · f )◁
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [27] 原帧标题: Cross-product ---
+[原PDF第27页文字]
+Cross-product
+X⊕is a binary operator that takes two lists x and y and returns a
+list of values of the form a ⊕b for all a in x and b in y.
+[a, b]X⊕[c, d, e] = [a ⊕c, b ⊕c, a ⊕d, b ⊕d, a ⊕e, b ⊕e]
+Formally, we define X⊕by three equations:
+xX⊕[ ]
+=
+[ ]
+xX⊕[a]
+=
+(⊕a) ∗x
+xX⊕(y ++ z)
+=
+(xX⊕y) ++ (xX⊕z)
+Thus xX⊕is a homomorphism.
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [28] 原帧标题: Properties ---
+[原PDF第28页文字]
+Properties
+[ ] is the zero element of X⊕:
+[ ]X⊕x = xX⊕[ ] = [ ]
+We have cross promotion rules:
+f ∗∗· X++ /
+=
+X++ / · f ∗∗∗
+(⊕/) ∗·X++ /
+=
+X⊕/ · (⊕/) ∗∗
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [30] 原帧标题: Example Uses of Cross-product ---
+[原PDF第30页文字]
+Example Uses of Cross-product
+cp: takes a list of lists and returns a list of lists of elements,
+one from each component.
+cp [[a, b], [c], [d, e]] = [[a, c, d], [b, c, d], [a, c, e], [b, c, e]]
+cp = X++ / · ([id]o∗)∗
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [33] 原帧标题: (无) ---
+[原PDF第33页文字]
+subs: computes all subsequences of a list.
+subs [a, b, c] = [[], [a], [b], [a, b], [c], [a, c], [b, c], [a, b, c]]
+subs = X++ / · [[ ]o, [id]o]o∗
+Exercise: Define subs in terms of cp.
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [36] 原帧标题: (无) ---
+[原PDF第36页文字]
+(all p)◁:
+(all even) ◁[[1, 3], [2, 4], [1, 2, 3]] = [[2, 4]]
+(all p)◁= ++ / · (X++ / · (p →[[id]o]o, [ ]o)∗)∗
+Exercise: Compute the value of the expression
+(all even) ◁[[1, 3], [2, 4], [1, 2, 3]].
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [38] 原帧标题: Selection Operators ---
+[原PDF第38页文字]
+Selection Operators
+Suppose f is a numeric valued function. We want to define an
+operator ↑f such that
+1 ↑f is associative, commutative and idempotent;
+2 ↑f is selective in that
+x ↑f y = x
+or
+x ↑f y = y
+3 ↑f is maximizing in that
+f (x ↑f y) = f x ↑f y
+Condition: f should be injective.
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [41] 原帧标题: An Example: ↑# ---
+[原PDF第41页文字]
+An Example: ↑#
+But if f is not injective, then x ↑f y is not specified when x̸ = y
+but f x = f y.
+[1, 2] ↑# [3, 4]
+To solve this problem, we may refine f to an injective function f ′
+such that
+f x < f y ⇒f ′ x < f ′ y.
+So we may select the lexicographically least sequence as the value
+of x ↑# y when #x = #y.
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [42] 原帧标题: (无) ---
+[原PDF第42页文字]
+In this case, ++ distributes through ↑#:
+x ++ (y ↑# z)
+=
+(x ++ y) ↑# (x ++ z)
+(x ↑# y) ++ z
+=
+(x ++ z) ↑# (y ++ z)
+That is,
+(x ++ )· ↑# /
+=
+↑# / · (x ++ )∗
+(++ x)· ↑# /
+=
+↑# / · (++ x) ∗.
+We assume ω =↑# /[ ], satisfying #ω = −∞. (ω is the zero
+element of ++ )
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [44] 原帧标题: A short calculation ---
+[原PDF第44页文字]
+A short calculation
+Show that ↑# / · (all p)◁is a homomorphism.
+↑# / · (all p)◁
+=
+{ definition before }
+↑# / · ++ / · (X++ / · (p →[[id]o]o, [ ]o)∗)∗
+=
+{ reduce promotion }
+↑# / · (↑# / · X++ / · (p →[[id]o]o, [ ]o)∗)∗
+=
+{ ++ distributes over ↑# }
+↑# / · (++ / · (↑# /) ∗·(p →[[id]o]o, [ ]o)∗)∗
+=
+{ many steps ... }
+↑# / · (++ / · (p →[id]o, Kω)∗)∗
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [47] 原帧标题: Existence of Homomorphism ---
+[原PDF第47页文字]
+Existence of Homomorphism
+Existence Lemma
+The list function h is a homomorphism iff the implication
+h v = h x ∧h w = h y ⇒h (v ++ w) = h (x ++ y)
+holds for all lists v, w, x, y.
+Proof Sketch.
+⇒: obvious by assuming h = ⊙/ · f ∗.
+⇐: Define ⊙by t ⊙u = h (g t ++ g u).
+for some g such that h = h · g · h (such a g exisits!). Thus
+h (x ++ y)
+=
+h x ⊙h y.
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [50] 原帧标题: Specification of the Problem ---
+[原PDF第50页文字]
+Specification of the Problem
+Recall the problem of computing the longest segment of a list, all
+of whose elements satisfied some given property p.
+lsp =↑# / · (all p) ◁·segs
+Property: lsp is not a homomorphism.
+This is because:
+lsp [2, 1]
+= lsp [2]
+= [2]
+lsp [4]
+= lsp[4]
+= [4]
+does not imply
+lsp ([2, 1] ++ [4]) = lsp ([2] ++ [4]).
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [51] 原帧标题: Calculating a Solution to the Problem ---
+[原PDF第51页文字]
+Calculating a Solution to the Problem
+↑# / · (all p) ◁·segs
+=
+{ segment decomposition }
+↑# / · (↑# / · (all p) ◁·tails) ∗·inits
+=
+{ result before }
+↑# / · (↑# / · (++ / · (p →[id]o, Kω)∗) ∗·tails) ∗·inits
+=
+{ Horner’s rule with x ⊙a = (x ++ (p a →[a], ω) ↑# [ ] }
+↑# / · ⊙→/ [ ] ∗·inits
+=
+{ accumulation lemma }
+↑# / · ⊙→
+// [ ]
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [52] 原帧标题: (无) ---
+[原PDF第52页文字]
+Homework BMF 2-2
+Show the final program for lsp is linear in the number of
+calculations of p, and code it in Haskell.
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [53] 原帧标题: (无) ---
+[原PDF第53页文字]
+The Minimax Problem
+Given is a list of lists of numbers. Required is an efficient
+algorithm for computing the minimum of the maximum numbers in
+each list. More succinctly, we want to compute
+minimax = ↓/· ↑/∗
+as efficiently as possible.
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [54] 原帧标题: Three Views of Lists ---
+[原PDF第54页文字]
+Three Views of Lists
+Monoid View: every list is either
+(i) the empty list;
+(ii) a singleton list; or
+(iii) the concatenation of two (non-empty) lists.
+Snoc View: every list is either
+(i) the empty list; or
+(ii) of the form x ++ [a] for some list x and value a.
+Cons View: every list is either
+(i) the empty list; or
+(ii) of the form [a] ++ [x] for some list x and value a.
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [55] 原帧标题: Three General Computation Forms ---
+[原PDF第55页文字]
+Three General Computation Forms
+Monoid View: homomorphism
+Snoc View: left reduction (foldl)
+⊕→/ e[ ]
+=
+e
+⊕→/ e(x ++ [a])
+=
+(⊕→/ ex) ⊕a
+Cons View: right reduction (foldr)
+⊕←/ e[ ]
+=
+e
+⊕←/ e([a] ++ x)
+=
+a ⊕(⊕←/ ex)
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [56] 原帧标题: Loops and Left Reductions ---
+[原PDF第56页文字]
+Loops and Left Reductions
+A left reduction ⊕→/ ex can be translated into the following
+program in a conventional imperative language.
+|[ var a;
+a := e;
+for b in x
+do a := a oplus b;
+return a
+]|
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [58] 原帧标题: Left Zeros ---
+[原PDF第58页文字]
+Left Zeros
+Left reductions require that the argument list be traversed in its
+entirety. Such a traversal can be cut short if we recognize the
+possibility that an operator may have left zeros.
+ω is a left zero of ⊕if
+ω ⊕a = ω
+for all a.
+Exercise
+Prove that if ω is a zero left of ⊕then
+⊕→/ ωx = ω
+for all x.
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [60] 原帧标题: Specialization Lemma ---
+[原PDF第60页文字]
+Specialization Lemma
+Lemma (Specialization)
+Every homomorphism on lists can be expressed as a left (or also a
+right) reduction. More precisely,
+⊕/ · f ∗= ⊙→/ e
+where
+e = id⊕
+a ⊙b = a ⊕f b
+Exercise: Prove the specialization lemma.
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [61] 原帧标题: Minimax ---
+[原PDF第61页文字]
+Minimax
+Let us return to the problem of computing
+minimax = ↓/· ↑/∗
+efficiently. Using the specialization lemma, we can write
+minimax = ⊙→/ ∞
+where ∞is the identity element of ↓, and
+a ⊙x = a ↓(↑/x)
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [63] 原帧标题: (无) ---
+[原PDF第63页文字]
+Since ↓distributes through ↑we have
+a ⊙x = ↑/ ((a ↓) ∗x)
+Using the specialization lemma a second time, we have
+a ⊙x = ⊕a →/ −∞x
+where b ⊕a c = b ↑(a ↓c)
+Exercise
+What are the left zeros for ⊕a and ⊙?
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [64] 原帧标题: An Efficient Implementation of minimax xs ---
+[原PDF第64页文字]
+An Efficient Implementation of minimax xs
+|[ var a; a := infinity;
+for x in xs while a <> \infinity
+do a := a odot x;
+return a
+]|
+where the assignment a := a odot x can be implemented by the
+loop:
+|[ var b; b := -infinity;
+for c in x while b<a
+do b := b max (a min c);
+a := b
+]|
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+--- 原页码 [65] 原帧标题: (无) ---
+[原PDF第65页文字]
+Homework BMF 2-3
+Code the efficient implementation of minimax in Haskell.
+Zhenjiang Hu, Wei Zhang
+Chapter 24. Homomorphism
+
+
+######## 第25章 原文件 Ch25.pdf（37页）########
+
+--- 原页码 [2] 原帧标题: Outline ---
+[原PDF第2页文字]
+Fusion
+Tupling
+Outline
+1
+Fusion
+2
+Tupling
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [4] 原帧标题: (无) ---
+[原PDF第4页文字]
+Fusion
+Tupling
+max
+Consider the function to compute the maximum of a list (by
+reusing sort):
+max
+:
+[Int] →Int
+max
+=
+head · sort
+where sort is defined by
+sort
+=
+foldr insert [ ]
+insert a []
+=
+[a]
+insert a (b : x)
+=
+if a ≥b then a : (b : x)
+else b : insert a x.
+How to eliminate all intermediate results in computing max?
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [6] 原帧标题: (无) ---
+[原PDF第6页文字]
+Fusion
+Tupling
+reverse
+Consider the following function to reverse a list:
+rev x
+=
+fastrev′ x [ ]
+fastrev′ x y
+=
+reverse x ++ y
+where
+reverse = foldr (λa r. r ++ [a]) [ ]
+How to eliminate the intermediate list in computing fastrev′?
+Exercise
+Show evaluation steps of rev [1, 2, 3, 4], and explain that (rev xs)
+is a quadratic program.
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [8] 原帧标题: Fusion Law for Foldr ---
+[原PDF第8页文字]
+Fusion
+Tupling
+Fusion Law for Foldr
+Lemma (Foldr Fusion)
+f (a ⊕r) = a ⊗f r
+f · foldr (⊕) e = foldr (⊗) (f e)
+Or written as
+f (a ⊕r) = a ⊗f r
+f · ⊕←/ e = ⊗←/ f e
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [10] 原帧标题: Fusion: max ---
+[原PDF第10页文字]
+Fusion
+Tupling
+Fusion: max
+Consider the fusion for max:
+max = head · foldr insert [ ]
+where we assume that max [ ] = −∞.
+To apply the foldr fusion lemma, we consider calculation of
+head (insert a r).
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [11] 原帧标题: (无) ---
+[原PDF第11页文字]
+Fusion
+Tupling
+We calculate as follows.
+For the case of r = [ ], we have:
+head (insert a [ ])
+=
+{ def. of insert }
+head [a]
+=
+{ def. of head }
+a
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [12] 原帧标题: Fusion Example: max ---
+[原PDF第12页文字]
+Fusion
+Tupling
+Fusion Example: max
+For the case of r = b : x, we have:
+head (insert a (b : x))
+=
+{ def. of insert }
+head (if a ≥b then a : (b : x) else b : insert a x)
+=
+{ distribute head over if }
+if a ≥b then head (a : (b : x)) else head (b : insert a x)
+=
+{ def. of head }
+if a ≥b then a else b
+=
+{ assumption: r = b : x }
+if a ≥head r then a else head r
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [13] 原帧标题: (无) ---
+[原PDF第13页文字]
+Fusion
+Tupling
+In summary, we have
+head (insert a r) = a ⊗head r
+where a ⊗r = if a ≥r then a else r
+It follows from the foldr fusion lemma that we get the following
+new definition for max.
+max = foldr (⊗) (−∞)
+A linear time program!
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [16] 原帧标题: Fusion Example: Fast Reverse ---
+[原PDF第16页文字]
+Fusion
+Tupling
+Fusion Example: Fast Reverse
+Consider fusion of the following program:
+fastrev′ x y = reverse x ++ y
+Exercise
+What is the intermediate list in the above computation?
+We can see where fusion calculation is application if we rewrite the
+definition.
+fastrev′ x
+=
+(++ ) (reverse x)
+=
+((++ ) · foldr (λa r. r ++ [a]) [ ]) x
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [17] 原帧标题: (无) ---
+[原PDF第17页文字]
+Fusion
+Tupling
+Let us calculate the fusion condition:
+(++ ) (r ++ [a])
+=
+{ η expansion }
+λy. (++ ) (r ++ [a]) y
+=
+{ section notation }
+λy. (r ++ [a]) ++ y)
+=
+{ associativity of ++ }
+λy. r ++ ([a] ++ y)
+Marching it with a ⊗((++ ) r) gives
+a ⊗r′ = λy. r′ ([a] ++ y)
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [21] 原帧标题: (无) ---
+[原PDF第21页文字]
+Fusion
+Tupling
+So we get
+fastrev′ x = foldr (⊗) ((++ ) [ ]) x
+where a ⊗r′ = λy. r′ ([a] ++ y)
+which is the same as
+fastrev′ x = foldr (⊗) id x
+where a ⊗r′ = λy. r′ ([a] ++ y)
+That is,
+fastrev′ [ ] y
+=
+y
+fastrev′ (a : r) y
+=
+fastrev′ r (a : y)
+A linear time algorithm!
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [22] 原帧标题: (无) ---
+[原PDF第22页文字]
+Fusion
+Tupling
+Homework BMF 3-1
+Using the foldr fusion lemma to prove the following two equations.
+1 foldr (⊕) e · map f = foldr (λa r.f a ⊕r) e
+2 map f · map g = map (f · g)
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [24] 原帧标题: (无) ---
+[原PDF第24页文字]
+Fusion
+Tupling
+Exercise
+What is the time complexity for the following function that
+computes the maximum element from a list.
+maximum [a]
+=
+a
+maximum (a : x) | a > maximum x
+=
+a
+| otherwise
+=
+maximum x
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [28] 原帧标题: (无) ---
+[原PDF第28页文字]
+Fusion
+Tupling
+Enumerating Bigger Elements
+Enumerate all bigger elements in a list. An element is bigger if it is
+greater than the sum of the elements that follow it till the end of
+the list.
+biggers [3, 10, 4, −2, 1, 3] = [10, 4, 3]
+biggers [] = []
+biggers (a : x) = if a > sum x then a : biggers x else biggers x
+sum [] = 0
+sum (a : x) = a + sum x
+How can we optimize this program?
+Exercise: Is biggers a foldr?
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [29] 原帧标题: (无) ---
+[原PDF第29页文字]
+Fusion
+Tupling
+Definition (Mutumorphism)
+Functions f1, . . . , fn are said to form a mutumorphism if each fi
+(i = 1, 2, . . . , n) is defined in the following form:
+fi []
+=
+ei
+fi (a : x)
+=
+a ⊕i (f1 x, f2 x, . . . , fn x)
+where ei (i = 1, 2, . . . , n) are given constants and ⊕i
+(i = 1, 2, . . . , n) are given binary functions. We represent the
+function f x = (f1 x, . . . , fn x) as follows.
+f = [[(e1, . . . , en), (⊕1, . . . , ⊕n)]].
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [30] 原帧标题: Expressive Power of Mutumorphism ---
+[原PDF第30页文字]
+Fusion
+Tupling
+Expressive Power of Mutumorphism
+foldr is a special case:
+foldr (⊕) e = [[(e), (oplus)]]
+It covers all primitive recursive functions on lists.
+prim [ ]
+=
+e
+prim (a : x)
+=
+F(a, x, prim x)
+This is because we can prim is mutually defined with the
+identity function on lists.
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [31] 原帧标题: biggers as a Mutumorphism ---
+[原PDF第31页文字]
+Fusion
+Tupling
+biggers as a Mutumorphism
+biggers = fst ◦[[([], 0), (⊕1, ⊕2)]]
+where a ⊕1 (r, s) = if a > s then a : r else r
+a ⊕2 (r, s) = a + s
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [32] 原帧标题: (无) ---
+[原PDF第32页文字]
+Fusion
+Tupling
+Lemma (Mutu-Tupling)
+[[(e1, e2, . . . , en), (⊕1, ⊕2, . . . , ⊕n)]]
+= foldr (⊕) (e1, e2, . . . , en)
+where a ⊕r = (a ⊕1 r, a ⊕2 r, . . . , a ⊕n r)
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [33] 原帧标题: (无) ---
+[原PDF第33页文字]
+Fusion
+Tupling
+Consider, as an example, to apply the mutu-tupling lemma to
+biggers.
+biggers
+=
+{ mutumorphism for biggers }
+fst ◦[[([], 0), (⊕1, ⊕2)]]
+=
+{ mutu-tupling lemma }
+fst ◦foldr (⊕) ([], 0)
+where a ⊕(r, s) = (if a > s then a : r else r, a + s)
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [34] 原帧标题: (无) ---
+[原PDF第34页文字]
+Fusion
+Tupling
+Inlining foldr in the derived program gives the following readable
+recursive program:
+biggers x = let (r, s) = tup x in r
+where tup [] = ([], 0)
+tup (a : x) = let (r, s) = tup x
+in (if a > s then a : r else r, a + s)
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [35] 原帧标题: (无) ---
+[原PDF第35页文字]
+Fusion
+Tupling
+Lemma (Foldr-Tupling)
+(foldr (⊕1) e1 x, foldr (⊕2) e2 x) = foldr (⊕) (e1, e2) x
+where a ⊕(r1, r2) = (a ⊕1 r1, a ⊕2 r2)
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [36] 原帧标题: (无) ---
+[原PDF第36页文字]
+Fusion
+Tupling
+For example, the following program for computing the average of a
+list:
+average x = sum x/length x
+can be transformed into the following with the foldr-tupling lemma.
+average x = let (s, l) = tup x in s/l
+where tup = foldr (λa (s, l). (a + s, 1 + l)) (0, 0)
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+--- 原页码 [37] 原帧标题: (无) ---
+[原PDF第37页文字]
+Fusion
+Tupling
+Homework BMF 3-2
+(1) Using tupling transformation to derive an efficient program for
+computing tailsums.
+tailsums [ ]
+=
+[0]
+tailsums (a : x)
+=
+tailsums x ++ [a + sum x]
+(2) Code the efficient program in Haskell.
+Zhenjiang Hu, Wei Zhang
+Chapter 25. Fusion and Tupling
+
+
+######## 第26章 原文件 Ch26.pdf（22页）########
+
+--- 原页码 [2] 原帧标题: Outline ---
+[原PDF第2页文字]
+Review: Foldr
+Unfold
+Outline
+1
+Review: Foldr
+2
+Unfold
+Zhenjiang Hu, Wei Zhang
+Chapter 26: Unfold
+
+
+--- 原页码 [4] 原帧标题: foldr ---
+[原PDF第4页文字]
+Review: Foldr
+Unfold
+foldr
+The computation pattern by h is captured by a higher-order
+function foldr.
+foldr
+::
+(α →β →β) →β →[α] →β
+foldr f e [ ]
+=
+e
+foldr f e (x : xs)
+=
+f x (foldr f e xs)
+In BMF, we write it as right-to-left reduction.
+⊕←/ e[ ]
+=
+e
+⊕←/ e(a : x)
+=
+a ⊕(⊕←/ ex)
+Zhenjiang Hu, Wei Zhang
+Chapter 26: Unfold
+
+
+--- 原页码 [8] 原帧标题: unfold ---
+[原PDF第8页文字]
+Review: Foldr
+Unfold
+unfold
+unfold is the essential and simplest computation pattern for
+producing (possibly infinite) lists.
+unfold :: (b →Bool) →(b →a) →(b →b) →b →[a]
+unfold p f g x = if p x then [ ] else f x : unfold p f g (g x)
+This reads that
+it generates an empty list if the input satisfies p;
+otherwise, it generates a list whose head is produced by f on
+the input and whose tail is recursively produced from the new
+input created by g on the input.
+Zhenjiang Hu, Wei Zhang
+Chapter 26: Unfold
+
+
+--- 原页码 [10, 11] 原帧标题: Specification with unfold ---
+[原PDF第10页文字]
+Review: Foldr
+Unfold
+Specification with unfold
+Example: upto in unfold
+Considering the function upto:
+upto (3, 6) = [3, 4, 5, 6]
+we can define it as an unfold.
+upto (m, n) = unfold fstGreater fst succFst (m, n)
+where fstGreater (x, y) = x > y
+succFst (x, y) = (x + 1, y)
+Zhenjiang Hu, Wei Zhang
+Chapter 26: Unfold
+
+[原PDF第11页文字]
+Review: Foldr
+Unfold
+Specification with unfold
+Example: upto in unfold
+Considering the function upto:
+upto (3, 6) = [3, 4, 5, 6]
+we can define it as an unfold.
+upto = unfold fstGreater fst succFst
+where fstGreater (x, y) = x > y
+succFst (x, y) = (x + 1, y)
+Zhenjiang Hu, Wei Zhang
+Chapter 26: Unfold
+
+
+--- 原页码 [13] 原帧标题: Specification with unfold ---
+[原PDF第13页文字]
+Review: Foldr
+Unfold
+Specification with unfold
+Example: map in unfold
+map f = unfold (== [ ]) (f · head) tail
+Homework BMF 4-1
+Given two sorted lists (xs, ys), the function merge (xs, ys) merges
+them into one sorted list. Define merge as an unfold.
+Zhenjiang Hu, Wei Zhang
+Chapter 26: Unfold
+
+
+--- 原页码 [16] 原帧标题: Specification with unfold ---
+[原PDF第16页文字]
+Review: Foldr
+Unfold
+Specification with unfold
+Example: fib in unfold
+Considering the function fib for generating infinite sequence of all
+Fibonacci numbers:
+fib (0, 1) = [0, 1, 1, 2, 3, 5, 8, 13, 21, . . .]
+we can define it as an unfold.
+fib = unfold (const False) fst (λ(x, y). (y, x + y))
+where const x y = x
+Homework BMF 4-2
+Change the above definition of fib to generate all Fibonacci
+numbers that are less than 1000,000.
+Zhenjiang Hu, Wei Zhang
+Chapter 26: Unfold
+
+
+--- 原页码 [18] 原帧标题: Specification with unfold: unfold∞ ---
+[原PDF第18页文字]
+Review: Foldr
+Unfold
+Specification with unfold: unfold∞
+unfold∞, a special case of unfold, is used to generate streams
+(infinite lists, denoted by [a]∞).
+unfold∞f g = unfold (const False) f g
+It is characterized by the following two equations.
+head · unfold∞f g
+=
+f
+tail · unfold∞f g
+=
+unfold∞f g · g
+Zhenjiang Hu, Wei Zhang
+Chapter 26: Unfold
+
+
+--- 原页码 [19] 原帧标题: Specification with unfold: unfold∞ ---
+[原PDF第19页文字]
+Review: Foldr
+Unfold
+Specification with unfold: unfold∞
+Examples
+fib
+=
+unfold∞fst (λ(x, y). (y, x + y))
+from
+=
+unfold∞id succ
+where succ n = n + 1
+iterate f
+=
+unfold∞id f
+ones
+=
+unfold∞(const 1) id
+Zhenjiang Hu, Wei Zhang
+Chapter 26: Unfold
+
+
+--- 原页码 [22] 原帧标题: When can a function be described by an unfold? ---
+[原PDF第22页文字]
+Review: Foldr
+Unfold
+When can a function be described by an unfold?
+Not all functions can be described by a single unfold.
+Example
+The function
+mults
+::
+Nat →[a]∞
+mults n
+=
+[n × 0, n × 1, n × 2, . . .]
+cannot be described by a single unfold.
+Proof Sketch. The existence of f and g such that
+mults = unfold∞f g will destroy the equation
+tail · unfold∞f g = unfold∞f g · g.
+Can you construct a theory for unfold (like what we have for
+homomorphism)?
+Zhenjiang Hu, Wei Zhang
+Chapter 26: Unfold
+
+
+######## 第27章 原文件 Ch27.pdf（42页）########
+
+--- 原页码 [2] 原帧标题: Outline ---
+[原PDF第2页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Outline
+1
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [3] 原帧标题: (无) ---
+[原PDF第3页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Maximum Prefix Sum Problem
+Design a D&C parallel program that computes the maximum of all
+the prefix sums of a list.
+mps [1, −2, 3, −9, 5, 7, −10, 8, −9, 10] = 5
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [4] 原帧标题: Review: List Homomorphism ---
+[原PDF第4页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Review: List Homomorphism
+Function h on lists is a list homomorphism, if
+h [ ]
+=
+e
+h [a]
+=
+f a
+h (x ++ y)
+=
+h x ⊙h y
+for some ⊙.
+Properties
+Suitable for parallel computation in the D&C style
+Basic concept for skeletal parallel programming
+Enjoy many nice algebraic properties (1st, 2nd, 3rd
+Homomorphism theorems)
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [5] 原帧标题: Review: Existence of Homomorphism ---
+[原PDF第5页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Review: Existence of Homomorphism
+Existence Lemma
+The list function h is a homomorphism iff the implication
+h v = h x ∧h w = h y ⇒h (v ++ w) = h (x ++ y)
+holds for all lists v, w, x, y.
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [8] 原帧标题: The Third Homomorphism Theorem (Gibbons:JFP95) ---
+[原PDF第8页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+The Third Homomorphism Theorem (Gibbons:JFP95)
+A function f can be described as a foldl and a foldr
+h
+=
+⊕←/ e
+h
+=
+⊗→/ e
+that is,
+h ([a] ++ x)
+=
+a ⊕h x
+h (x ++ [a])
+=
+h x ⊗a
+iff there exists an associative operator ⊙such that
+h(x ++ y) = h x ⊙h y.
+Two sequential programs guarantee existence of a parallel program!
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [10] 原帧标题: Proof of the Third Homomorphism Theorem ---
+[原PDF第10页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Proof of the Third Homomorphism Theorem
+Proof. Let h v = h x and h w = h y. Then:
+h (v ++ w)
+=
+{ h = ⊕←/ e }
+⊕←/ e(v ++ w)
+=
+{ property of right-to-left reduction }
+⊕←/ ⊕←
+/ ewv
+=
+{ h w = h y }
+⊕←/ ⊕←
+/ eyv
+=
+{ property of right-to-left reduction }
+⊕←/ e(v ++ y)
+=
+{ h = ⊕←/ e }
+h (v ++ y)
+=
+{ symmetrically, since h = ⊗→/ e }
+h (x ++ y)
+By the Existence Lemma, h is a homomorphism.
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [16] 原帧标题: Examples ---
+[原PDF第16页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Examples
+sum [1, 2, 3] = 6
+sum (a : x)
+=
+a + sum x
+sum (x ++ [a])
+=
+sum x + a
+sort [1, 3, 2] = [1, 2, 3]
+sort (a : x)
+=
+insert a (sort x)
+sort (x ++ [b])
+=
+insert b (sort x)
+psums [1, 2, 3] = [1, 1 + 2, 1 + 2 + 3]
+psums (a : x)
+=
+a : (a+) ∗(psums x)
+psums (x ++ [b])
+=
+psums x ++ [last (psums x) + b]
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [17] 原帧标题: A Challenge Problem ---
+[原PDF第17页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+A Challenge Problem
+It remains as a challenge to automatically derive efficient an
+associative operator ⊙from ⊕and ⊗.
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [18] 原帧标题: Parallelization Theorem ---
+[原PDF第18页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Parallelization Theorem
+Let f ◦denote a weak right inverse of f .
+f (a : x)
+=
+a ⊕f x
+f (x ++ [b])
+=
+f x ⊗b
+f (x ++ y) = f x ⊙f y
+where a ⊙b = f (f ◦a ++ f ◦b)
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [19] 原帧标题: Weak (Right) Inverse ---
+[原PDF第19页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Weak (Right) Inverse
+g is an inverse of f , if
+g y = x ⇔f x = y
+g is a weak (right) inverse of f , if for y ∈image(f )
+g y = x ⇒f x = y
+x
+y
+x
+y
+x''
+x'
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [21] 原帧标题: Properties of Weak Inverse ---
+[原PDF第21页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Properties of Weak Inverse
+Weak inverse always exists but may not be unique.
+Example: Function sum
+sum [ ]
+=
+0
+sum (a : x)
+=
+a + sum x
+can have infinite number of weak inverse:
+g1 y
+=
+[y]
+g2 y
+=
+[0, y]
+· · ·
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [23] 原帧标题: Parallelizing sum ---
+[原PDF第23页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Parallelizing sum
+From
+1 sum (a : x) = a + sum x
+2 sum (x ++ [b]) = sum x + b
+3 sum ◦y = [y]
+we soon obtain
+sum (x ++ y) = sum x ⊙sum y
+where
+a ⊙b
+=
+sum (sum ◦a ++ sum ◦b)
+=
+sum ([a] ++ [b])
+=
+a + b
+That is,
+sum (x ++ y) = sum x + sum y.
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [24, 26, 28, 29] 原帧标题: Weak inversion is not easy! ---
+[原PDF第24页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Weak inversion is not easy!
+What is a weak inverse for sum?
+sum [ ]
+=
+0
+sum (a : x)
+=
+a + sum x
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+[原PDF第26页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Weak inversion is not easy!
+What is a weak inverse for sum? sum ◦y = [y]
+sum [ ]
+=
+0
+sum (a : x)
+=
+a + sum x
+What is it for mps?
+mps [ ] = 0
+mps (a : x) = 0 ↑a ↑(a + mps x)
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+[原PDF第28页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Weak inversion is not easy!
+What is a weak inverse for sum? sum ◦y = [y]
+sum [ ]
+=
+0
+sum (a : x)
+=
+a + sum x
+What is it for mps? mps ◦y = [y]
+mps [ ] = 0
+mps (a : x) = 0 ↑a ↑(a + mps x)
+What is it for f = mps △sum?
+f x = (mps x, sum x)
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+[原PDF第29页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Weak inversion is not easy!
+What is a weak inverse for sum? sum ◦y = [y]
+sum [ ]
+=
+0
+sum (a : x)
+=
+a + sum x
+What is it for mps? mps ◦y = [y]
+mps [ ] = 0
+mps (a : x) = 0 ↑a ↑(a + mps x)
+What is it for f = mps △sum? f ◦(p, s) = [p, s −p]
+f x = (mps x, sum x)
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [31] 原帧标题: Weak inversion is challenging ---
+[原PDF第31页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Weak inversion is challenging
+Can you find a weak inverse for f ?
+f x = (mss x, mps x, mts x, sum x)
+where
+mss [ ]
+=
+0
+mss (a : x)
+=
+(a + mps x) ↑mss x ↑0
+mts [ ]
+=
+0
+mts (a : x)
+=
+(a + sum x) ↑mts x ↑0
+f ◦(m, p, t, s) = [p, s −p −t, m, t −m]
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [33, 34, 35, 36] 原帧标题: Derivation of Weak Right Inverse ---
+[原PDF第33页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Derivation of Weak Right Inverse
+Idea:
+deriving a weak right inverse
+⇓
+solving conditional linear equations
+Consider to find a weak right inverse for f defined by
+f x = (mps x, sum x)
+Let x1, x2 be a solution to the following equations:
+mps [x1, x2]
+=
+p
+sum [x1, x2]
+=
+s
+then
+f ◦(p, s) = [x1, x2]
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+[原PDF第34页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Derivation of Weak Right Inverse
+Idea:
+deriving a weak right inverse
+⇓
+solving conditional linear equations
+Consider to find a weak right inverse for f defined by
+f x = (mps x, sum x)
+Let x1, x2 be a solution to the following equations:
+0 ↑x1 ↑(x1 + x2)
+=
+p
+x1 + x2
+=
+s
+then
+f ◦(p, s) = [x1, x2]
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+[原PDF第35页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Derivation of Weak Right Inverse
+Idea:
+deriving a weak right inverse
+⇓
+solving conditional linear equations
+Consider to find a weak right inverse for f defined by
+f x = (mps x, sum x)
+Let x1, x2 be a solution to the following equations:
+x1
+=
+p
+x2
+=
+s −p
+then
+f ◦(p, s) = [x1, x2]
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+[原PDF第36页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Derivation of Weak Right Inverse
+Idea:
+deriving a weak right inverse
+⇓
+solving conditional linear equations
+Consider to find a weak right inverse for f defined by
+f x = (mps x, sum x)
+Let x1, x2 be a solution to the following equations:
+x1
+=
+p
+x2
+=
+s −p
+then
+f ◦(p, s) = [p, s −p]
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [38, 39] 原帧标题: Conditional Linear Equations ---
+[原PDF第38页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Conditional Linear Equations
+t1(x1, x2, . . . , xm)
+=
+c1
+t2(x1, x2, . . . , xm)
+=
+c2
+...
+tm(x1, x2, . . . , xm)
+=
+cm
+t
+::=
+n | x | n x | t1 + t2 | p →t1; t2
+p
+::=
+t1 < t2 | t1 = t2 | ¬p | p1 ∧p2 | p1 ∨p2
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+[原PDF第39页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Conditional Linear Equations
+t1(x1, x2, . . . , xm)
+=
+c1
+t2(x1, x2, . . . , xm)
+=
+c2
+...
+tm(x1, x2, . . . , xm)
+=
+cm
+Conditional linear equations can be efficiently solved by using
+Mathematica. [PLDI’07]
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+--- 原页码 [41, 42] 原帧标题: Can we generalize the idea from lists to trees? ---
+[原PDF第41页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Can we generalize the idea from lists to trees?
+f (a : x)
+=
+a ⊕f x
+f (x ++ [b])
+=
+f x ⊗b
+f (x ++ y) = f x ⊙f y
+where a ⊙b = f (f ◦a ++ f ◦b)
+⇓
+f is a bottom-up tree reduction
+f is a top-down tree reduction
+f (t1 ◁t2) = f t1 ⊙f t2
+where a ⊙b = f (f ◦a ◁f ◦b)
+Yes, see POPL’09.
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+[原PDF第42页文字]
+Automatic Parallelization
+Parallelizing List Functions
+Parallelizing Tree Functions
+Can we generalize the idea from lists to trees?
+f (a : x)
+=
+a ⊕f x
+f (x ++ [b])
+=
+f x ⊗b
+f (x ++ y) = f x ⊙f y
+where a ⊙b = f (f ◦a ++ f ◦b)
+⇓
+f is a bottom-up tree reduction
+f is a top-down tree reduction
+f (t1 ◁t2) = f t1 ⊙f t2
+where a ⊙b = f (f ◦a ◁f ◦b)
+Yes, see POPL’09. In fact, all the ideas in this course can be
+naturally generated to trees.
+Zhenjiang Hu, Wei Zhang
+Chapter 27. Automatic Parallelization
+
+
+######## 第28章 原文件 Ch28.pdf（29页）########
+
+--- 原页码 [2] 原帧标题: (无) ---
+[原PDF第2页文字]
+Maximum Independent Sublist Sum Problem
+Compute a way of marking of the elements in a list, such that no
+two marked elements are adjacent and the sum of the marked
+elements are maximum. For instance,
+mis [1, 2, 3, 4, 5] = [1∗, 2, 3∗, 4, 5∗],
+which gives the maximum sum of 9 among all the feasible marking.
+Zhenjiang Hu, Wei Zhang
+Chapter 28. Maximum Marking Problems
+
+
+--- 原页码 [3] 原帧标题: (无) ---
+[原PDF第3页文字]
+Maximum Even-Segment Sum Problem
+Compute a way of marking of the elements in a list, such that all
+marked elements are adjacent, the number of marked elements is
+even, and the sum of the marked elements are maximum. For
+instance,
+mess [1, 2, 3, −4, 4] = [1, 2∗, 3∗, −4, 4],
+Zhenjiang Hu, Wei Zhang
+Chapter 28. Maximum Marking Problems
+
+
+--- 原页码 [4] 原帧标题: (无) ---
+[原PDF第4页文字]
+An Optimal Coloring Problem
+Suppose there are three markers: red, blue, and yellow. The
+problem is to find a way of marking all the elements such that each
+sort of mark does not appear continuously, and that the sum of
+the elements marked in red minus the sum of the elements marked
+in blue is maximum.
+Zhenjiang Hu, Wei Zhang
+Chapter 28. Maximum Marking Problems
+
+
+--- 原页码 [5] 原帧标题: Maximum Marking Problem ---
+[原PDF第5页文字]
+Maximum Marking Problem
+Problem Definition
+Given a list xs (of type [α]), a maximum marking problem is to
+find a marking of xs’s elements such that
+the marked list xs∗(of type [α∗]) satisfies a certain property
+p, and
+the sum of the marked elements in xs∗is maximum.
+Zhenjiang Hu, Wei Zhang
+Chapter 28. Maximum Marking Problems
+
+
+--- 原页码 [8] 原帧标题: Specification ---
+[原PDF第8页文字]
+Specification
+mmp : ([α∗] →Bool ) →[α] →[α∗]
+mmp p = ↑sum / ◦p ◁◦gen
+The function gen generates all the possible markings of input data.
+gen
+:
+[α] →[[α∗]]
+gen []
+=
+[]
+gen [a]
+=
+[[(a, True)], [(a, False)]]
+gen (x ++ y)
+=
+gen x X++ gen y
+That is,
+gen = X++ / · (λa.[[(a, True)], [(a, False)]])∗
+Zhenjiang Hu, Wei Zhang
+Chapter 28. Maximum Marking Problems
+
+
+--- 原页码 [9] 原帧标题: (无) ---
+[原PDF第9页文字]
+Theorem (Sasano et al.: ICFP’00)
+For the specification
+mmp p = ↑sum / ◦p ◁◦gen
+if p = accept ◦h where h is a right-to-left reduction with finite
+range, then we can have a linear time algorithm to solve the
+problem:
+mmp p = ↑fst / ◦h′
+where h′ is a right-to-left reduction. [Note: O(|range(h)| ∗n)]
+Isao Sasano, Zhenjiang Hu, Masato Takeichi, Mizuhito Ogawa, Make it Practical: A Generic Linear Time
+Algorithm for Solving Maximum Weightsum Problems , The 2000 ACM SIGPLAN International Conference on
+Functional Programming, (ICFP 2000), Montreal, Canada, 18-20 September 2000. ACM Press. pp. 137-149.
+Zhenjiang Hu, Wei Zhang
+Chapter 28. Maximum Marking Problems
+
+
+--- 原页码 [11] 原帧标题: Right-to-Left Reduction: Review ---
+[原PDF第11页文字]
+Right-to-Left Reduction: Review
+⊕←/ [a1, . . . , an−1, an]
+=
+a1 ⊕(· · · ⊕(an−1 ⊕an))
+Derivation of Right-to-Left Reduction
+If a function f is defined in the following form
+f [x]
+=
+k x
+f (x : xs)
+=
+x ⊕f xs
+then f is a right-to-left reduction.
+Zhenjiang Hu, Wei Zhang
+Chapter 28. Maximum Marking Problems
+
+
+--- 原页码 [12] 原帧标题: Right-to-Left Reduction: Review ---
+[原PDF第12页文字]
+Right-to-Left Reduction: Review
+⊕←/ [a1, . . . , an−1, an]
+=
+a1 ⊕(· · · ⊕(an−1 ⊕an))
+Derivation of Right-to-Left Reduction: Tupling
+Let h be defined by
+h xs = (f1 xs, . . . , fn xs).
+If each fi is defined in the following form
+fi [x]
+=
+ki x
+fi (x : xs)
+=
+x ⊕i (f1 xs, . . . , fn xs)
+then h is a right-to-left reduction.
+Zhenjiang Hu, Wei Zhang
+Chapter 28. Maximum Marking Problems
+
+
+--- 原页码 [17] 原帧标题: Example: Maximum Independent Sublist Sum Problem ---
+[原PDF第17页文字]
+Example: Maximum Independent Sublist Sum Problem
+The condition is that no two marked elements are adjacent.
+p
+:
+[α∗] →Bool
+p [x]
+=
+True
+p (x : xs)
+=
+if marked x
+then not (marked (hd xs)) ∧p xs
+else p xs
+hd
+:
+[α] →α
+hd [x]
+=
+x
+hd (x : xs)
+=
+x
+How to express p in terms of a right-to-left reduction with finite
+range?
+Zhenjiang Hu, Wei Zhang
+Chapter 28. Maximum Marking Problems
+
+
+--- 原页码 [20] 原帧标题: (无) ---
+[原PDF第20页文字]
+We calculate p to our required form.
+Fusing mhd = marked · hd.
+mhd [x]
+=
+marked x
+mhd (x : xs)
+=
+marked x
+(Note: marked (x, b) = b.)
+Tupling p with mhd.
+h xs
+=
+(p xs, mhd xs)
+Thus, p = fst · h.
+Zhenjiang Hu, Wei Zhang
+Chapter 28. Maximum Marking Problems
+
+
+--- 原页码 [21] 原帧标题: (无) ---
+[原PDF第21页文字]
+Applying the theorem gives the following linear time program.
+Zhenjiang Hu, Wei Zhang
+Chapter 28. Maximum Marking Problems
+
+
+--- 原页码 [24] 原帧标题: Example: Maximum Segment Sum Problem ---
+[原PDF第24页文字]
+Example: Maximum Segment Sum Problem
+The property is that all marked elements in a list should be
+adjacent (connected)
+conn [x]
+=
+True
+conn (x : xs)
+=
+if marked x then
+nm xs ∨
+(marked (hd xs) ∧conn xs)
+else conn xs
+nm [x]
+=
+not (marked x)
+nm (x : xs)
+=
+not (marked x) ∧nm xs
+Easy: fusion + Tupling!
+Zhenjiang Hu, Wei Zhang
+Chapter 28. Maximum Marking Problems
+
+
+--- 原页码 [27] 原帧标题: Example: Maximum Even-Segment Sum Problem ---
+[原PDF第27页文字]
+Example: Maximum Even-Segment Sum Problem
+The property is that all marked elements in a list should be
+adjacent (connected) and the number of marked elements is even.
+p xs = conn xs ∧evens xs
+where evens can be defined by
+evens [x]
+=
+if marked x then False
+else True
+evens (x : xs)
+=
+if marked x then
+not (evens xs)
+else evens xs
+Zhenjiang Hu, Wei Zhang
+Chapter 28. Maximum Marking Problems
+
+
+--- 原页码 [28] 原帧标题: Extension ---
+[原PDF第28页文字]
+Extension
+We can have a more powerful theorem to solve wider class of
+maximum marking problems [Sasano et al.: SAIG’01]:
+mmp′ p f k = ↑sum◦f ∗/ ◦p ◁◦gen k
+where we allow:
+generation of possible ways of marking with k markers,
+more flexible objective function with f ,
+p to be described as a finite higher-order foldr1
+Zhenjiang Hu, Wei Zhang
+Chapter 28. Maximum Marking Problems
+
+
+--- 原页码 [29] 原帧标题: Example: Optimal Coloring Problem ---
+[原PDF第29页文字]
+Example: Optimal Coloring Problem
+k = 3, where 1 represents “Red”, 2 represent “BLUE”, and 3
+represents “YELLOW”.
+The property: each sort of marked color does not appear
+adjacently.
+indep xs
+=
+indep′ xs 0
+indep′ [x] color
+=
+markKind x̸ = color
+indep′ (x : xs) color
+=
+markKind x̸ = color
+∧indep′ xs (markKind x).
+Definition of f
+f x = case markKind x of
+1 →weight x
+2 →−(weight x)
+3 →0
+Zhenjiang Hu, Wei Zhang
+Chapter 28. Maximum Marking Problems

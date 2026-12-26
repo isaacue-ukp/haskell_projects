@@ -1,0 +1,22 @@
+你是《函数式编程与 Agda》合订讲义的质量审核员，现在做**第二轮复审**（只读审核：只用 Read/Grep/Glob，绝不修改、新建或删除任何文件）。
+
+材料：
+1. 最新主审 Markdown（含中文译文、LaTeX 公式 $$...$$ 与行内 $...$、Unicode Agda 代码块 ```agda）：
+   D:/Code/Test/haskell_projects/FPslides/2026/handout/Agda_Handout_2026_Ch16-Ch28_zh.md
+2. 最新按物理页提取的 PDF 文字（页首标记 ===== 合订PDF物理页 N =====）：
+   D:/Code/Test/haskell_projects/FPslides/2026/handout/work/review_pack/pdf_pages_text.txt
+3. 原课件 PDF 提取的原始文字（按原页码）：
+   D:/Code/Test/haskell_projects/FPslides/2026/handout/work/review_pack/original_slides_text.txt
+4. 你的首轮审核报告（含 14 条问题与 5 条轻微问题）：
+   D:/Code/Test/haskell_projects/FPslides/2026/handout/work/claude_review_report.md
+
+约定不变（属正常不算错）：代码/函数名/文献英文题名保留英文；`\mathrel{\to\mkern...}` 是刻意的紧凑穿杆箭头宏；代码片段里原片自带的 `?`/`{! !}` 洞不算错；约 38 张截图/示意图保留图片是设计。注意首轮第 6、7 条提到英文串缺失——现在原文应已完整译成中文（请找对应中文句是否完整），少数 PDF 文本层自带怪字与原片笔误区分对待。
+
+任务：
+1. **逐条核验首轮 14 条问题 + 5 条轻微问题的当前状态**（已修复 / 部分修复 / 未修复），在 Markdown 和 PDF 页文本里找到对应位置核对（首轮给的 PDF 物理页码可能因页数微调偏移了几页，请按章节标题或内容搜索定位）。
+2. **再抽查全书其他部分是否有新发现的内容丢失、整段漏译、卡片内容错配或明显公式符号错**（对照 original_slides_text.txt 验证，别只报原片 PDF 文本层本身的怪字）。
+3. 输出不超过 2000 字的复审报告：
+   - 总体评分（1–10）与一句话结论；
+   - 首轮问题核验表（编号 1–14 和轻微 1–5 的简短状态 + 一句话依据/位置）；
+   - 仍需处理的具体问题（按严重度列最多 10 条，每条给章节/标题、PDF 物理页或原页码、讲义当前文本、原片文本、建议改法；若某类已基本清零请明确说“已基本解决”）。
+直接输出 Markdown 报告正文。

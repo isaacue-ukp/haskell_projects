@@ -1,0 +1,99 @@
+\contentsline {chapter}{\numberline {第16章\hspace {.3em}}计算式编程导论}{1}{chapter.16}%
+\contentsline {section}{\numberline {16.1}规约与实现}{1}{section.16.1}%
+\contentsline {section}{\numberline {16.2}问题求解}{3}{section.16.2}%
+\contentsline {section}{\numberline {16.3}程序演算}{5}{section.16.3}%
+\contentsline {chapter}{\numberline {第17章\hspace {.3em}}Agda 基础}{8}{chapter.17}%
+\contentsline {section}{\numberline {17.1}什么是 Agda？}{8}{section.17.1}%
+\contentsline {section}{\numberline {17.2}安装}{8}{section.17.2}%
+\contentsline {section}{\numberline {17.3}教材}{8}{section.17.3}%
+\contentsline {section}{\numberline {17.4}参考文献}{9}{section.17.4}%
+\contentsline {section}{\numberline {17.5}声明布尔值的数据类型}{10}{section.17.5}%
+\contentsline {section}{\numberline {17.6}定义布尔运算}{10}{section.17.6}%
+\contentsline {section}{\numberline {17.7}Curry–Howard 同构}{10}{section.17.7}%
+\contentsline {section}{\numberline {17.8}使用模式匹配证明定理}{11}{section.17.8}%
+\contentsline {section}{\numberline {17.9}隐式参数}{11}{section.17.9}%
+\contentsline {section}{\numberline {17.10}带假设的定理}{11}{section.17.10}%
+\contentsline {section}{\numberline {17.11}对等式证明进行模式匹配}{12}{section.17.11}%
+\contentsline {section}{\numberline {17.12}rewrite 指令}{12}{section.17.12}%
+\contentsline {section}{\numberline {17.13}其他示例}{12}{section.17.13}%
+\contentsline {section}{\numberline {17.14}作业}{12}{section.17.14}%
+\contentsline {chapter}{\numberline {第18章\hspace {.3em}}Agda 中的自然数}{14}{chapter.18}%
+\contentsline {section}{\numberline {18.1}皮亚诺自然数}{14}{section.18.1}%
+\contentsline {section}{\numberline {18.2}自然数上的一些运算}{14}{section.18.2}%
+\contentsline {section}{\numberline {18.3}关于加法的两个简单定理}{14}{section.18.3}%
+\contentsline {section}{\numberline {18.4}结合律与使用 hole}{15}{section.18.4}%
+\contentsline {section}{\numberline {18.5}加法的交换律与辅助引理}{15}{section.18.5}%
+\contentsline {section}{\numberline {18.6}乘法的分配律与归纳变量的选择}{16}{section.18.6}%
+\contentsline {section}{\numberline {18.7}算术比较}{17}{section.18.7}%
+\contentsline {section}{\numberline {18.8}带点变量}{17}{section.18.8}%
+\contentsline {section}{\numberline {18.9}相等性测试}{18}{section.18.9}%
+\contentsline {section}{\numberline {18.10}互递归定义}{18}{section.18.10}%
+\contentsline {section}{\numberline {18.11}作业}{18}{section.18.11}%
+\contentsline {chapter}{\numberline {第19章\hspace {.3em}}Agda 中的列表}{20}{chapter.19}%
+\contentsline {section}{\numberline {19.1}列表数据类型与类型参数}{20}{section.19.1}%
+\contentsline {section}{\numberline {19.2}列表上的基本操作}{20}{section.19.2}%
+\contentsline {section}{\numberline {19.3}关于列表操作的推理}{21}{section.19.3}%
+\contentsline {section}{\numberline {19.4}过滤后列表的长度，以及 with 构造}{21}{section.19.4}%
+\contentsline {section}{\numberline {19.5}filter 是幂等的}{21}{section.19.5}%
+\contentsline {section}{\numberline {19.6}作业}{22}{section.19.6}%
+\contentsline {chapter}{\numberline {第20章\hspace {.3em}}内部验证}{23}{chapter.20}%
+\contentsline {section}{\numberline {20.1}外部证明与内部证明}{23}{section.20.1}%
+\contentsline {section}{\numberline {20.2}向量数据类型}{23}{section.20.2}%
+\contentsline {section}{\numberline {20.3}向量上的函数}{23}{section.20.3}%
+\contentsline {section}{\numberline {20.4}二叉搜索树}{24}{section.20.4}%
+\contentsline {section}{\numberline {20.5}关系}{25}{section.20.5}%
+\contentsline {section}{\numberline {20.6}布尔关系}{25}{section.20.6}%
+\contentsline {section}{\numberline {20.7}二叉搜索树}{25}{section.20.7}%
+\contentsline {section}{\numberline {20.8}在二叉搜索树中查找元素}{25}{section.20.8}%
+\contentsline {section}{\numberline {20.9}Sigma 类型}{26}{section.20.9}%
+\contentsline {section}{\numberline {20.10}Sigma 类型：非零自然数}{26}{section.20.10}%
+\contentsline {section}{\numberline {20.11}向 BST 中插入元素}{26}{section.20.11}%
+\contentsline {section}{\numberline {20.12}关于 min/max 的一些性质}{26}{section.20.12}%
+\contentsline {section}{\numberline {20.13}两个用于改变边界的辅助函数}{27}{section.20.13}%
+\contentsline {section}{\numberline {20.14}最终实现}{27}{section.20.14}%
+\contentsline {section}{\numberline {20.15}作业}{27}{section.20.15}%
+\contentsline {chapter}{\numberline {第21章\hspace {.3em}}等式理论}{28}{chapter.21}%
+\contentsline {section}{\numberline {21.1}等式理论}{28}{section.21.1}%
+\contentsline {section}{\numberline {21.2}等式推理}{29}{section.21.2}%
+\contentsline {section}{\numberline {21.3}自然数上的证明例}{30}{section.21.3}%
+\contentsline {section}{\numberline {21.4}作业}{30}{section.21.4}%
+\contentsline {chapter}{\numberline {第22章\hspace {.3em}}Bird–Meertens 形式化（BMF）}{31}{chapter.22}%
+\contentsline {section}{\numberline {22.1}贯穿示例：最大段和问题}{31}{section.22.1}%
+\contentsline {section}{\numberline {22.2}Bird–Meertens 形式化}{31}{section.22.2}%
+\contentsline {subsection}{\numberline {22.2.1}回顾：函数与列表}{32}{subsection.22.2.1}%
+\contentsline {subsection}{\numberline {22.2.2}结构化递归计算模式}{34}{subsection.22.2.2}%
+\contentsline {subsection}{\numberline {22.2.3}Horner 法则}{39}{subsection.22.2.3}%
+\contentsline {subsection}{\numberline {22.2.4}应用}{40}{subsection.22.2.4}%
+\contentsline {chapter}{\numberline {第23章\hspace {.3em}}序列理论概述（in Agda）}{43}{chapter.23}%
+\contentsline {section}{\numberline {23.1}序列理论（Theory of Lists）}{43}{section.23.1}%
+\contentsline {section}{\numberline {23.2}复习}{43}{section.23.2}%
+\contentsline {section}{\numberline {23.3}函数}{43}{section.23.3}%
+\contentsline {section}{\numberline {23.4}序列List}{45}{section.23.4}%
+\contentsline {section}{\numberline {23.5}序列上的函数定义}{45}{section.23.5}%
+\contentsline {section}{\numberline {23.6}序列上的函数定义及其性质}{46}{section.23.6}%
+\contentsline {section}{\numberline {23.7}高阶函数map}{46}{section.23.7}%
+\contentsline {section}{\numberline {23.8}高阶函数：foldr, foldl}{47}{section.23.8}%
+\contentsline {section}{\numberline {23.9}高阶函数：scanr, scanl}{47}{section.23.9}%
+\contentsline {section}{\numberline {23.10}Monoid（幺半群）代数结构}{48}{section.23.10}%
+\contentsline {section}{\numberline {23.11}Maximum Segment Sum 的问题描述}{48}{section.23.11}%
+\contentsline {section}{\numberline {23.12}序列函数的性质证明例1}{49}{section.23.12}%
+\contentsline {section}{\numberline {23.13}序列函数的性质证明例2}{49}{section.23.13}%
+\contentsline {section}{\numberline {23.14}Hom：Map/Reduce}{50}{section.23.14}%
+\contentsline {section}{\numberline {23.15}提升律}{50}{section.23.15}%
+\contentsline {section}{\numberline {23.16}同态–同态融合}{50}{section.23.16}%
+\contentsline {section}{\numberline {23.17}累积引理}{51}{section.23.17}%
+\contentsline {section}{\numberline {23.18}Horner 法则}{51}{section.23.18}%
+\contentsline {section}{\numberline {23.19}高效mss的程序推导}{51}{section.23.19}%
+\contentsline {section}{\numberline {23.20}作业}{52}{section.23.20}%
+\contentsline {chapter}{\numberline {第24章\hspace {.3em}}同态}{53}{chapter.24}%
+\contentsline {chapter}{\numberline {第25章\hspace {.3em}}融合与元组化}{63}{chapter.25}%
+\contentsline {section}{\numberline {25.1}融合}{63}{section.25.1}%
+\contentsline {section}{\numberline {25.2}元组化}{66}{section.25.2}%
+\contentsline {chapter}{\numberline {第26章\hspace {.3em}}展开（unfold）}{69}{chapter.26}%
+\contentsline {section}{\numberline {26.1}复习：foldr}{69}{section.26.1}%
+\contentsline {section}{\numberline {26.2}展开（unfold）}{69}{section.26.2}%
+\contentsline {chapter}{\numberline {第27章\hspace {.3em}}自动并行化}{73}{chapter.27}%
+\contentsline {section}{\numberline {27.1}自动并行化}{73}{section.27.1}%
+\contentsline {subsection}{\numberline {27.1.1}列表函数的并行化}{75}{subsection.27.1.1}%
+\contentsline {subsection}{\numberline {27.1.2}树函数的并行化}{79}{subsection.27.1.2}%
+\contentsline {chapter}{\numberline {第28章\hspace {.3em}}最大标记问题}{80}{chapter.28}%
