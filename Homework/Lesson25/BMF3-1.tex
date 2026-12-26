@@ -1,0 +1,93 @@
+\documentclass[12pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{ctex}
+\usepackage{geometry}
+
+\geometry{a4paper, margin=1in}
+
+\title{Homework BMF 3-1}
+\author{孙瑞卿}
+
+\begin{document}
+\maketitle
+
+\section*{Using the foldr fusion lemma to prove the following two equations.}
+
+Recall the \texttt{foldr} fusion lemma: if $h\ (a \otimes r) = a \odot h\ r$ holds for all $a$ and $r$, then
+\[
+    h \cdot \text{foldr}\ (\otimes)\ e_0 = \text{foldr}\ (\odot)\ (h\ e_0).
+\]
+
+\textsc{Problem1}
+
+Show that
+\[
+    \text{foldr}\ (\oplus)\ e \cdot \text{map}\ f = \text{foldr}\ (\lambda a\,r.\, f\ a \oplus r)\ e
+\]
+
+\textsc{Proof}
+
+Note that $\text{map}\ f$ can be written as a right fold:
+\[
+    \text{map}\ f = \text{foldr}\ (\otimes)\ [\ ], \qquad \text{where } a \otimes r = f\ a : r.
+\]
+Let $h = \text{foldr}\ (\oplus)\ e$ and define $a \odot r = f\ a \oplus r$. We first verify the fusion condition:
+\[\begin{array}{l}
+    \quad h\ (a \otimes r) \\
+    = \quad \{ \text{by the definition of } h \text{ and } \otimes \} \\
+    \quad \text{foldr}\ (\oplus)\ e\ (f\ a : r) \\
+    = \quad \{ \text{by the definition of } \text{foldr} \} \\
+    \quad f\ a \oplus \text{foldr}\ (\oplus)\ e\ r \\
+    = \quad \{ \text{by the definition of } h \} \\
+    \quad f\ a \oplus h\ r \\
+    = \quad \{ \text{by the definition of } \odot \} \\
+    \quad a \odot h\ r
+\end{array}\]
+Moreover, for the base case,
+\[\begin{array}{l}
+    \quad h\ [\ ] \\
+    = \quad \{ \text{by the definition of } h \} \\
+    \quad \text{foldr}\ (\oplus)\ e\ [\ ] \\
+    = \quad \{ \text{by the definition of } \text{foldr} \} \\
+    \quad e
+\end{array}\]
+Applying the \texttt{foldr} fusion lemma yields
+\[\begin{array}{l}
+    \quad \text{foldr}\ (\oplus)\ e \cdot \text{map}\ f \\
+    = \quad \{ \text{by the definition of } h \text{ and } \text{map} \} \\
+    \quad h \cdot \text{foldr}\ (\otimes)\ [\ ] \\
+    = \quad \{ \text{by the } \text{foldr} \text{ fusion lemma} \} \\
+    \quad \text{foldr}\ (\odot)\ (h\ [\ ]) \\
+    = \quad \{ \text{since } h\ [\ ] = e \} \\
+    \quad \text{foldr}\ (\odot)\ e \\
+    = \quad \{ \text{by the definition of } \odot \} \\
+    \quad \text{foldr}\ (\lambda a\,r.\, f\ a \oplus r)\ e
+\end{array}\]
+Thus the first equation holds.
+
+\textsc{Problem2}
+
+Show that
+\[
+    \text{map}\ f \cdot \text{map}\ g = \text{map}\ (f \cdot g)
+\]
+
+\textsc{Proof}
+
+Rewriting $\text{map}\ f$ as a right fold and applying Problem 1 (which is derived directly from the \texttt{foldr} fusion lemma) with $(\oplus) = (\lambda a\,r.\, f\ a : r)$ and $e = [\ ]$, we calculate:
+\[\begin{array}{l}
+    \quad \text{map}\ f \cdot \text{map}\ g \\
+    = \quad \{ \text{by the definition of } \text{map} \text{ as } \text{foldr} \} \\
+    \quad \text{foldr}\ (\lambda a\,r.\, f\ a : r)\ [\ ] \cdot \text{map}\ g \\
+    = \quad \{ \text{by Problem 1} \} \\
+    \quad \text{foldr}\ (\lambda a\,r.\, f\ (g\ a) : r)\ [\ ] \\
+    = \quad \{ \text{by the definition of function composition} \} \\
+    \quad \text{foldr}\ (\lambda a\,r.\, (f \cdot g)\ a : r)\ [\ ] \\
+    = \quad \{ \text{by the definition of } \text{map} \text{ as } \text{foldr} \} \\
+    \quad \text{map}\ (f \cdot g)
+\end{array}\]
+Thus the second equation holds.
+
+\end{document}
